@@ -1,1934 +1,1489 @@
 # El Puente Web — Roadmap
 
-> Source of truth for project execution, milestones, implementation priorities, phase boundaries, acceptance criteria, pending decisions, and the planned evolution of El Puente Web.
+> Single source of truth for project execution, delivery order, active work, milestones, priorities, dependencies, risks, and progression from the current MVP toward the broader El Puente platform.
 
 **Status:** Active  
-**Current date:** September 25, 2026  
-**Current project phase:** Foundation  
-**Current milestone:** Documentation and project foundation  
-**Working language:** English
+**Last updated:** September 25, 2026  
+**Working language:** English  
+**Primary market:** Guatemala  
+**Current product milestone:** Conversion MVP  
+**Current build stage:** Build Stage 2 — UX/UI Design  
+**Current task:** 2.2 Homepage UX Architecture & Conversion Hierarchy  
+**Current task status:** In progress  
 
 ---
 
 ## 1. Purpose of This Document
 
-This document defines **what should be built now, what comes next, and what must remain out of scope until a later phase**.
+This document answers:
 
-It should be consulted before:
+> **What are we building now, what comes next, and in what order should the work happen?**
 
-- starting a significant new feature;
-- changing project priorities;
-- expanding MVP scope;
-- introducing future-platform capabilities;
-- deciding what Antigravity should work on next;
-- changing milestones;
-- creating implementation tasks;
-- accepting a phase as complete.
+`ROADMAP.md` is the canonical execution source for El Puente Web.
 
-This document does **not** redefine:
+Use it to determine:
 
-- product strategy;
-- website structure;
-- visual design;
-- technical architecture.
+- the current product milestone;
+- the current build stage;
+- the active task;
+- the next approved task;
+- phase boundaries;
+- dependencies;
+- pending business decisions;
+- backlog priority;
+- delivery risks;
+- milestone acceptance criteria;
+- progression from MVP to future platform capabilities.
 
-Those responsibilities belong to:
+If another project document contains an outdated execution status, phase label, or task order, this roadmap takes precedence for **execution status and sequencing**.
 
-- `PRODUCT.md` → what the product is and why it exists;
-- `WEBSITE.md` → how the website experience is structured;
-- `DESIGN.md` → how the interface should look and behave;
-- `ARCHITECTURE.md` → how the system should be built.
+This document does **not** replace the responsibility of:
 
----
+- `PRODUCT.md` → product strategy, scope, users, value proposition, and product principles;
+- `WEBSITE.md` → information architecture, page structure, UX flows, CTAs, and forms;
+- `DESIGN.md` → visual language, interface rules, responsive behavior, interaction, and accessibility;
+- `ARCHITECTURE.md` → technical implementation, code architecture, data, APIs, security, testing, and deployment;
+- `AGENTS.md` → persistent working rules for AI agents.
 
-## 2. Roadmap Principles
-
-The roadmap follows several rules.
-
-### 2.1 Validate Before Expanding
-
-Do not build advanced infrastructure before the MVP proves that users and operations need it.
-
-### 2.2 Conversion Before Platform Complexity
-
-The first objective is to prove that the website can generate and improve qualified quote requests.
-
-### 2.3 Manual Before Automated
-
-Start with reliable manual or curated workflows.
-
-Automate only when:
-
-- volume justifies it;
-- the workflow is already understood;
-- the automation can remain reliable.
-
-### 2.4 Content Before Catalog Scale
-
-El Puente should first prove that curated discovery and education create demand.
-
-Do not build a massive catalog before confirming that users benefit from it.
-
-### 2.5 Operational Reality Before Digital Features
-
-Customer accounts, tracking, checkout, and automation must reflect real operational processes.
-
-Software should not invent processes the business has not yet stabilized.
-
-### 2.6 One Phase at a Time
-
-Future architecture may be anticipated conceptually, but implementation should remain focused on the active milestone.
+The roadmap should link to those sources of truth rather than duplicate their detailed specifications.
 
 ---
 
-## 3. Product Evolution
+## 2. Execution Model
 
-The planned evolution is:
+El Puente Web uses **two planning levels**.
+
+### 2.1 Product Milestones
+
+Product milestones describe how the platform evolves over time.
+
+They answer:
+
+> **What level of product capability are we trying to achieve?**
+
+### 2.2 Build Stages
+
+Build stages describe how the current product milestone is delivered.
+
+They answer:
+
+> **What kind of work are we doing right now?**
+
+This distinction prevents ambiguous labels such as "Phase 2" from meaning both a design activity and a future operational product phase.
+
+The project should use these terms consistently:
 
 ```text
-PHASE 0
-Foundation
-    ↓
-PHASE 1
-Conversion MVP
-    ↓
-PHASE 1.5
-Content & Discovery Hub
-    ↓
-PHASE 2
-Connected Operations
-    ↓
-PHASE 3
-Customer Platform
-    ↓
-PHASE 4
-Digital Transactions
+PRODUCT MILESTONE
+= level of product capability
+
+BUILD STAGE
+= delivery discipline / implementation step
+
+TASK
+= concrete unit of work inside a build stage
 ```
-
-The roadmap is directional.
-
-Phase content may change when:
-
-- customer behavior provides new evidence;
-- operations change;
-- technical constraints become clearer;
-- business priorities change.
-
-Changes should be documented rather than introduced silently.
-
----
-
-# PART I — CURRENT STATE
-
-## 4. Current Project Status
-
-The project is currently in:
-
-> **Phase 0 — Foundation**
-
-Completed or substantially established:
-
-- [x] Website project concept defined.
-- [x] El Puente product positioning defined.
-- [x] Discovery → Education → Transaction model defined.
-- [x] Conversion-oriented MVP selected.
-- [x] Git installed and configured.
-- [x] GitHub repository created.
-- [x] Remote repository connected.
-- [x] Google Antigravity selected as the primary AI-assisted development environment.
-- [x] Documentation architecture simplified.
-- [x] English established as the project working language.
-- [x] `README.md` created.
-- [x] `AGENTS.md` created.
-- [x] `docs/PRODUCT.md` created.
-- [x] `docs/WEBSITE.md` created.
-- [x] `docs/DESIGN.md` created.
-- [x] `docs/ARCHITECTURE.md` created.
-- [x] `docs/ROADMAP.md` created.
-
-The project is now ready to transition from **documentation architecture** into **implementation foundation**.
-
----
-
-## 5. Current Milestone
-
-### Milestone
-
-> **M0 — Project Foundation**
-
-### Objective
-
-Prepare a coherent repository, documentation system, development environment, design direction, and implementation baseline before building production-facing features.
-
-### Status
-
-```text
-DOCUMENTATION     Nearly complete
-REPOSITORY        Ready
-ANTIGRAVITY       Selected
-GIT / GITHUB      Ready
-APPLICATION       Not yet fully scaffolded
-DESIGN SYSTEM     Defined conceptually
-HOMEPAGE          Not yet implemented
-QUOTE FLOW        Not yet implemented
-DEPLOYMENT        Not yet configured
-```
-
-### Exit Condition
-
-M0 is complete when:
-
-- documentation is committed to the repository;
-- all project documents reference the correct sources of truth;
-- the Next.js application is initialized and running;
-- the initial directory structure exists;
-- code-quality tooling runs successfully;
-- the first design tokens are implemented;
-- a development baseline can be built successfully.
-
----
-
-# PART II — PHASE 0: FOUNDATION
-
-## 6. Phase 0 — Foundation
-
-### Goal
-
-Create the technical and strategic foundation required to build the MVP without ambiguity.
-
-### Scope
-
-Phase 0 covers:
-
-- documentation;
-- repository setup;
-- development environment;
-- application scaffold;
-- technical conventions;
-- initial design tokens;
-- content-model baseline;
-- wireframing;
-- implementation planning.
-
----
-
-## 7. Phase 0 — Documentation
-
-### Completed
-
-- [x] Define project README.
-- [x] Define AI-agent rules.
-- [x] Define product strategy.
-- [x] Define website architecture.
-- [x] Define design system.
-- [x] Define technical architecture.
-- [x] Define execution roadmap.
-
-### Remaining
-
-- [ ] Replace the old repository documentation with the finalized English documents.
-- [ ] Verify all internal Markdown links.
-- [ ] Remove obsolete duplicate `.md` files.
-- [ ] Confirm that `AGENTS.md` points to the final documentation paths.
-- [ ] Commit documentation foundation to Git.
-
-### Acceptance Criteria
-
-Documentation is complete when:
-
-- there is one source of truth for each domain;
-- no obsolete Spanish project documentation remains active;
-- no major strategic content is duplicated unnecessarily;
-- Antigravity can identify which document owns each decision.
-
----
-
-## 8. Phase 0 — Application Scaffold
-
-### Tasks
-
-- [ ] Initialize or verify Next.js project.
-- [ ] Enable TypeScript.
-- [ ] Configure App Router.
-- [ ] Configure Tailwind CSS.
-- [ ] Confirm ESLint configuration.
-- [ ] Confirm npm scripts.
-- [ ] Configure path aliases.
-- [ ] Create `.env.example`.
-- [ ] Verify `.gitignore`.
-- [ ] Remove starter/demo content that does not belong to El Puente.
-
-### Initial Commands to Validate
-
-```bash
-npm install
-npm run dev
-npm run lint
-npm run build
-```
-
-### Acceptance Criteria
-
-- development server runs;
-- TypeScript compiles;
-- lint passes;
-- production build succeeds;
-- no starter-template content remains visible.
-
----
-
-## 9. Phase 0 — Initial Repository Structure
-
-Create only the directories required for current work.
-
-Initial structure:
-
-```text
-src/
-├── app/
-├── components/
-├── data/
-├── lib/
-└── types/
-```
-
-### Tasks
-
-- [ ] Create shared UI location.
-- [ ] Create layout-component location.
-- [ ] Create homepage-component location when implementation begins.
-- [ ] Create initial typed data source.
-- [ ] Create domain type definitions.
-- [ ] Avoid creating unused future directories.
-
-### Acceptance Criteria
-
-The codebase has a clear location for:
-
-- pages;
-- shared UI;
-- layout components;
-- feature components;
-- structured data;
-- utilities;
-- shared types.
-
----
-
-## 10. Phase 0 — Design Foundation
-
-### Tasks
-
-- [ ] Confirm official El Puente color palette.
-- [ ] Confirm final Montserrat font weights.
-- [ ] Collect approved logo files.
-- [ ] Define initial color tokens.
-- [ ] Define typography tokens.
-- [ ] Define spacing tokens.
-- [ ] Define radius tokens.
-- [ ] Define container widths.
-- [ ] Define initial responsive breakpoints.
-- [ ] Define button variants.
-- [ ] Define input styles.
-- [ ] Define focus treatment.
-
-### Acceptance Criteria
-
-A small set of design primitives is available for implementation without inventing styles inside individual components.
-
----
-
-## 11. Phase 0 — Homepage Wireframe
-
-### Objective
-
-Validate information hierarchy before visual polish.
-
-### Tasks
-
-Create mobile-first wireframes for:
-
-- [ ] Header.
-- [ ] Hero.
-- [ ] Quick product request.
-- [ ] Store discovery.
-- [ ] Why buy in the U.S.
-- [ ] Current opportunities.
-- [ ] Shopping calendar.
-- [ ] Current shipping box.
-- [ ] How it works.
-- [ ] Guides preview.
-- [ ] About preview.
-- [ ] Final quote CTA.
-- [ ] Footer.
-
-### Tools
-
-Stitch may be used for design exploration.
-
-Antigravity remains the implementation environment.
-
-### Acceptance Criteria
-
-- information order matches `WEBSITE.md`;
-- primary CTA is clear;
-- mobile flow is coherent;
-- no unnecessary sections have been introduced;
-- design direction matches `DESIGN.md`.
-
----
-
-## 12. Phase 0 — Content Inputs
-
-Before MVP implementation is considered production-ready, the project needs real business information.
-
-### Required Inputs
-
-- [ ] Official brand colors.
-- [ ] Approved logo assets.
-- [ ] Initial launch stores.
-- [ ] Initial product categories.
-- [ ] Current shipping-box information.
-- [ ] Quote-request fields confirmed with operations.
-- [ ] Official WhatsApp/contact information.
-- [ ] Delivery methods.
-- [ ] Current delivery locations.
-- [ ] Customer policies.
-- [ ] Privacy requirements.
-- [ ] FAQ answers.
-- [ ] Initial trust evidence.
-- [ ] Initial homepage imagery.
-
-Do not invent missing operational data.
-
----
-
-# PART III — PHASE 1: CONVERSION MVP
-
-## 13. Phase 1 — Conversion MVP
-
-### Objective
-
-Launch a complete, credible website that converts relevant visitors into qualified quote requests.
-
-### Core Hypothesis
-
-> If El Puente clearly communicates access to the U.S. market, provides curated discovery and trust, and makes requesting a product easy, visitors will submit qualified purchase requests.
-
----
-
-## 14. Phase 1 — Core Pages
-
-Required pages:
-
-- [ ] Homepage.
-- [ ] How It Works.
-- [ ] Request Product.
-- [ ] About.
-- [ ] Shipping Boxes.
-- [ ] FAQ.
-- [ ] Policies.
-- [ ] Privacy.
-
-Supporting discovery pages may begin in simplified form during this phase.
-
----
-
-## 15. Phase 1 — Homepage
-
-### Required Sections
-
-- [ ] Header.
-- [ ] Hero.
-- [ ] Quick product request.
-- [ ] Featured stores.
-- [ ] Why buy in the United States.
-- [ ] Selected opportunities.
-- [ ] Shopping calendar preview.
-- [ ] Current / next shipping box.
-- [ ] How It Works preview.
-- [ ] Educational-content preview.
-- [ ] About preview.
-- [ ] Final quote CTA.
-- [ ] Footer.
-
-### Acceptance Criteria
-
-- value proposition is understandable quickly;
-- primary CTA is visible above the fold on common mobile layouts;
-- user can reach quote flow without unnecessary navigation;
-- discovery exists for users without a product link;
-- shipping-cycle information is visible;
-- layout works on mobile and desktop.
-
----
-
-## 16. Phase 1 — Header and Navigation
-
-### Tasks
-
-- [ ] Implement desktop navigation.
-- [ ] Implement mobile navigation.
-- [ ] Add primary request CTA.
-- [ ] Add active/focus states.
-- [ ] Test keyboard navigation.
-- [ ] Test small mobile layouts.
-
-### Acceptance Criteria
-
-- navigation is understandable;
-- mobile menu is accessible;
-- primary conversion action remains easy to find;
-- no navigation item leads to an unfinished public dead end.
-
----
-
-## 17. Phase 1 — Quote Request
-
-### Tasks
-
-- [ ] Build request form UI.
-- [ ] Confirm required fields.
-- [ ] Implement client usability validation.
-- [ ] Implement authoritative server validation.
-- [ ] Implement submission endpoint.
-- [ ] Add spam/abuse protection.
-- [ ] Connect operational destination.
-- [ ] Implement loading state.
-- [ ] Implement error state.
-- [ ] Implement success state.
-- [ ] Preserve relevant source context.
-- [ ] Track conversion events.
-
-### Acceptance Criteria
-
-The flow works from:
-
-```text
-Homepage
-Store / Opportunity
-Direct request page
-```
-
-The business receives enough information to evaluate the request.
-
----
-
-## 18. Phase 1 — Quote Request Data
-
-Initial expected customer inputs:
-
-- [ ] Product description.
-- [ ] Product URL, optional.
-- [ ] Variant, when relevant.
-- [ ] Quantity.
-- [ ] Budget, optional.
-- [ ] Customer name.
-- [ ] WhatsApp.
-- [ ] Delivery preference, if useful.
-- [ ] Notes, optional.
-- [ ] Contact consent.
-
-Reference image support:
-
-- [ ] Decide whether image upload belongs in the first release.
-- [ ] If not, provide a lower-complexity alternative.
-
----
-
-## 19. Phase 1 — Shipping Box Surface
-
-### Tasks
-
-- [ ] Define structured shipping-box record.
-- [ ] Show current or next box on homepage.
-- [ ] Implement Shipping Boxes page.
-- [ ] Display real status.
-- [ ] Display opening date.
-- [ ] Display order deadline.
-- [ ] Display estimated shipping date.
-- [ ] Display public notes.
-- [ ] Add relevant CTA.
-
-### Acceptance Criteria
-
-A shipping date is updated in one source and reflected everywhere that consumes it.
-
----
-
-## 20. Phase 1 — Store Discovery
-
-### Objective
-
-Give users useful paths into the U.S. market without building full retailer catalogs.
-
-### Tasks
-
-- [ ] Confirm launch stores.
-- [ ] Create store domain model.
-- [ ] Create basic store data.
-- [ ] Add featured stores to homepage.
-- [ ] Implement Explore page.
-- [ ] Implement initial store pages if ready.
-- [ ] Add quote CTA from store contexts.
-
-### Acceptance Criteria
-
-Store discovery communicates:
-
-- what the retailer is relevant for;
-- what El Puente may recommend;
-- how to request a product.
-
----
-
-## 21. Phase 1 — Opportunities
-
-### Tasks
-
-- [ ] Create opportunity model.
-- [ ] Create manual opportunity data source.
-- [ ] Add homepage opportunity preview.
-- [ ] Implement opportunities page.
-- [ ] Add verification metadata.
-- [ ] Add expiration handling.
-- [ ] Add quote CTA.
-
-### Acceptance Criteria
-
-Expired offers cannot appear indistinguishably as active opportunities.
-
----
-
-## 22. Phase 1 — How It Works
-
-### Tasks
-
-- [ ] Implement process overview.
-- [ ] Explain quote step.
-- [ ] Explain confirmation.
-- [ ] Explain import process.
-- [ ] Explain delivery.
-- [ ] Add FAQ links.
-- [ ] Add request CTA.
-
-### Acceptance Criteria
-
-A first-time user can understand the purchase process without direct assistance.
-
----
-
-## 23. Phase 1 — Trust and Policies
-
-### Tasks
-
-- [ ] Publish FAQ.
-- [ ] Publish policies.
-- [ ] Publish privacy information.
-- [ ] Publish delivery information.
-- [ ] Clarify quote validity.
-- [ ] Clarify timing assumptions.
-- [ ] Clarify restrictions.
-- [ ] Add verified business contact information.
-
-### Acceptance Criteria
-
-No major customer expectation depends on hidden or undocumented information.
-
----
-
-## 24. Phase 1 — About Page
-
-### Tasks
-
-- [ ] Explain El Puente's role.
-- [ ] Explain market-access positioning.
-- [ ] Explain the difference from simple resale.
-- [ ] Add real trust evidence when available.
-- [ ] Add request CTA.
-
-Avoid generic corporate copy.
-
----
-
-## 25. Phase 1 — Analytics
-
-### Minimum Events
-
-- [ ] `view_home`
-- [ ] `click_primary_cta`
-- [ ] `start_quote_request`
-- [ ] `submit_quote_request`
-- [ ] `click_whatsapp`
-- [ ] `view_store`
-- [ ] `view_opportunity`
-- [ ] `view_shipping_box`
-
-### Acceptance Criteria
-
-The team can measure:
-
-```text
-Traffic
-→ Intent
-→ Quote Start
-→ Quote Completion
-```
-
-Do not collect unnecessary personal information in analytics.
-
----
-
-## 26. Phase 1 — Technical SEO
-
-### Tasks
-
-- [ ] Route titles.
-- [ ] Route descriptions.
-- [ ] Open Graph metadata.
-- [ ] Sitemap.
-- [ ] Robots configuration.
-- [ ] Canonical handling where required.
-- [ ] Semantic heading structure.
-- [ ] Descriptive internal links.
-- [ ] Image alt strategy.
-
-### Acceptance Criteria
-
-Production pages can be indexed correctly and shared with useful previews.
-
----
-
-## 27. Phase 1 — Performance
-
-### Tasks
-
-- [ ] Optimize homepage images.
-- [ ] Minimize unnecessary client components.
-- [ ] Optimize font delivery.
-- [ ] Avoid unnecessary third-party scripts.
-- [ ] Check layout stability.
-- [ ] Validate mobile performance.
-
-Performance should not be sacrificed for decorative effects.
-
----
-
-## 28. Phase 1 — Accessibility
-
-### Tasks
-
-- [ ] Keyboard navigation.
-- [ ] Visible focus.
-- [ ] Form labels.
-- [ ] Error associations.
-- [ ] Semantic landmarks.
-- [ ] Alt text.
-- [ ] Color contrast.
-- [ ] Reduced-motion support where required.
-- [ ] Touch target review.
-
-Target:
-
-> WCAG 2.2 AA practical baseline.
-
----
-
-## 29. Phase 1 — Production Readiness
-
-Before launch:
-
-- [ ] `npm run lint` succeeds.
-- [ ] `npm run build` succeeds.
-- [ ] Critical form flow tested.
-- [ ] Mobile navigation tested.
-- [ ] Desktop navigation tested.
-- [ ] Links checked.
-- [ ] Legal/policy pages present.
-- [ ] Production environment variables configured.
-- [ ] Production domain configured.
-- [ ] Analytics configured.
-- [ ] Error handling reviewed.
-- [ ] No secrets committed.
-- [ ] No placeholder business information visible.
-- [ ] Real mobile-device testing completed.
-
----
-
-## 30. Phase 1 Exit Criteria
-
-Phase 1 is complete when:
-
-1. the website communicates El Puente's proposition clearly;
-2. a user can submit a quote request on mobile and desktop;
-3. El Puente reliably receives the request;
-4. current shipping information can be updated centrally;
-5. curated stores and opportunities can be displayed;
-6. the process is understandable;
-7. trust information is available;
-8. analytics capture the main conversion funnel;
-9. production build is stable;
-10. the site is publicly deployable.
-
----
-
-# PART IV — PHASE 1.5: CONTENT & DISCOVERY HUB
-
-## 31. Phase 1.5 — Objective
-
-Expand El Puente from a conversion landing experience into a useful destination customers can return to for discovery and buying guidance.
-
-This phase should begin only after the Phase 1 foundation is stable.
-
----
-
-## 32. Phase 1.5 — Shopping Calendar
-
-### Tasks
-
-- [ ] Implement annual calendar page.
-- [ ] Create shopping-event data model.
-- [ ] Add confirmed vs estimated date handling.
-- [ ] Create event pages.
-- [ ] Link relevant stores.
-- [ ] Link relevant categories.
-- [ ] Link relevant shipping boxes.
-- [ ] Add quote pathways.
-
----
-
-## 33. Phase 1.5 — Guides
-
-### Tasks
-
-- [ ] Implement Guides index.
-- [ ] Implement guide pages.
-- [ ] Publish first useful guides.
-- [ ] Add related-store links.
-- [ ] Add related-event links.
-- [ ] Add relevant quote pathways.
-- [ ] Add update dates.
-- [ ] Implement editorial metadata.
-
-Initial guide candidates:
-
-- [ ] How to use Black Friday from Guatemala.
-- [ ] What may be worth buying during Prime Day.
-- [ ] How to choose sizes from U.S. stores.
-- [ ] How to identify a real discount.
-- [ ] What El Puente checks before recommending a purchase.
-- [ ] When importing may not be worth it.
-- [ ] What to check before buying electronics in the United States.
-
----
-
-## 34. Phase 1.5 — Store Pages
-
-Expand store pages with:
-
-- [ ] editorial description;
-- [ ] featured categories;
-- [ ] selected products;
-- [ ] current opportunities;
-- [ ] related guides;
-- [ ] quote CTA.
-
-Do not mirror complete retailer catalogs.
-
----
-
-## 35. Phase 1.5 — Product Recommendations
-
-### Tasks
-
-- [ ] Create reusable product record.
-- [ ] Implement product recommendation surfaces.
-- [ ] Add editorial reason.
-- [ ] Add verification context.
-- [ ] Add retailer relationship.
-- [ ] Add quote path.
-- [ ] Add status management.
-
----
-
-## 36. Phase 1.5 — Content Management Decision
-
-At this stage, evaluate whether repository-based content remains sufficient.
-
-### Continue Local Content If
-
-- updates remain manageable;
-- developers are comfortable editing content;
-- publishing frequency remains moderate.
-
-### Evaluate CMS If
-
-- non-developers need to publish frequently;
-- content volume becomes substantial;
-- preview workflow becomes important;
-- editorial state becomes operationally difficult.
-
-Do not adopt a CMS merely because the site now contains content.
-
----
-
-## 37. Phase 1.5 — SEO Expansion
-
-Potential organic topics:
-
-- retailer guides;
-- shopping-event guides;
-- product buying advice;
-- category guidance;
-- U.S. shopping timing;
-- import decision guidance.
-
-SEO content must remain useful to customers.
-
-Do not create low-value pages solely for keywords.
-
----
-
-## 38. Phase 1.5 — Content Analytics
-
-Add measurement for:
-
-- [ ] `view_guide`
-- [ ] `view_calendar_event`
-- [ ] product recommendation views
-- [ ] guide-to-quote conversion
-- [ ] event-to-quote conversion
-- [ ] store-to-quote conversion
-- [ ] recurring calendar visitors
-
----
-
-## 39. Phase 1.5 Exit Criteria
-
-Phase 1.5 is complete when:
-
-- the website contains a useful content library;
-- important U.S. shopping events are documented;
-- users can discover products through multiple paths;
-- content generates measurable quote intent;
-- content can be updated sustainably;
-- the site provides a reason to return beyond a one-time quote.
-
----
-
-# PART V — PHASE 2: CONNECTED OPERATIONS
-
-## 40. Phase 2 — Objective
-
-Connect website demand generation with El Puente's internal operational workflow.
-
-This phase should begin only after the business has enough request volume to justify operational tooling.
-
----
-
-## 41. Phase 2 — Operational Questions
-
-Before implementation, define:
-
-- Who receives quote requests?
-- Who owns each request?
-- What statuses exist?
-- What data is required?
-- What is the target response time?
-- How are quotes currently calculated?
-- How are customers contacted?
-- Where is operational history stored?
-- Which steps cause the most manual work?
-
-Do not digitize an undefined process.
-
----
-
-## 42. Phase 2 — Persistence
-
-Potential need:
-
-> Introduce a database.
-
-Before doing so, confirm requirements in `ARCHITECTURE.md`.
-
-Potential records:
-
-```text
-Quote Request
-Quote
-Customer
-Operational Note
-Status History
-```
-
-Do not introduce order/payment entities prematurely.
-
----
-
-## 43. Phase 2 — Internal Quote Management
-
-Potential capabilities:
-
-- [ ] request inbox;
-- [ ] request assignment;
-- [ ] request status;
-- [ ] internal notes;
-- [ ] quote record;
-- [ ] customer contact history;
-- [ ] source tracking;
-- [ ] timestamps;
-- [ ] filters.
-
-This interface is internal and should prioritize operational efficiency over public-site visual patterns.
-
----
-
-## 44. Phase 2 — Notifications
-
-Potential automation:
-
-- [ ] new-request notification;
-- [ ] quote-ready notification;
-- [ ] customer follow-up;
-- [ ] operational reminders.
-
-Automations should reflect real workflow rules.
-
----
-
-## 45. Phase 2 — Data Quality
-
-Measure:
-
-- missing product information;
-- incomplete variants;
-- invalid links;
-- unsupported products;
-- average processing time;
-- frequent manual corrections.
-
-Use these observations to improve the public quote form.
-
----
-
-## 46. Phase 2 — Content Operations
-
-Potential improvements:
-
-- [ ] internal content editor;
-- [ ] offer expiration reminders;
-- [ ] shipping-box update workflow;
-- [ ] price verification reminders;
-- [ ] content publishing states.
-
----
-
-## 47. Phase 2 — External Data Evaluation
-
-Evaluate selectively:
-
-- official retailer APIs;
-- affiliate feeds;
-- approved feeds;
-- notification integrations;
-- CRM integrations.
-
-Do not introduce broad scraping as the default solution.
-
----
-
-## 48. Phase 2 Exit Criteria
-
-Phase 2 is complete when:
-
-- requests can be managed reliably in one workflow;
-- operational status is structured;
-- customer follow-up is more consistent;
-- request processing can be measured;
-- content updates are sustainable;
-- the business has a reliable operational data foundation.
-
----
-
-# PART VI — PHASE 3: CUSTOMER PLATFORM
-
-## 49. Phase 3 — Objective
-
-Provide customers with persistent access to their relationship with El Puente.
-
-This phase requires mature operational data.
-
----
-
-## 50. Phase 3 — Authentication
-
-Potential capabilities:
-
-- [ ] customer registration;
-- [ ] secure login;
-- [ ] account recovery;
-- [ ] session management;
-- [ ] authorization.
-
-Authentication should use a secure managed approach unless requirements justify otherwise.
-
----
-
-## 51. Phase 3 — Customer Dashboard
-
-Potential sections:
-
-```text
-Quotes
-Orders
-Tracking
-Favorites
-Notifications
-Profile
-```
-
-Only expose data that internal operations can maintain accurately.
-
----
-
-## 52. Phase 3 — Saved Quotes
-
-Potential capabilities:
-
-- [ ] quote history;
-- [ ] quote status;
-- [ ] quote details;
-- [ ] quote validity;
-- [ ] accept / decline workflow if operationally supported.
-
----
-
-## 53. Phase 3 — Orders
-
-Potential capabilities:
-
-- [ ] order history;
-- [ ] order status;
-- [ ] product details;
-- [ ] related shipping box;
-- [ ] delivery status.
-
-Order state must match real operational processes.
-
----
-
-## 54. Phase 3 — Tracking
-
-Possible progression:
-
-```text
-Purchase Confirmed
-↓
-Ordered
-↓
-Received in U.S.
-↓
-Assigned to Shipping Box
-↓
-In Transit
-↓
-Arrived in Guatemala
-↓
-Ready for Delivery
-↓
-Delivered
-```
-
-Do not expose tracking stages that the business cannot maintain accurately.
-
----
-
-## 55. Phase 3 — Favorites
-
-Potential capabilities:
-
-- [ ] save product;
-- [ ] save store;
-- [ ] save guide;
-- [ ] follow shopping event.
-
-Favorites become more useful when linked to future alerts.
-
----
-
-## 56. Phase 3 — Alerts
-
-Potential alerts:
-
-- shipping-box opening;
-- shipping deadline;
-- retailer sale;
-- shopping event;
-- saved-product opportunity;
-- quote status.
-
-Notifications must be permission-based.
-
----
-
-## 57. Phase 3 — Personalization
-
-Only after sufficient behavior and customer data exist, evaluate:
-
-- category interests;
-- retailer interests;
-- purchase history;
-- saved products;
-- event interests.
-
-Do not infer sensitive user characteristics.
-
-Personalization should improve relevance without creating unnecessary profiling.
-
----
-
-## 58. Phase 3 Exit Criteria
-
-Phase 3 is complete when:
-
-- customers can securely access their data;
-- quotes and orders are reliable;
-- tracking reflects actual operations;
-- notifications provide useful information;
-- customer accounts reduce support friction.
-
----
-
-# PART VII — PHASE 4: DIGITAL TRANSACTIONS
-
-## 59. Phase 4 — Objective
-
-Enable more of the purchase transaction to occur directly through El Puente Web.
-
-This should be attempted only when:
-
-- quoting is stable;
-- operations are structured;
-- pricing logic is reliable;
-- payment processes are understood;
-- customer-account infrastructure is mature.
-
----
-
-## 60. Phase 4 — Checkout
-
-Potential flow:
-
-```text
-Product / Quote
-↓
-Validated Price
-↓
-Customer Confirmation
-↓
-Checkout
-↓
-Payment
-↓
-Order Creation
-↓
-Operational Processing
-```
-
-Do not build checkout around unstable manual assumptions.
-
----
-
-## 61. Phase 4 — Payments
-
-Before implementation, define:
-
-- supported payment methods;
-- currencies;
-- fees;
-- refunds;
-- failed-payment handling;
-- settlement;
-- accounting requirements;
-- fraud handling.
-
-Prefer established payment providers over custom payment processing.
-
----
-
-## 62. Phase 4 — Automated Pricing
-
-Potential long-term capability:
-
-```text
-Retail Price
-+
-Applicable Fees
-+
-Logistics
-+
-Business Rules
-=
-Customer Quote
-```
-
-Automated pricing should only be introduced when business rules are sufficiently deterministic.
-
-Do not automate ambiguous pricing.
-
----
-
-## 63. Phase 4 — Retailer Integrations
-
-Potential use cases:
-
-- product information;
-- availability;
-- price monitoring;
-- purchase automation where permitted;
-- affiliate attribution.
-
-Each retailer must be evaluated independently.
-
----
-
-## 64. Phase 4 — Intelligent Recommendations
-
-Potential future capabilities:
-
-- personalized recommendations;
-- price alerts;
-- event alerts;
-- trend detection;
-- category-based discovery;
-- purchase-timing recommendations.
-
-These features should use reliable data and preserve El Puente's editorial judgment.
-
----
-
-## 65. Phase 4 Exit Criteria
-
-Phase 4 is successful when:
-
-- customers can complete supported transactions digitally;
-- payment and pricing behavior is reliable;
-- operational systems remain synchronized;
-- transaction errors can be handled safely;
-- automation reduces friction without reducing trust.
-
----
-
-# PART VIII — BACKLOG
-
-## 66. Current Priority Backlog
-
-### Priority 0 — Foundation Completion
-
-- [ ] Place all final `.md` files in the repository.
-- [ ] Correct any outdated language references in `README.md`.
-- [ ] Remove obsolete documentation.
-- [ ] Commit documentation changes.
-- [ ] Verify Antigravity reads `AGENTS.md`.
-- [ ] Confirm project runs locally.
-
-### Priority 1 — Technical Foundation
-
-- [ ] Initialize/verify Next.js scaffold.
-- [ ] Configure TypeScript.
-- [ ] Configure Tailwind.
-- [ ] Configure linting.
-- [ ] Define base folders.
-- [ ] Define `.env.example`.
-- [ ] Implement base metadata.
-- [ ] Implement base design tokens.
-
-### Priority 2 — UX Foundation
-
-- [ ] Create mobile homepage wireframe.
-- [ ] Validate homepage hierarchy.
-- [ ] Create desktop interpretation.
-- [ ] Define header.
-- [ ] Define footer.
-- [ ] Define quote form.
-- [ ] Define store/opportunity card patterns.
-
-### Priority 3 — Core MVP
-
-- [ ] Homepage.
-- [ ] Request Product.
-- [ ] Quote endpoint.
-- [ ] How It Works.
-- [ ] Shipping Boxes.
-- [ ] About.
-- [ ] FAQ.
-- [ ] Policies.
-- [ ] Privacy.
-
-### Priority 4 — Discovery
-
-- [ ] Explore.
-- [ ] Featured stores.
-- [ ] Opportunities.
-- [ ] Initial store pages.
-- [ ] Initial educational content.
-
-### Priority 5 — Launch
-
-- [ ] Analytics.
-- [ ] SEO.
-- [ ] Accessibility QA.
-- [ ] Performance QA.
-- [ ] Production deployment.
-- [ ] Domain.
-- [ ] Real-device testing.
-
----
-
-## 67. Future Backlog
-
-Do not implement these during the MVP unless the roadmap is explicitly changed.
-
-- [ ] Customer accounts.
-- [ ] Saved quotes.
-- [ ] Orders.
-- [ ] Tracking.
-- [ ] Favorites.
-- [ ] Customer notifications.
-- [ ] Database-backed operations.
-- [ ] Internal dashboard.
-- [ ] CRM integration.
-- [ ] Checkout.
-- [ ] Payments.
-- [ ] Automated import calculation.
-- [ ] Retailer feed integration.
-- [ ] Price monitoring.
-- [ ] Personalized recommendations.
-- [ ] Automated product alerts.
-
----
-
-# PART IX — OPEN DECISIONS
-
-## 68. Business Decisions Required Before Launch
-
-- [ ] Official production domain.
-- [ ] Official brand colors.
-- [ ] Final logo assets.
-- [ ] Launch stores.
-- [ ] Launch categories.
-- [ ] Official WhatsApp/contact channels.
-- [ ] Quote response expectations.
-- [ ] Quote validity rules.
-- [ ] Accepted payment process.
-- [ ] Delivery methods.
-- [ ] Delivery locations.
-- [ ] Restricted products.
-- [ ] Return/cancellation rules.
-- [ ] Customer privacy requirements.
-- [ ] Trust evidence available for publication.
-
----
-
-## 69. Technical Decisions Still Open
-
-- [ ] Hosting provider.
-- [ ] Analytics provider.
-- [ ] Quote notification provider.
-- [ ] Spam-protection mechanism.
-- [ ] Validation library.
-- [ ] Test stack.
-- [ ] Formatter.
-- [ ] Icon library.
-- [ ] Guide-content format.
-- [ ] Image upload in MVP.
-- [ ] CI configuration.
-- [ ] CMS necessity.
-
-These should be resolved when implementation reaches the relevant requirement.
-
----
-
-## 70. Design Decisions Still Open
-
-- [ ] Final brand palette.
-- [ ] Exact font weights.
-- [ ] Font hosting strategy.
-- [ ] Iconography system.
-- [ ] Homepage wireframe.
-- [ ] Homepage final composition.
-- [ ] Button dimensions.
-- [ ] Input dimensions.
-- [ ] Core component visuals.
-- [ ] Official imagery direction.
-
----
-
-# PART X — RISKS
-
-## 71. Risk: Documentation Without Implementation
-
-### Risk
-
-The project can remain in planning mode too long.
-
-### Mitigation
-
-After core documentation is committed, move directly into:
-
-```text
-Scaffold
-→ Wireframe
-→ Components
-→ Homepage
-→ Quote Flow
-```
-
-Do not continue creating documentation unless a real implementation decision requires it.
-
----
-
-## 72. Risk: Scope Creep
-
-### Risk
-
-The MVP expands into:
-
-- ecommerce;
-- accounts;
-- tracking;
-- payments;
-- automation.
-
-### Mitigation
-
-Use the phase boundaries in this roadmap.
-
-A future feature remains future until intentionally promoted into the active phase.
-
----
-
-## 73. Risk: Generic Marketplace Experience
-
-### Risk
-
-The website becomes a product grid with no strategic differentiation.
-
-### Mitigation
-
-Require:
-
-- context;
-- editorial judgment;
-- education;
-- clear recommendation reasons.
-
----
-
-## 74. Risk: Outdated Content
-
-### Risk
-
-Prices, sales, box dates, or events become stale.
-
-### Mitigation
-
-Use:
-
-- structured records;
-- verification dates;
-- status;
-- expiration;
-- clear ownership.
-
----
-
-## 75. Risk: Operational Disconnect
-
-### Risk
-
-The website promises experiences the business cannot support.
-
-### Mitigation
-
-Validate:
-
-- quote flow;
-- response process;
-- delivery;
-- shipping deadlines;
-- payment;
-- policies;
-
-against real operations before publishing.
-
----
-
-## 76. Risk: Over-Automation
-
-### Risk
-
-Automation introduces unreliable retailer data or excessive maintenance.
-
-### Mitigation
-
-Start manually.
-
-Automate only stable, repetitive workflows.
-
----
-
-## 77. Risk: Design Overdevelopment
-
-### Risk
-
-Visual exploration delays launch.
-
-### Mitigation
-
-Validate hierarchy and conversion before polishing secondary pages.
-
-Prioritize:
-
-```text
-Homepage
-Quote
-Trust
-Core Navigation
-```
-
----
-
-## 78. Risk: AI Scope Drift
-
-### Risk
-
-Antigravity introduces architecture or features outside the approved phase.
-
-### Mitigation
-
-Use:
-
-- `AGENTS.md`;
-- this roadmap;
-- explicit acceptance criteria;
-- focused tasks;
-- diff review.
-
----
-
-# PART XI — DEFINITION OF DONE
-
-## 79. Task Definition of Done
-
-A development task is complete when applicable criteria are met:
-
-- [ ] requested behavior works;
-- [ ] implementation matches source-of-truth documentation;
-- [ ] mobile behavior reviewed;
-- [ ] accessibility considered;
-- [ ] errors handled;
-- [ ] TypeScript remains valid;
-- [ ] lint passes;
-- [ ] relevant tests pass;
-- [ ] build passes when appropriate;
-- [ ] no unrelated changes introduced;
-- [ ] no secrets added;
-- [ ] documentation updated if a documented decision changed.
-
----
-
-## 80. Feature Definition of Done
-
-A feature is complete when:
-
-- user goal is satisfied;
-- primary states are implemented;
-- loading/error/success states exist where applicable;
-- responsive behavior is correct;
-- accessibility baseline is met;
-- analytics exist when required;
-- content is real or clearly controlled;
-- implementation is maintainable.
-
----
-
-## 81. Milestone Definition of Done
-
-A milestone is complete when:
-
-1. its acceptance criteria are met;
-2. critical issues are resolved;
-3. incomplete items are explicitly moved elsewhere;
-4. documentation reflects the actual system;
-5. the next milestone can begin without relying on hidden assumptions.
-
----
-
-# PART XII — EXECUTION PROCESS
-
-## 82. Working With Antigravity
-
-For every significant task:
-
-```text
-1. Identify current milestone
-2. Read AGENTS.md
-3. Read owning source-of-truth document
-4. Inspect existing code
-5. Define smallest correct implementation
-6. Implement
-7. Validate
-8. Review diff
-9. Update docs if needed
-10. Commit
-```
-
-Antigravity should not independently redefine roadmap priorities.
-
----
-
-## 83. Task Sizing
-
-Prefer tasks small enough to:
-
-- understand;
-- review;
-- test;
-- commit independently.
 
 Example:
 
-Good:
-
 ```text
-Implement homepage hero
+Product Milestone
+└── Conversion MVP
+
+Build Stage
+└── Stage 2 — UX/UI Design
+
+Current Task
+└── 2.2 Homepage UX Architecture & Conversion Hierarchy
 ```
-
-Less useful:
-
-```text
-Build the entire website
-```
-
-Large milestones should be decomposed into focused implementation steps.
 
 ---
 
-## 84. Commit Strategy
+## 3. Current Project State
 
-Prefer focused commits.
-
-Examples:
+### 3.1 Current Position
 
 ```text
-docs: finalize product documentation
-feat: add homepage hero
-feat: add quote request form
-fix: preserve form input after submission error
-refactor: centralize shipping box data
+Product Milestone: Conversion MVP
+Build Stage: 2 — UX/UI Design
+Current Task: 2.2 Homepage UX Architecture & Conversion Hierarchy
+Status: In progress
 ```
 
-Do not combine unrelated architecture, content, and UI changes without reason.
+### 3.2 Completed Work
+
+The following build stages are considered complete enough to allow design work to proceed:
+
+- [x] Build Stage 0 — Environment
+- [x] Build Stage 1 — Specification
+
+Completed foundation work includes:
+
+- Git and GitHub repository configured;
+- Antigravity development environment prepared;
+- repository documentation architecture established;
+- `README.md` established as repository entry point;
+- `AGENTS.md` established for persistent agent instructions;
+- `PRODUCT.md` established as product source of truth;
+- `WEBSITE.md` established as web-experience source of truth;
+- `DESIGN.md` established as design-system source of truth;
+- `ARCHITECTURE.md` established as technical source of truth;
+- `ROADMAP.md` established as execution source of truth;
+- core MVP direction defined;
+- Discovery → Education → Transaction approved;
+- quote requests approved as the primary MVP conversion;
+- mobile-first experience approved;
+- curated discovery approved over complete retailer catalogs;
+- initial homepage information hierarchy defined;
+- visual direction established as minimalist, premium, editorial, professional, clear, trustworthy, and approachable.
+
+### 3.3 Foundation Dependencies Still Open
+
+Completion of Build Stages 0 and 1 does **not** mean every business or brand dependency is resolved.
+
+The following may remain open while UX architecture and low-fidelity design proceed:
+
+- official El Puente color values;
+- final logo assets for web;
+- final Montserrat delivery method and weights;
+- launch stores;
+- launch product categories;
+- current shipping-box information;
+- operationally confirmed quote fields;
+- official WhatsApp and contact information;
+- delivery methods;
+- delivery locations;
+- customer policies;
+- privacy wording;
+- FAQ answers;
+- trust evidence;
+- approved homepage imagery.
+
+These items become blocking only when the active task requires them.
 
 ---
 
-## 85. Review Strategy
+# PART I — PRODUCT ROADMAP
 
-Before moving on from a major feature, review it against:
+## 4. Product Roadmap Overview
+
+The product roadmap describes the progressive evolution of El Puente Web.
 
 ```text
-PRODUCT.md
-WEBSITE.md
-DESIGN.md
-ARCHITECTURE.md
-ROADMAP.md
+Foundation
+    ↓
+Conversion MVP
+    ↓
+Content & Discovery Hub
+    ↓
+Connected Operations
+    ↓
+Customer Platform
+    ↓
+Digital Transactions
 ```
 
-Not every document will apply equally to every change.
+The project should not implement capabilities from a later milestone merely because they are technically possible.
 
-Use the document that owns the relevant decision.
+Every future capability should be justified by:
+
+1. validated customer need;
+2. operational readiness;
+3. maintainability;
+4. measurable value;
+5. compatibility with the El Puente product strategy.
 
 ---
 
-# PART XIII — IMMEDIATE NEXT STEPS
+## 5. Milestone 0 — Foundation
 
-## 86. Next Actions After Documentation
+### Objective
 
-Once this file is added, the immediate sequence should be:
+Establish the product definition, documentation system, development environment, technical direction, design principles, and business inputs required to build the MVP deliberately.
 
-### Step 1 — Repository Cleanup
+### Core Outcomes
 
-- [ ] Put the six final Markdown documents in their intended locations.
-- [ ] Confirm file names and paths.
-- [ ] Remove obsolete duplicate documentation.
-- [ ] Correct old language references.
-- [ ] Commit.
+- repository and version control;
+- development environment;
+- product strategy;
+- website architecture;
+- design direction;
+- technical architecture;
+- roadmap;
+- MVP scope;
+- business dependencies identified;
+- launch requirements identified.
 
-### Step 2 — Antigravity Validation
+### Completion Standard
 
-- [ ] Open the repository in Antigravity.
-- [ ] Confirm root `AGENTS.md` is recognized.
-- [ ] Ask Antigravity to summarize the project from the documentation.
-- [ ] Verify the summary does not contradict the source documents.
+Foundation is sufficiently complete when the team can proceed into design and implementation without needing to redefine the product from zero.
 
-### Step 3 — Technical Scaffold
+Some unresolved brand or operational inputs may remain open if they do not block the next task.
 
-- [ ] Verify Next.js baseline.
-- [ ] Verify TypeScript.
-- [ ] Verify Tailwind.
-- [ ] Run dev/lint/build.
-- [ ] Establish base folders.
+### Status
 
-### Step 4 — Design Inputs
+**Substantially complete.**
 
-- [ ] Add official colors.
-- [ ] Add logo.
-- [ ] Add approved imagery.
-- [ ] Implement design tokens.
+Remaining dependencies are tracked in this roadmap and resolved when they become necessary.
 
-### Step 5 — Homepage Wireframe
+---
 
-- [ ] Mobile first.
-- [ ] Validate hierarchy.
-- [ ] Validate CTA.
-- [ ] Validate quote entry.
+## 6. Milestone 1 — Conversion MVP
 
-### Step 6 — First Production Components
+### Objective
 
-Recommended first implementation order:
+Launch a credible, mobile-first website that helps people discover the value of buying from the U.S. market through El Puente and converts qualified intent into structured quote requests.
+
+### Primary Conversion
+
+> **Qualified quote request**
+
+### Required Product Outcomes
+
+The MVP should provide:
+
+- clear value proposition;
+- mobile-first homepage;
+- fast path for users who already know what they want;
+- discovery path for users who do not yet know what to buy;
+- curated store and product discovery;
+- selected current opportunities;
+- shopping-calendar context;
+- current or next shipping-box information;
+- clear How It Works explanation;
+- educational content entry points;
+- trust-building information;
+- About surface;
+- FAQ;
+- Policies;
+- Privacy;
+- structured product / quote request;
+- official contact paths;
+- basic conversion measurement.
+
+### Required Core Pages
+
+- Homepage;
+- How It Works;
+- Request Product;
+- About;
+- Shipping Boxes;
+- FAQ;
+- Policies;
+- Privacy.
+
+Supporting discovery surfaces may begin in simplified form when necessary for the MVP:
+
+- Explore;
+- Opportunities;
+- Shopping Calendar;
+- Guides;
+- selected Store pages.
+
+### Non-Goals
+
+The Conversion MVP does not require:
+
+- ecommerce checkout;
+- online payments;
+- customer accounts;
+- dashboards;
+- saved favorites;
+- automated order tracking;
+- complete retailer catalog replication;
+- real-time inventory synchronization;
+- dynamic pricing engines;
+- complex personalization;
+- complex faceted search.
+
+### Status
+
+**Active product milestone.**
+
+Delivery is managed through Build Stages 2–6 below.
+
+---
+
+## 7. Milestone 1.5 — Content & Discovery Hub
+
+### Objective
+
+Expand El Puente from a conversion-focused MVP into a stronger discovery and educational platform.
+
+### Candidate Capabilities
+
+- deeper editorial guides;
+- annual shopping calendar;
+- individual event pages;
+- richer store pages;
+- category discovery;
+- curated product collections;
+- basic useful filters when content volume justifies them;
+- improved internal linking;
+- stronger technical SEO;
+- structured content-management workflow;
+- reusable social-to-web campaign landing experiences.
+
+### Entry Condition
+
+Do not begin this milestone as a separate expansion effort until the Conversion MVP is functioning and the team can maintain the required content.
+
+---
+
+## 8. Milestone 2 — Connected Operations
+
+### Objective
+
+Connect the public website with internal operational workflows so quote requests, content, and customer intent can be managed more systematically.
+
+### Candidate Capabilities
+
+- internal request-management interface;
+- quote history and statuses;
+- operational notifications;
+- lead-source tracking;
+- lead-quality tracking;
+- operational data integration;
+- semiautomated selected-product updates;
+- structured internal management of boxes and opportunities.
+
+### Entry Condition
+
+Begin only when manual MVP operations create enough volume or friction to justify internal tooling.
+
+---
+
+## 9. Milestone 3 — Customer Platform
+
+### Objective
+
+Give customers persistent access to their relationship with El Puente.
+
+### Candidate Capabilities
+
+- customer accounts;
+- saved quotes;
+- orders;
+- tracking;
+- favorites;
+- box alerts;
+- event alerts;
+- personalized recommendations.
+
+### Entry Condition
+
+Customer accounts should be introduced only when persistent customer state creates clear business and user value.
+
+---
+
+## 10. Milestone 4 — Digital Transactions
+
+### Objective
+
+Introduce direct digital transaction capabilities when El Puente's pricing, operational, financial, and customer-service processes are mature enough to support them reliably.
+
+### Candidate Capabilities
+
+- checkout;
+- payments;
+- reliable import-cost calculation;
+- automated confirmation;
+- category-specific rules;
+- retailer-specific rules;
+- product-type rules.
+
+### Entry Condition
+
+Do not introduce checkout merely to resemble ecommerce.
+
+Digital transactions require operational confidence, pricing reliability, appropriate policies, security, and maintainable business rules.
+
+---
+
+# PART II — MVP DELIVERY PLAN
+
+## 11. Build Stage Overview
+
+The active Conversion MVP is delivered through the following build stages:
+
+| Build Stage | Objective | Main Tools | Primary Output | Status |
+| --- | --- | --- | --- | --- |
+| **0 — Environment** | Configure the development ecosystem | Antigravity + GitHub | Project ready | ✅ Complete |
+| **1 — Specification** | Define product, UX, design, architecture, and execution | Markdown + Antigravity | Core documentation | ✅ Complete |
+| **2 — UX/UI Design** | Define and validate the interface before coding it | Stitch + project docs | Approved responsive design | 🟡 Active |
+| **3 — Frontend** | Convert the approved experience into the application | Stitch → Antigravity | Functional frontend | ⬜ Pending |
+| **4 — Content Integration** | Replace placeholders with real business content | Antigravity | Credible real-content MVP | ⬜ Pending |
+| **5 — Backend & Forms** | Connect quote requests and required operational behavior | Antigravity + backend/API services | Functional conversion flow | ⬜ Pending |
+| **6 — Deploy & Optimization** | Publish, validate, measure, and improve | Hosting + analytics + QA | Production MVP | ⬜ Pending |
+
+Build stages define delivery order. They do not replace the longer-term product milestones.
+
+---
+
+## 12. Build Stage 0 — Environment
+
+### Objective
+
+Configure the working ecosystem so development can proceed safely and consistently.
+
+### Required Work
+
+- [x] local development environment established;
+- [x] Git installed and configured;
+- [x] GitHub repository created;
+- [x] remote repository connected;
+- [x] push/pull workflow validated;
+- [x] Antigravity project environment established;
+- [x] repository security basics reviewed;
+- [x] secrets excluded from version control.
+
+### Exit Criteria
+
+Stage 0 is complete when the repository can be worked on locally, synchronized with GitHub, and used safely from Antigravity.
+
+### Status
+
+**Complete.**
+
+---
+
+## 13. Build Stage 1 — Specification
+
+### Objective
+
+Create a durable project specification before major design or implementation work.
+
+### Required Work
+
+- [x] repository documentation architecture defined;
+- [x] product source of truth created;
+- [x] web-experience source of truth created;
+- [x] design source of truth created;
+- [x] technical source of truth created;
+- [x] agent instructions created;
+- [x] execution roadmap established;
+- [x] MVP product direction defined;
+- [x] website role defined;
+- [x] critical user flows defined;
+- [x] homepage structure defined;
+- [x] visual design principles defined;
+- [x] major technical direction defined.
+
+### Exit Criteria
+
+Stage 1 is complete when the project can enter UX/UI design without reopening fundamental questions about what El Puente Web is supposed to be.
+
+### Status
+
+**Complete.**
+
+---
+
+## 14. Build Stage 2 — UX/UI Design
+
+### Objective
+
+Translate the approved product and website strategy into a validated responsive interface before frontend implementation.
+
+### Governing Sources
+
+Consult:
+
+- `WEBSITE.md` for page purpose, information architecture, user flows, forms, and CTA hierarchy;
+- `DESIGN.md` for layout, visual hierarchy, typography, imagery, component behavior, responsiveness, interaction, and accessibility.
+
+### Design Rule
+
+Do not use Stitch as a substitute for product or UX decisions.
+
+Stitch is used **after** the necessary hierarchy and UX logic are understood.
+
+### Stage 2 Workflow
 
 ```text
-Container
-Button
-Typography
-Header
+Design Readiness
+    ↓
+Homepage UX Architecture
+    ↓
+Mobile Low-Fidelity Wireframe
+    ↓
+Mobile UX Validation
+    ↓
+Desktop Adaptation
+    ↓
+Visual Direction
+    ↓
+Core Component Patterns
+    ↓
+High-Fidelity Stitch Design
+    ↓
+Responsive + Accessibility Review
+    ↓
+Final Design Approval
+    ↓
+Stitch → Antigravity Handoff
+```
+
+### 2.1 Design Readiness
+
+**Status:** ✅ Complete
+
+Purpose:
+
+- confirm that the product and website strategy are sufficiently defined to begin design;
+- separate design decisions from business and implementation decisions;
+- identify missing assets and operational inputs;
+- prevent premature high-fidelity work.
+
+Completed conclusions:
+
+- product positioning is sufficiently defined;
+- the primary conversion is sufficiently defined;
+- homepage structure is sufficiently defined;
+- mobile-first direction is approved;
+- visual direction is approved;
+- unresolved brand assets do not block low-fidelity UX work;
+- high-fidelity design must wait for the assets that materially affect it.
+
+---
+
+### 2.2 Homepage UX Architecture & Conversion Hierarchy
+
+**Status:** 🟡 In progress  
+**Current task:** Yes
+
+Purpose:
+
+Define the role of each homepage region before visual composition.
+
+The homepage sequence currently defined in `WEBSITE.md` is:
+
+```text
 Hero
-Quick Request
-Footer
+↓
+Quick Product Request
+↓
+Explore the U.S. Market
+↓
+Why Buy in the United States
+↓
+Current Opportunities
+↓
+Shopping Calendar
+↓
+Current / Next Shipping Box
+↓
+How It Works
+↓
+Learn to Buy Better
+↓
+About El Puente
+↓
+Final Quote Request
 ```
 
-### Step 7 — Quote Flow
+For each region, define:
+
+- user question being answered;
+- UX purpose;
+- information priority;
+- primary action;
+- secondary action only when justified;
+- destination or behavior;
+- mobile priority;
+- relationship to Discovery, Education, and Transaction;
+- trust role;
+- context that must be preserved into the quote flow.
+
+Then validate the complete page for:
+
+- duplication;
+- mobile scroll weight;
+- CTA competition;
+- excessive cognitive load;
+- dead ends;
+- missing trust transitions;
+- known-product user friction;
+- discovery-user friction;
+- unnecessary logistics emphasis.
+
+#### Exit Criteria
+
+2.2 is complete when the homepage has an approved content and conversion architecture that can be represented as a low-fidelity mobile wireframe without making new strategic decisions during layout work.
+
+---
+
+### 2.3 Mobile Low-Fidelity Wireframe
+
+**Status:** ⬜ Pending
+
+Purpose:
+
+Translate the approved homepage architecture into the smallest useful viewport first.
+
+Focus on:
+
+- section order;
+- content grouping;
+- CTA placement;
+- navigation;
+- form entry points;
+- image/content balance;
+- spacing rhythm;
+- hierarchy;
+- scroll behavior.
+
+Do **not** focus on:
+
+- final brand colors;
+- polished imagery;
+- detailed motion;
+- decorative effects;
+- final component styling.
+
+#### Exit Criteria
+
+A complete mobile homepage wireframe exists and every major section has a clear purpose, hierarchy, and next action.
+
+---
+
+### 2.4 Mobile UX Validation
+
+**Status:** ⬜ Pending
+
+Validate the mobile wireframe against:
+
+- primary user flows;
+- quote-path visibility;
+- readability;
+- tap accessibility;
+- form discoverability;
+- content comprehension;
+- section length;
+- navigation usability;
+- trust clarity;
+- absence of dead ends.
+
+#### Exit Criteria
+
+The mobile hierarchy can be approved without relying on desktop layout to solve usability problems.
+
+---
+
+### 2.5 Desktop Adaptation
+
+**Status:** ⬜ Pending
+
+Purpose:
+
+Expand the validated mobile hierarchy for larger viewports.
+
+Desktop should use additional space to improve:
+
+- editorial rhythm;
+- grouping;
+- imagery;
+- whitespace;
+- multi-column composition;
+- comparison;
+- visual pacing.
+
+Desktop should not simply stretch mobile cards across the viewport.
+
+#### Exit Criteria
+
+A desktop composition exists that preserves the same information hierarchy and user priorities as the approved mobile experience.
+
+---
+
+### 2.6 Visual Direction
+
+**Status:** ⬜ Pending
+
+Purpose:
+
+Apply the approved El Puente visual language.
+
+Required direction:
+
+- minimalist;
+- premium;
+- editorial;
+- professional;
+- clear;
+- trustworthy;
+- approachable;
+- Montserrat;
+- deliberate whitespace;
+- strong hierarchy;
+- high-quality imagery;
+- restrained motion;
+- neutral-first treatment until official brand colors are confirmed.
+
+Avoid:
+
+- generic SaaS appearance;
+- marketplace density;
+- glassmorphism;
+- decorative gradients;
+- excessive pills;
+- card-everywhere layouts;
+- fake urgency;
+- heavy shadows;
+- unnecessary 3D;
+- visual clutter.
+
+#### Dependencies Before Final Lock
+
+- official brand colors;
+- official logo assets;
+- approved retailer-logo handling;
+- final font delivery method;
+- icon library;
+- representative homepage imagery.
+
+---
+
+### 2.7 Core Component Patterns
+
+**Status:** ⬜ Pending
+
+Define only patterns justified by real page requirements.
+
+Likely core patterns include:
+
+- header / navigation;
+- buttons;
+- text links;
+- product request entry;
+- form controls;
+- store discovery pattern;
+- product / opportunity pattern;
+- shopping-event pattern;
+- shipping-box pattern;
+- guide preview;
+- trust / information callout;
+- footer;
+- loading, success, error, and empty states where required.
+
+Do not build a large abstract UI kit before real reuse exists.
+
+#### Exit Criteria
+
+The homepage and immediate MVP pages can reuse a coherent set of approved patterns without forcing unrelated content into identical cards.
+
+---
+
+### 2.8 High-Fidelity Design in Stitch
+
+**Status:** ⬜ Pending
+
+Purpose:
+
+Use Stitch to explore and refine the approved visual execution.
+
+Required approach:
+
+1. begin from approved UX hierarchy;
+2. start with the mobile concept;
+3. preserve content priorities;
+4. apply approved visual system;
+5. explore desktop composition;
+6. refine reusable component patterns;
+7. reject proposals that conflict with `DESIGN.md`;
+8. avoid allowing Stitch output to silently redefine the product.
+
+#### Exit Criteria
+
+A high-fidelity mobile and desktop design is approved for implementation.
+
+---
+
+### 2.9 Responsive + Accessibility Review
+
+**Status:** ⬜ Pending
+
+Validate:
+
+- small-mobile behavior;
+- tablet behavior;
+- desktop behavior;
+- no horizontal overflow;
+- readable typography;
+- visible primary actions;
+- approximately 44 × 44 px interactive targets where applicable;
+- WCAG 2.2 AA contrast target;
+- keyboard expectations;
+- focus-state requirements;
+- form labels;
+- error-state clarity;
+- reduced-motion considerations;
+- status information not dependent on color alone.
+
+#### Exit Criteria
+
+No major design issue prevents accessible implementation.
+
+---
+
+### 2.10 Final Design Approval
+
+**Status:** ⬜ Pending
+
+Approve:
+
+- homepage mobile composition;
+- homepage desktop composition;
+- core component visual direction;
+- form patterns and states;
+- responsive behavior;
+- imagery direction;
+- final design decisions required for implementation.
+
+Record approved system-level decisions in `DESIGN.md`.
+
+---
+
+### 2.11 Stitch → Antigravity Handoff
+
+**Status:** ⬜ Pending
+
+Prepare implementation context:
+
+- approved screens;
+- responsive intent;
+- component patterns;
+- interaction notes;
+- form-state expectations;
+- required assets;
+- unresolved items clearly labeled;
+- references to `WEBSITE.md` and `DESIGN.md`.
+
+#### Stage 2 Exit Criteria
+
+Build Stage 2 is complete when Antigravity can implement the approved experience without having to invent page hierarchy, CTA priorities, major visual rules, or core interaction behavior.
+
+---
+
+## 15. Build Stage 3 — Frontend
+
+### Objective
+
+Convert the approved UX/UI into a functional, responsive application.
+
+### Main Work
+
+- implement approved page shell;
+- implement header and navigation;
+- implement homepage;
+- implement reusable components justified by the design;
+- implement MVP routes;
+- implement responsive behavior;
+- implement accessible interaction states;
+- implement structured content interfaces;
+- preserve semantic HTML;
+- preserve design hierarchy;
+- optimize image behavior;
+- maintain typed code;
+- maintain performance discipline.
+
+### Governing Rule
+
+Implementation convenience must not silently redefine approved UX or design decisions.
+
+If implementation reveals a real design problem:
+
+1. identify the conflict;
+2. resolve it against `WEBSITE.md` / `DESIGN.md`;
+3. update the relevant source of truth if the decision changes;
+4. continue implementation.
+
+### Stage 3 Exit Criteria
+
+The frontend:
+
+- matches the approved design closely;
+- functions across target viewport ranges;
+- contains the required MVP routes;
+- supports keyboard interaction where applicable;
+- has no critical responsive defects;
+- is ready for real content and backend integration.
+
+### Status
+
+**Pending.**
+
+---
+
+## 16. Build Stage 4 — Content Integration
+
+### Objective
+
+Replace design and development placeholders with real El Puente business content.
+
+This stage is called **Content Integration**, not "Dynamic Content," because MVP content may initially use structured static data or lightweight editable content without requiring a database or complex CMS.
+
+### Required Content
+
+As applicable to the approved MVP:
+
+- official brand assets;
+- launch stores;
+- launch categories;
+- selected products;
+- current opportunities;
+- shopping-calendar events;
+- current / next shipping box;
+- How It Works content;
+- About content;
+- initial guides;
+- FAQ;
+- customer policies;
+- privacy content;
+- delivery information;
+- official contact information;
+- trust evidence;
+- real or approved imagery.
+
+### Content Integrity Requirements
+
+Do not invent:
+
+- retailer partnerships;
+- prices;
+- discounts;
+- shipping dates;
+- box dates;
+- delivery locations;
+- policies;
+- testimonials;
+- availability;
+- guarantees;
+- response times.
+
+Time-sensitive content should include appropriate verification context.
+
+### Stage 4 Exit Criteria
+
+The MVP can be reviewed as a real customer experience rather than a prototype populated with placeholder information.
+
+### Status
+
+**Pending.**
+
+---
+
+## 17. Build Stage 5 — Backend & Forms
+
+### Objective
+
+Connect the conversion experience to reliable operational behavior.
+
+### Required Work
+
+Depending on confirmed architecture and business process:
+
+- quote-request submission;
+- server-side validation;
+- client-side validation;
+- spam / abuse protection;
+- secure handling of environment variables;
+- request delivery to the approved operational channel;
+- preservation of useful context from entry surfaces;
+- success state;
+- recoverable error state;
+- duplicate-submission protection;
+- basic event tracking;
+- operational notification;
+- privacy-consistent data handling.
+
+### Quote Request Principle
+
+Collect enough information for El Puente to act.
+
+Do not collect information merely because it may be useful someday.
+
+### Stage 5 Exit Criteria
+
+A user can complete the quote-request flow from a real device and El Puente reliably receives enough information to continue the operational process.
+
+### Status
+
+**Pending.**
+
+---
+
+## 18. Build Stage 6 — Deploy & Optimization
+
+### Objective
+
+Publish the Conversion MVP, validate it in production, measure behavior, and correct launch-critical issues.
+
+### Required Work
+
+- production hosting;
+- production domain;
+- environment configuration;
+- production build validation;
+- metadata;
+- sitemap;
+- indexing configuration;
+- analytics;
+- conversion events;
+- performance testing;
+- responsive QA;
+- accessibility QA;
+- critical user-flow QA;
+- real-device mobile testing;
+- broken-link checks;
+- form-delivery checks;
+- content freshness checks;
+- launch monitoring;
+- post-launch prioritization.
+
+### Minimum Events
+
+Where technically and legally appropriate:
 
 ```text
-Form
-→ Validation
-→ Server Endpoint
-→ Operational Destination
-→ Confirmation
+view_home
+click_primary_cta
+start_quote_request
+submit_quote_request
+click_whatsapp
+view_store
+view_product
+view_guide
+view_calendar_event
+view_box
 ```
 
-This is the highest-value functional flow in the MVP.
+### Stage 6 Exit Criteria
+
+The MVP is live, measurable, operationally usable, and free of launch-blocking defects.
+
+### Status
+
+**Pending.**
 
 ---
 
-# PART XIV — ROADMAP MAINTENANCE
+# PART III — CONVERSION MVP COMPLETION
 
-## 87. Updating This Roadmap
+## 19. Conversion MVP Acceptance Criteria
 
-Update this document when:
+The Conversion MVP is considered ready when:
 
-- a milestone changes;
-- a feature moves between phases;
-- a major task is completed;
-- a major new dependency emerges;
-- a business decision changes implementation order;
-- evidence changes the product direction.
+### Value & Positioning
 
-Do not update the roadmap for trivial implementation details.
+- [ ] the value proposition is understandable within a few seconds;
+- [ ] the site does not present El Puente as a traditional reseller or inventory-based marketplace;
+- [ ] Discovery → Education → Transaction is reflected in the experience.
+
+### Conversion
+
+- [ ] the primary quote path is immediately discoverable;
+- [ ] users can provide a product link or description;
+- [ ] required and optional fields are clear;
+- [ ] relevant variants can be entered;
+- [ ] validation is understandable;
+- [ ] recoverable input is preserved after errors;
+- [ ] successful submission is clearly confirmed;
+- [ ] users understand what happens next;
+- [ ] El Puente receives the information required to act.
+
+### Discovery
+
+- [ ] users without a product link can discover useful stores, products, opportunities, or guidance;
+- [ ] recommendations include context rather than acting as an undifferentiated catalog;
+- [ ] stale opportunities are not presented as current.
+
+### Operational Information
+
+- [ ] current or next shipping-box information can be understood;
+- [ ] estimated and confirmed dates are clearly distinguished;
+- [ ] operational urgency is based on real dates;
+- [ ] contact information is accurate.
+
+### Trust
+
+- [ ] How It Works is clear;
+- [ ] About information is available;
+- [ ] FAQ reflects real operations;
+- [ ] policies reflect real business practice;
+- [ ] privacy information is published;
+- [ ] unsupported claims, fake testimonials, and fabricated review counts are absent.
+
+### Responsive & Accessibility
+
+- [ ] critical flows work on mobile and desktop;
+- [ ] mobile navigation is usable;
+- [ ] forms are easy to complete on mobile;
+- [ ] no critical horizontal overflow exists;
+- [ ] primary actions remain visible and understandable;
+- [ ] visible focus states are supported;
+- [ ] interaction does not depend on hover;
+- [ ] critical information does not depend on color alone;
+- [ ] accessibility review targets WCAG 2.2 AA.
+
+### Technical & Launch
+
+- [ ] production build succeeds;
+- [ ] critical routes work;
+- [ ] images are appropriately optimized;
+- [ ] metadata is present;
+- [ ] sitemap / indexing basics are configured;
+- [ ] sensitive values are not exposed in the repository;
+- [ ] critical analytics events are recorded;
+- [ ] quote delivery works in production;
+- [ ] critical flows have been tested on real mobile devices.
 
 ---
 
-## 88. Status Convention
+## 20. Current Priorities
+
+### Priority 1 — Complete Build Stage 2
+
+Current order:
+
+- [x] 2.1 Design Readiness
+- [ ] 2.2 Homepage UX Architecture & Conversion Hierarchy
+- [ ] 2.3 Mobile Low-Fidelity Wireframe
+- [ ] 2.4 Mobile UX Validation
+- [ ] 2.5 Desktop Adaptation
+- [ ] 2.6 Visual Direction
+- [ ] 2.7 Core Component Patterns
+- [ ] 2.8 High-Fidelity Design in Stitch
+- [ ] 2.9 Responsive + Accessibility Review
+- [ ] 2.10 Final Design Approval
+- [ ] 2.11 Stitch → Antigravity Handoff
+
+### Priority 2 — Resolve High-Impact Inputs Before They Become Blocking
+
+- [ ] confirm official brand colors;
+- [ ] confirm web-ready logo assets;
+- [ ] confirm launch stores;
+- [ ] confirm launch product categories;
+- [ ] confirm quote-request fields with operations;
+- [ ] confirm official contact channels;
+- [ ] confirm current shipping-box data;
+- [ ] confirm delivery methods and locations;
+- [ ] confirm customer policies;
+- [ ] confirm privacy requirements;
+- [ ] collect trust evidence;
+- [ ] collect homepage and content imagery.
+
+### Priority 3 — Prepare for Frontend
+
+Do not begin implementation before Stage 2 exit criteria are met.
+
+Preparation may include:
+
+- asset organization;
+- content inventory;
+- implementation notes;
+- technical dependency review.
+
+It should not include building unapproved production UI.
+
+---
+
+## 21. Pending Business Decisions
+
+Resolve these before the task that depends on them:
+
+1. What is the official production domain?
+2. What are the final El Puente brand colors?
+3. Which logo variants are approved for web?
+4. Which stores are included at launch?
+5. Which product categories are included at launch?
+6. Which fields does the team actually require to produce a quote?
+7. Which channel receives and manages quote requests?
+8. Who responds to quote requests?
+9. What response expectation may be communicated publicly?
+10. What are the quote-validity rules?
+11. What is the confirmed payment process?
+12. Which delivery methods are active?
+13. Which delivery locations are active?
+14. Which products are restricted or unsupported?
+15. What are the cancellation and return rules?
+16. What privacy language is required?
+17. What trust evidence can be published?
+18. Who owns ongoing content maintenance after launch?
+
+Do not invent answers to unresolved operational questions.
+
+---
+
+## 22. Pending Design Decisions
+
+Tracked in `DESIGN.md`; listed here only because they may affect execution timing:
+
+- [ ] official El Puente color values;
+- [ ] final Montserrat weights and delivery method;
+- [ ] official logo assets for web;
+- [ ] approved retailer-logo handling;
+- [ ] icon library;
+- [ ] final spacing-token implementation;
+- [ ] final breakpoint values;
+- [ ] final button dimensions;
+- [ ] final input dimensions;
+- [ ] accessibility validation of official palette;
+- [ ] homepage mobile wireframe;
+- [ ] homepage desktop composition;
+- [ ] core component visual approval;
+- [ ] form-state visual approval.
+
+Detailed visual decisions belong in `DESIGN.md`, not here.
+
+---
+
+## 23. Pending Technical Decisions
+
+Detailed technical decisions belong in `ARCHITECTURE.md`.
+
+Execution may eventually require decisions regarding:
+
+- production hosting;
+- production domain configuration;
+- analytics provider;
+- form-delivery mechanism;
+- spam protection;
+- persistence / database timing;
+- content-management approach;
+- operational integrations;
+- error monitoring;
+- image pipeline;
+- testing strategy;
+- deployment workflow.
+
+Technical choices should be made when the relevant build stage requires them.
+
+Avoid premature infrastructure.
+
+---
+
+## 24. Initial Backlog
+
+### High Priority — Conversion MVP
+
+- [ ] complete homepage UX architecture;
+- [ ] create mobile homepage wireframe;
+- [ ] validate mobile experience;
+- [ ] create desktop adaptation;
+- [ ] approve visual direction;
+- [ ] approve core component patterns;
+- [ ] complete high-fidelity homepage design;
+- [ ] implement frontend;
+- [ ] integrate real launch content;
+- [ ] implement quote-request flow;
+- [ ] publish current shipping-box information;
+- [ ] publish FAQ, Policies, and Privacy;
+- [ ] configure analytics;
+- [ ] complete production QA;
+- [ ] deploy MVP.
+
+### Medium Priority — Supporting Discovery
+
+- [ ] create initial store pages;
+- [ ] publish selected opportunities;
+- [ ] build useful shopping-calendar content;
+- [ ] publish initial guides;
+- [ ] strengthen internal linking;
+- [ ] establish editorial update routine;
+- [ ] prepare technical SEO and structured data where justified.
+
+### Future Priority
+
+- [ ] evaluate official feeds and APIs;
+- [ ] introduce semiautomated selected-product updates;
+- [ ] design internal operations panel;
+- [ ] add quote history and statuses;
+- [ ] add customer accounts;
+- [ ] add orders;
+- [ ] add tracking;
+- [ ] add favorites;
+- [ ] add customer alerts;
+- [ ] evaluate personalized recommendations;
+- [ ] evaluate payments;
+- [ ] evaluate checkout.
+
+Future items do not belong in the current MVP unless this roadmap is deliberately revised.
+
+---
+
+## 25. Main Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Designing before hierarchy is validated | Attractive interface with weak conversion logic | Complete UX architecture and mobile wireframe before high fidelity |
+| Overdeveloping the design system | Delayed MVP and unnecessary complexity | Create patterns only when real reuse exists |
+| Integrating too many stores too early | Delays, maintenance burden, unreliable data | Curate manually first; automate only justified sources |
+| Turning the site into a generic catalog | Loss of differentiation | Require editorial context and judgment |
+| Publishing stale prices or offers | Loss of trust | Use verification dates, validity, and editorial review |
+| Incomplete quote requests | Increased operational effort | Keep the form focused, validated, and aligned with operations |
+| Promising absolute savings or timing | Incorrect expectations and customer disputes | Use transparent language and visible conditions |
+| Depending exclusively on WhatsApp | Fragmented data and weak measurement | Capture structured website requests and use WhatsApp as follow-up where appropriate |
+| Publishing content without ownership | Rapidly outdated website | Establish clear update responsibilities |
+| Introducing databases/CMS complexity too early | Slower delivery and unnecessary maintenance | Begin with the simplest maintainable content model |
+| Adding checkout too early | Financial and operational complexity | Wait until quote and order operations are mature |
+| Allowing generated design to redefine strategy | Product drift | Evaluate Stitch output against `WEBSITE.md` and `DESIGN.md` |
+| Treating desktop as the primary design | Weak experience for expected traffic sources | Validate mobile first |
+| Using placeholder operational facts as if real | Loss of trust | Never invent dates, policies, prices, locations, or guarantees |
+
+---
+
+## 26. Execution Rules
+
+### 26.1 One Active Build Stage
+
+The project should normally have one primary active build stage.
+
+Work from later stages may be prepared only when it does not bypass unresolved decisions in the active stage.
+
+### 26.2 One Active Task
+
+Within the active build stage, identify one current task whenever practical.
+
+This prevents the project from becoming a collection of partially completed work.
+
+### 26.3 Exit Criteria Before Advancement
+
+Do not mark a build stage complete because work has started in the next stage.
+
+A stage is complete when its exit criteria are satisfied.
+
+### 26.4 Resolve Decisions When They Become Material
+
+Not every open question must be answered immediately.
+
+Resolve a dependency before it blocks the next approved task.
+
+### 26.5 No Silent Scope Expansion
+
+If new work appears during implementation:
+
+1. identify whether it is required for the current milestone;
+2. check whether an existing source of truth already covers it;
+3. add it to the roadmap only if it changes execution;
+4. defer future-platform features unless there is a documented reason to promote them.
+
+### 26.6 Keep Sources of Truth Separate
 
 Use:
 
 ```text
-[ ] Not started
-[x] Complete
+PRODUCT.md
+→ What and why
+
+WEBSITE.md
+→ Web experience
+
+DESIGN.md
+→ Appearance and interaction
+
+ARCHITECTURE.md
+→ Technical implementation
+
+ROADMAP.md
+→ Execution, status, order, priorities
 ```
 
-For complex tracking, additional status labels may be introduced later.
+Do not copy detailed decisions between documents unnecessarily.
 
-Avoid creating a project-management system inside Markdown if a dedicated task tool becomes more useful.
+### 26.7 Update This File When Execution Changes
 
----
+Update `ROADMAP.md` when:
 
-## 89. Phase Promotion Rule
-
-A future capability should move into the active phase only when:
-
-1. there is a clear user or operational need;
-2. current-phase fundamentals are stable enough;
-3. the business can support the capability;
-4. architecture implications are understood;
-5. the roadmap is updated intentionally.
-
----
-
-## 90. De-Scope Rule
-
-Features may be removed from a phase when they:
-
-- do not materially support the milestone objective;
-- introduce disproportionate complexity;
-- depend on unresolved business processes;
-- cannot be maintained reliably.
-
-De-scoping is preferable to launching unstable functionality.
+- the active task changes;
+- a build stage is completed;
+- a product milestone changes;
+- priority changes materially;
+- a dependency becomes blocking;
+- a backlog item is promoted;
+- a new execution risk is identified;
+- acceptance criteria change;
+- the approved delivery sequence changes.
 
 ---
 
-# PART XV — DECISION LOG
+## 27. How to Resume Work
 
-## 91. Roadmap Decision Log
+At the beginning of a new work session:
+
+1. synchronize the Git branch;
+2. read `AGENTS.md`;
+3. check the status block at the top of `ROADMAP.md`;
+4. consult the source-of-truth document relevant to the active task;
+5. continue the current task;
+6. update `ROADMAP.md` when task status changes;
+7. commit meaningful completed work.
+
+Current resume instruction:
+
+```text
+Product Milestone:
+Conversion MVP
+
+Build Stage:
+2 — UX/UI Design
+
+Current Task:
+2.2 Homepage UX Architecture & Conversion Hierarchy
+
+Next Task After Approval:
+2.3 Mobile Low-Fidelity Wireframe
+```
+
+---
+
+## 28. Decision Log
 
 | Date | Decision | Reason | Status |
 | --- | --- | --- | --- |
-| 2026-09-15 | Build a conversion-oriented landing experience before ecommerce. | Validate demand and quote conversion before transactional complexity. | Approved |
-| 2026-09-15 | Organize product evolution around Discovery → Education → Transaction. | Creates value before the customer already has a product link. | Approved |
-| 2026-09-15 | Use curated content before real-time retailer synchronization. | Reduces technical risk and strengthens editorial differentiation. | Approved |
-| 2026-09-15 | Use quote requests as the primary MVP conversion. | Matches the current business model without requiring checkout. | Approved |
-| 2026-09-25 | Use Google Antigravity as the primary AI-assisted development environment. | Aligns project development around an agent-aware workflow. | Approved |
-| 2026-09-25 | Standardize the repository and project documentation in English. | Keeps code, documentation, and agent instructions consistent. | Approved |
-| 2026-09-25 | Use seven core project documents only: README, AGENTS, PRODUCT, WEBSITE, DESIGN, ARCHITECTURE, and ROADMAP. | Avoids unnecessary documentation fragmentation and duplication. | Approved |
-| 2026-09-25 | Complete documentation before beginning structured MVP implementation. | Gives Antigravity clear sources of truth and reduces architectural drift. | Approved |
+| 2026-09-15 | Build a conversion-oriented web experience before full ecommerce. | Validate intent and operational flow before adding transaction complexity. | Approved |
+| 2026-09-15 | Organize the experience around Discovery → Education → Transaction. | Support customers before and after they identify a product. | Approved |
+| 2026-09-15 | Use curated store and product content before large automated catalogs. | Preserve editorial judgment and reduce technical risk. | Approved |
+| 2026-09-15 | Use quote requests as the primary MVP conversion. | Capture purchase intent without requiring inventory, accounts, or checkout. | Approved |
+| 2026-09-25 | Use seven core project documents with separated responsibilities. | Reduce duplication and contradictory project documentation. | Approved |
+| 2026-09-25 | Treat `ROADMAP.md` as the single source of truth for project execution. | Eliminate competing roadmaps and ambiguous execution status. | Approved |
+| 2026-09-25 | Separate Product Milestones from Build Stages. | Prevent conflicts such as "Phase 2" meaning both design and connected operations. | Approved |
+| 2026-09-25 | Use Build Stages 0–6 for delivery of the current MVP. | Preserve the practical workflow used to build the project while keeping the long-term product roadmap intact. | Approved |
+| 2026-09-25 | Rename the former "Dynamic Content" stage to "Content Integration." | Avoid implying that a database, CMS, or API is required before justified. | Approved |
+| 2026-09-25 | Make Build Stage 2 mobile-first and validate UX hierarchy before high-fidelity Stitch work. | Prevent visual exploration from replacing product and UX decisions. | Approved |
 
 ---
 
-## 92. Guiding Roadmap Statement
+## 29. Guiding Execution Statement
 
-> **Build only what the current phase needs, but build it cleanly enough that the next phase can grow from it.**
+> **Build the simplest credible version of El Puente Web that helps users discover, understand, trust, and act — then expand only when evidence and operations justify the next level of complexity.**
 
-The execution order should remain:
-
-```text
-FOUNDATION
-    ↓
-CONVERSION
-    ↓
-DISCOVERY
-    ↓
-OPERATIONS
-    ↓
-CUSTOMER PLATFORM
-    ↓
-TRANSACTIONS
-```
-
-The project should not measure progress by how many features exist.
-
-It should measure progress by whether each phase creates a stronger, more reliable connection between:
+For every roadmap decision, ask:
 
 ```text
-CUSTOMER INTEREST
+Does this help us deliver the current milestone?
         ↓
-BETTER PURCHASE DECISIONS
+Is it required now?
         ↓
-QUALIFIED DEMAND
+Is the relevant source of truth already clear?
         ↓
-EL PUENTE OPERATIONS
+Can we implement it without unnecessary complexity?
+        ↓
+Can the business maintain it?
 ```
 
-That is the roadmap.
+If the answer is unclear, do not silently expand scope.
+
+---
+
+## 30. Current Next Action
+
+The project should now continue with:
+
+> **Build Stage 2.2 — Homepage UX Architecture & Conversion Hierarchy**
+
+Do not begin high-fidelity Stitch design yet.
+
+The immediate objective is to approve the homepage's complete UX and conversion hierarchy so the next task can be:
+
+> **Build Stage 2.3 — Mobile Low-Fidelity Wireframe**
