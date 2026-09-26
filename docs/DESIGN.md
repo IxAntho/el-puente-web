@@ -1361,18 +1361,39 @@ Background: neutral
 
 ## 48. Iconography
 
-Use one consistent icon system.
+### 48.1 Icon Library
 
-Icons should be:
+The primary UI icon library for El Puente Web is:
 
-- simple;
-- legible;
-- stylistically consistent;
-- secondary to labels where meaning may be ambiguous.
+> **Lucide**
 
-Do not mix multiple icon styles.
+Use Lucide for standard interface actions and utility symbols, including:
 
-Avoid decorative icons that add no information.
+- navigation;
+- search;
+- arrows and chevrons;
+- external links;
+- calendar and date actions;
+- package and shipping-related actions;
+- status and informational indicators;
+- upload and close actions;
+- form-related controls.
+
+Rules:
+
+- use Lucide as the default icon system across the interface;
+- do not mix multiple general-purpose icon libraries;
+- preserve a consistent visual stroke style;
+- icons should support labels rather than replace them when meaning may be unclear;
+- icon-only buttons must include accessible labels;
+- decorative icons should be avoided unless they communicate useful information;
+- custom SVG icons should only be introduced when Lucide cannot represent a required El Puente-specific concept appropriately.
+
+Lucide icons should be imported through the application library during implementation rather than stored individually as SVG files in `public/`.
+
+Custom brand-specific icons, if required later, may be stored under:
+
+public/favicon
 
 ---
 
