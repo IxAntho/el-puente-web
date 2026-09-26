@@ -282,6 +282,23 @@ The primary type family is:
 
 Use Montserrat consistently unless a later documented decision introduces a secondary typeface.
 
+<link
+  href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap"
+  rel="stylesheet"
+/>
+
+the secondary type family is:
+
+**Inter**
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+the third type of family is:
+
+**Manrope**
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
 ---
 
 ### 6.2 Weight Guidance
@@ -289,10 +306,12 @@ Use Montserrat consistently unless a later documented decision introduces a seco
 Recommended working weights:
 
 ```text
+300 — Thin
 400 — Regular
 500 — Medium
 600 — SemiBold
 700 — Bold
+800 — Extra Bold
 ```
 
 Avoid extremely thin weights for:
@@ -410,9 +429,17 @@ Default:
 
 ### 7.1 Official Palette
 
-The final interface must use the official El Puente brand colors once confirmed.
+The final interface must use the official El Puente brand colors:
 
-Until the final values are approved:
+- #fcf1e5
+- #1d2e48
+- #ee9879
+- #4c6a92
+- #ffffff
+- #e87966
+- #f2c9d7
+- #e8a6b8
+- #d2691e
 
 - do not invent permanent brand hex values;
 - use semantic design tokens;
@@ -1325,6 +1352,10 @@ They should not visually imply:
 unless confirmed.
 
 Maintain appropriate clear space and avoid altering logos unnecessarily.
+Logo container: fixed area
+Logo itself: object-fit / contain
+Maximum height: consistent
+Background: neutral
 
 ---
 
@@ -1920,15 +1951,15 @@ Do not invent permanent answers for unresolved brand assets.
 
 Use this section for significant design-system decisions.
 
-| Date | Decision | Reason | Status |
-| --- | --- | --- | --- |
-| 2026-09-25 | Use Montserrat as the primary type family. | Maintain continuity with the existing El Puente visual identity. | Approved |
-| 2026-09-25 | Use a minimalist, premium, editorial visual direction. | Differentiate El Puente from crowded marketplaces and generic reseller sites. | Approved |
-| 2026-09-25 | Design mobile-first. | Primary discovery channels are expected to generate substantial mobile traffic. | Approved |
-| 2026-09-25 | Keep the interface primarily neutral until official brand colors are confirmed. | Avoid inventing brand values that may later conflict with the real identity. | Approved |
-| 2026-09-25 | Target WCAG 2.2 AA. | Establish accessibility as a baseline design requirement. | Approved |
-| 2026-09-25 | Avoid using cards as the universal layout pattern. | Preserve editorial hierarchy and reduce marketplace-like visual density. | Approved |
-| 2026-09-25 | Use purposeful, restrained motion. | Support clarity without creating visual distraction. | Approved |
+| Date       | Decision                                                                        | Reason                                                                          | Status   |
+| ---------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------- |
+| 2026-09-25 | Use Montserrat as the primary type family.                                      | Maintain continuity with the existing El Puente visual identity.                | Approved |
+| 2026-09-25 | Use a minimalist, premium, editorial visual direction.                          | Differentiate El Puente from crowded marketplaces and generic reseller sites.   | Approved |
+| 2026-09-25 | Design mobile-first.                                                            | Primary discovery channels are expected to generate substantial mobile traffic. | Approved |
+| 2026-09-25 | Keep the interface primarily neutral until official brand colors are confirmed. | Avoid inventing brand values that may later conflict with the real identity.    | Approved |
+| 2026-09-25 | Target WCAG 2.2 AA.                                                             | Establish accessibility as a baseline design requirement.                       | Approved |
+| 2026-09-25 | Avoid using cards as the universal layout pattern.                              | Preserve editorial hierarchy and reduce marketplace-like visual density.        | Approved |
+| 2026-09-25 | Use purposeful, restrained motion.                                              | Support clarity without creating visual distraction.                            | Approved |
 
 ---
 

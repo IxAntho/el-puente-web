@@ -9,7 +9,7 @@
 **Current product milestone:** Conversion MVP  
 **Current build stage:** Build Stage 2 — UX/UI Design  
 **Current task:** 2.2 Homepage UX Architecture & Conversion Hierarchy  
-**Current task status:** In progress  
+**Current task status:** In progress
 
 ---
 
@@ -406,15 +406,15 @@ Digital transactions require operational confidence, pricing reliability, approp
 
 The active Conversion MVP is delivered through the following build stages:
 
-| Build Stage | Objective | Main Tools | Primary Output | Status |
-| --- | --- | --- | --- | --- |
-| **0 — Environment** | Configure the development ecosystem | Antigravity + GitHub | Project ready | ✅ Complete |
-| **1 — Specification** | Define product, UX, design, architecture, and execution | Markdown + Antigravity | Core documentation | ✅ Complete |
-| **2 — UX/UI Design** | Define and validate the interface before coding it | Stitch + project docs | Approved responsive design | 🟡 Active |
-| **3 — Frontend** | Convert the approved experience into the application | Stitch → Antigravity | Functional frontend | ⬜ Pending |
-| **4 — Content Integration** | Replace placeholders with real business content | Antigravity | Credible real-content MVP | ⬜ Pending |
-| **5 — Backend & Forms** | Connect quote requests and required operational behavior | Antigravity + backend/API services | Functional conversion flow | ⬜ Pending |
-| **6 — Deploy & Optimization** | Publish, validate, measure, and improve | Hosting + analytics + QA | Production MVP | ⬜ Pending |
+| Build Stage                   | Objective                                                | Main Tools                         | Primary Output             | Status      |
+| ----------------------------- | -------------------------------------------------------- | ---------------------------------- | -------------------------- | ----------- |
+| **0 — Environment**           | Configure the development ecosystem                      | Antigravity + GitHub               | Project ready              | ✅ Complete |
+| **1 — Specification**         | Define product, UX, design, architecture, and execution  | Markdown + Antigravity             | Core documentation         | ✅ Complete |
+| **2 — UX/UI Design**          | Define and validate the interface before coding it       | Stitch + project docs              | Approved responsive design | 🟡 Active   |
+| **3 — Frontend**              | Convert the approved experience into the application     | Stitch → Antigravity               | Functional frontend        | ⬜ Pending  |
+| **4 — Content Integration**   | Replace placeholders with real business content          | Antigravity                        | Credible real-content MVP  | ⬜ Pending  |
+| **5 — Backend & Forms**       | Connect quote requests and required operational behavior | Antigravity + backend/API services | Functional conversion flow | ⬜ Pending  |
+| **6 — Deploy & Optimization** | Publish, validate, measure, and improve                  | Hosting + analytics + QA           | Production MVP             | ⬜ Pending  |
 
 Build stages define delivery order. They do not replace the longer-term product milestones.
 
@@ -530,20 +530,20 @@ Stitch → Antigravity Handoff
 
 Purpose:
 
-- confirm that the product and website strategy are sufficiently defined to begin design;
-- separate design decisions from business and implementation decisions;
-- identify missing assets and operational inputs;
-- prevent premature high-fidelity work.
+- [x] confirm that the product and website strategy are sufficiently defined to begin design;
+- [x] separate design decisions from business and implementation decisions;
+- [x] identify missing assets and operational inputs;
+- [x] prevent premature high-fidelity work.
 
 Completed conclusions:
 
-- product positioning is sufficiently defined;
-- the primary conversion is sufficiently defined;
-- homepage structure is sufficiently defined;
-- mobile-first direction is approved;
-- visual direction is approved;
-- unresolved brand assets do not block low-fidelity UX work;
-- high-fidelity design must wait for the assets that materially affect it.
+- [x] product positioning is sufficiently defined;
+- [x] the primary conversion is sufficiently defined;
+- [x] homepage structure is sufficiently defined;
+- [x] mobile-first direction is approved;
+- [x] visual direction is approved;
+- [x] unresolved brand assets do not block low-fidelity UX work;
+- [x] high-fidelity design must wait for the assets that materially affect it.
 
 ---
 
@@ -1314,22 +1314,22 @@ Future items do not belong in the current MVP unless this roadmap is deliberatel
 
 ## 25. Main Risks
 
-| Risk | Impact | Mitigation |
-| --- | --- | --- |
-| Designing before hierarchy is validated | Attractive interface with weak conversion logic | Complete UX architecture and mobile wireframe before high fidelity |
-| Overdeveloping the design system | Delayed MVP and unnecessary complexity | Create patterns only when real reuse exists |
-| Integrating too many stores too early | Delays, maintenance burden, unreliable data | Curate manually first; automate only justified sources |
-| Turning the site into a generic catalog | Loss of differentiation | Require editorial context and judgment |
-| Publishing stale prices or offers | Loss of trust | Use verification dates, validity, and editorial review |
-| Incomplete quote requests | Increased operational effort | Keep the form focused, validated, and aligned with operations |
-| Promising absolute savings or timing | Incorrect expectations and customer disputes | Use transparent language and visible conditions |
-| Depending exclusively on WhatsApp | Fragmented data and weak measurement | Capture structured website requests and use WhatsApp as follow-up where appropriate |
-| Publishing content without ownership | Rapidly outdated website | Establish clear update responsibilities |
-| Introducing databases/CMS complexity too early | Slower delivery and unnecessary maintenance | Begin with the simplest maintainable content model |
-| Adding checkout too early | Financial and operational complexity | Wait until quote and order operations are mature |
-| Allowing generated design to redefine strategy | Product drift | Evaluate Stitch output against `WEBSITE.md` and `DESIGN.md` |
-| Treating desktop as the primary design | Weak experience for expected traffic sources | Validate mobile first |
-| Using placeholder operational facts as if real | Loss of trust | Never invent dates, policies, prices, locations, or guarantees |
+| Risk                                           | Impact                                          | Mitigation                                                                          |
+| ---------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Designing before hierarchy is validated        | Attractive interface with weak conversion logic | Complete UX architecture and mobile wireframe before high fidelity                  |
+| Overdeveloping the design system               | Delayed MVP and unnecessary complexity          | Create patterns only when real reuse exists                                         |
+| Integrating too many stores too early          | Delays, maintenance burden, unreliable data     | Curate manually first; automate only justified sources                              |
+| Turning the site into a generic catalog        | Loss of differentiation                         | Require editorial context and judgment                                              |
+| Publishing stale prices or offers              | Loss of trust                                   | Use verification dates, validity, and editorial review                              |
+| Incomplete quote requests                      | Increased operational effort                    | Keep the form focused, validated, and aligned with operations                       |
+| Promising absolute savings or timing           | Incorrect expectations and customer disputes    | Use transparent language and visible conditions                                     |
+| Depending exclusively on WhatsApp              | Fragmented data and weak measurement            | Capture structured website requests and use WhatsApp as follow-up where appropriate |
+| Publishing content without ownership           | Rapidly outdated website                        | Establish clear update responsibilities                                             |
+| Introducing databases/CMS complexity too early | Slower delivery and unnecessary maintenance     | Begin with the simplest maintainable content model                                  |
+| Adding checkout too early                      | Financial and operational complexity            | Wait until quote and order operations are mature                                    |
+| Allowing generated design to redefine strategy | Product drift                                   | Evaluate Stitch output against `WEBSITE.md` and `DESIGN.md`                         |
+| Treating desktop as the primary design         | Weak experience for expected traffic sources    | Validate mobile first                                                               |
+| Using placeholder operational facts as if real | Loss of trust                                   | Never invent dates, policies, prices, locations, or guarantees                      |
 
 ---
 
@@ -1439,18 +1439,18 @@ Next Task After Approval:
 
 ## 28. Decision Log
 
-| Date | Decision | Reason | Status |
-| --- | --- | --- | --- |
-| 2026-09-15 | Build a conversion-oriented web experience before full ecommerce. | Validate intent and operational flow before adding transaction complexity. | Approved |
-| 2026-09-15 | Organize the experience around Discovery → Education → Transaction. | Support customers before and after they identify a product. | Approved |
-| 2026-09-15 | Use curated store and product content before large automated catalogs. | Preserve editorial judgment and reduce technical risk. | Approved |
-| 2026-09-15 | Use quote requests as the primary MVP conversion. | Capture purchase intent without requiring inventory, accounts, or checkout. | Approved |
-| 2026-09-25 | Use seven core project documents with separated responsibilities. | Reduce duplication and contradictory project documentation. | Approved |
-| 2026-09-25 | Treat `ROADMAP.md` as the single source of truth for project execution. | Eliminate competing roadmaps and ambiguous execution status. | Approved |
-| 2026-09-25 | Separate Product Milestones from Build Stages. | Prevent conflicts such as "Phase 2" meaning both design and connected operations. | Approved |
-| 2026-09-25 | Use Build Stages 0–6 for delivery of the current MVP. | Preserve the practical workflow used to build the project while keeping the long-term product roadmap intact. | Approved |
-| 2026-09-25 | Rename the former "Dynamic Content" stage to "Content Integration." | Avoid implying that a database, CMS, or API is required before justified. | Approved |
-| 2026-09-25 | Make Build Stage 2 mobile-first and validate UX hierarchy before high-fidelity Stitch work. | Prevent visual exploration from replacing product and UX decisions. | Approved |
+| Date       | Decision                                                                                    | Reason                                                                                                        | Status   |
+| ---------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------- |
+| 2026-09-15 | Build a conversion-oriented web experience before full ecommerce.                           | Validate intent and operational flow before adding transaction complexity.                                    | Approved |
+| 2026-09-15 | Organize the experience around Discovery → Education → Transaction.                         | Support customers before and after they identify a product.                                                   | Approved |
+| 2026-09-15 | Use curated store and product content before large automated catalogs.                      | Preserve editorial judgment and reduce technical risk.                                                        | Approved |
+| 2026-09-15 | Use quote requests as the primary MVP conversion.                                           | Capture purchase intent without requiring inventory, accounts, or checkout.                                   | Approved |
+| 2026-09-25 | Use seven core project documents with separated responsibilities.                           | Reduce duplication and contradictory project documentation.                                                   | Approved |
+| 2026-09-25 | Treat `ROADMAP.md` as the single source of truth for project execution.                     | Eliminate competing roadmaps and ambiguous execution status.                                                  | Approved |
+| 2026-09-25 | Separate Product Milestones from Build Stages.                                              | Prevent conflicts such as "Phase 2" meaning both design and connected operations.                             | Approved |
+| 2026-09-25 | Use Build Stages 0–6 for delivery of the current MVP.                                       | Preserve the practical workflow used to build the project while keeping the long-term product roadmap intact. | Approved |
+| 2026-09-25 | Rename the former "Dynamic Content" stage to "Content Integration."                         | Avoid implying that a database, CMS, or API is required before justified.                                     | Approved |
+| 2026-09-25 | Make Build Stage 2 mobile-first and validate UX hierarchy before high-fidelity Stitch work. | Prevent visual exploration from replacing product and UX decisions.                                           | Approved |
 
 ---
 
