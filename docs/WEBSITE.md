@@ -272,31 +272,368 @@ It is an orientation and conversion surface.
 
 ## 8. Homepage Structure
 
-Recommended homepage sequence:
+## 8.1 Homepage UX Architecture & Conversion Hierarchy
+
+The homepage should support two primary visitor states without forcing either through an unnecessary journey:
 
 ```text
+USER WITH CLEAR PURCHASE INTENT
+Hero / Quick Product Request
+        ↓
+Request Flow
+        ↓
+Quote Request
+```
+
+```text
+USER WITHOUT A DEFINED PRODUCT
 Hero
+    ↓
+Explore
+    ↓
+Understand Value
+    ↓
+Discover Opportunities
+    ↓
+Understand Timing
+    ↓
+Build Confidence
+    ↓
+Quote Request
+```
+
+The homepage should therefore provide an immediate conversion path while also supporting discovery, education, and trust for users who need more context before acting.
+
+The intended experience remains:
+
+```text
+DISCOVERY
+    ↓
+EDUCATION
+    ↓
+TRANSACTION
+```
+
+However, users with clear intent must be able to enter the transaction layer immediately.
+
+---
+
+### Homepage Section Architecture
+
+| Section                          | User Question                                        | UX Purpose                                                                                            | Information Priority                                                                                                              | Primary CTA                                                    | Secondary CTA                                      | Destination / Behavior                                                                                              | Mobile Priority | Product Layer           | Trust Role                                                                                                                             | Context Preservation                                                                                                      |
+| -------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Hero**                         | Why should I care about El Puente?                   | Communicate the central value proposition immediately and expose the primary conversion path.         | 1. Main promise 2. Short supporting context 3. Primary action 4. Secondary learning path                                          | **Request a Product**                                          | **See How It Works**                               | Primary → `/request-product/` Secondary → `/how-it-works/`                                                          | **High**        | Education → Transaction | Establishes clarity about what El Puente provides before introducing logistics.                                                        | Preserve campaign or referral context when available.                                                                     |
+| **Quick Product Request**        | I already know what I want. What do I do?            | Capture high-intent visitors with minimal friction.                                                   | 1. Lightweight product input 2. Clear action 3. Simple examples or helper text                                                    | **Send Request**                                               | None                                               | Capture initial product intent and continue into the complete request flow when additional information is required. | **High**        | Transaction             | Reduces uncertainty by making the first step simple and obvious.                                                                       | Preserve the product description, link, or initial request so the user does not need to enter it again.                   |
+| **Explore the U.S. Market**      | What can I buy through El Puente?                    | Give users without a product in mind a useful discovery entry point.                                  | 1. Curated stores/products/categories 2. Why they are relevant 3. Exploration path                                                | **Explore Products**                                           | **Request a Product** when contextually useful     | Primary → `/explore/` Store/product interactions → relevant discovery surface                                       | **High**        | Discovery               | Demonstrates breadth without implying that El Puente mirrors complete retailer catalogs or owns the inventory.                         | Preserve selected store, category, or product context if the user later enters the request flow.                          |
+| **Why Buy in the United States** | Why should I consider buying from the U.S. market?   | Explain the structural value of accessing another market.                                             | 1. Greater variety 2. Promotional seasons 3. Earlier launches 4. Exclusive products 5. Potential savings with appropriate caveats | No dominant CTA required                                       | Optional low-emphasis link to **Explore Products** | Continue the homepage narrative or enter `/explore/` through a tertiary action.                                     | **Medium**      | Education               | Builds credibility by explaining benefits without claiming that importing is always cheaper or better.                                 | No special quote context required.                                                                                        |
+| **Current Opportunities**        | What is worth considering right now?                 | Turn timely market information into qualified purchase intent.                                        | 1. Opportunity 2. Why it matters 3. Timing / validity 4. Verified reference information 5. Next action                            | **Request a Quote**                                            | **View Opportunities**                             | Primary → request flow with opportunity context Secondary → `/opportunities/`                                       | **High**        | Discovery → Transaction | Uses verification dates, real validity, caveats, and editorial explanation rather than artificial urgency.                             | Preserve retailer, product/campaign, opportunity identifier, and other useful context in the request flow.                |
+| **Shopping Calendar**            | When should I consider buying?                       | Help users anticipate relevant U.S. shopping periods instead of reacting only after promotions begin. | 1. Event 2. Timing/status 3. Why it matters 4. Relevant stores/categories 5. Related shipping cycle when applicable               | **View Shopping Calendar**                                     | Contextual **View Event** actions                  | Main CTA → `/calendar/` Event → `/calendar/[event]/`                                                                | **Medium**      | Discovery → Education   | Clearly distinguishes estimated and confirmed dates and prevents historical patterns from appearing guaranteed.                        | Preserve event context if the user later requests a related product.                                                      |
+| **Current / Next Shipping Box**  | When can El Puente bring my purchase?                | Make operational timing visible after purchase intent has already been established.                   | 1. Status 2. Order deadline 3. Shipping date 4. Relevant note 5. Action                                                           | State-dependent: **Request a Product** or **View Box Details** | None unless required                               | Open/appropriate cycle → request flow Other states → `/shipping-boxes/`                                             | **High**        | Education → Transaction | Uses real dates and explicit status instead of artificial countdowns or urgency.                                                       | When entering the request flow from an active box, preserve the relevant shipping-cycle context.                          |
+| **How It Works**                 | What happens after I request something?              | Explain the buying journey and reduce uncertainty about the process.                                  | 1. Find Something 2. Get a Quote 3. Confirm Purchase 4. El Puente Imports It 5. Receive It                                        | **Request a Product**                                          | **See Full Process**                               | Primary → `/request-product/` Secondary → `/how-it-works/`                                                          | **Medium–High** | Education → Transaction | One of the primary trust surfaces. Makes responsibilities and process understandable without exposing unnecessary internal complexity. | Preserve existing request context if the user has already interacted with a product, opportunity, event, or shipping box. |
+| **Learn to Buy Better**          | What should I know before making a purchase?         | Introduce El Puente's educational value and support better buying decisions.                          | 1. Relevant decision problem 2. Useful guidance 3. Related topic or opportunity                                                   | **View Guides**                                                | Contextual **Read Guide**                          | Main CTA → `/guides/` Guide → `/guides/[slug]/`                                                                     | **Medium**      | Education               | Builds authority through useful guidance, including situations where importing may not be worthwhile.                                  | Preserve guide/topic context when a relevant quote action is used.                                                        |
+| **About El Puente**              | Who is El Puente and why should I trust the service? | Reinforce positioning, legitimacy, and differentiation from a traditional reseller.                   | 1. What El Puente is 2. What problem it solves 3. How it helps 4. Why the model is different                                      | **Learn About El Puente**                                      | None                                               | → `/about/`                                                                                                         | **Medium**      | Education / Trust       | Reinforces identity, business purpose, and credibility without generic corporate language.                                             | No special quote context required.                                                                                        |
+| **Final Quote Request**          | I understand the service. What should I do next?     | Provide a strong final conversion opportunity after the visitor has received enough context.          | 1. Concise action summary 2. What happens next 3. Primary CTA 4. Alternative official contact channel when appropriate            | **Request a Quote**                                            | Alternative official contact only when appropriate | Primary → `/request-product/` or continue an existing request context                                               | **High**        | Transaction             | Sets expectations for the next step and prevents uncertainty after conversion.                                                         | Preserve any useful product, store, opportunity, guide, event, or shipping-box context accumulated during the journey.    |
+
+---
+
+## 8.2 Homepage Conversion Strategy
+
+The homepage should contain several opportunities to enter the quote flow, but they must serve different user states rather than repeat the same CTA without purpose.
+
+### Early Conversion
+
+The Hero and Quick Product Request serve visitors who already have purchase intent.
+
+These users should not be required to:
+
+- explore stores;
+- read educational content;
+- review the shopping calendar;
+- understand the complete logistics process;
+
+before submitting a request.
+
+The Quick Product Request should remain intentionally lighter than the complete request form.
+
+It should capture enough initial intent to continue the request without creating the visual or cognitive weight of the full form on the homepage.
+
+---
+
+### Contextual Conversion
+
+Discovery sections may create purchase intent.
+
+Relevant sections such as:
+
+- Explore;
+- Current Opportunities;
+- Shopping Calendar;
+- Shipping Boxes;
+- Guides;
+
+should carry useful context into the request experience whenever possible.
+
+Example:
+
+```text
+Current Opportunity
+        ↓
+Request a Quote
+        ↓
+Request form already knows:
+- opportunity;
+- retailer;
+- product or campaign;
+- relevant context.
+```
+
+Users should not be required to re-enter information the website already knows.
+
+---
+
+### Final Conversion
+
+The final quote section exists for users who needed additional understanding before taking action.
+
+It should not duplicate the complete request form unnecessarily.
+
+Its role is to provide:
+
+- a concise summary;
+- a clear primary action;
+- an explanation of what happens next;
+- an alternative official contact method when appropriate.
+
+The full request experience remains centered on `/request-product/`.
+
+---
+
+## 8.3 CTA Hierarchy
+
+The homepage should avoid presenting every interaction as a high-emphasis button.
+
+### Primary Conversion Actions
+
+Use high visual emphasis for actions such as:
+
+- **Request a Product**
+- **Request a Quote**
+- **Send Request**
+
+These actions should appear when the user's next logical step is transactional.
+
+### Secondary Actions
+
+Use supporting visual emphasis for actions such as:
+
+- **See How It Works**
+- **Explore Products**
+- **View Opportunities**
+- **View Shopping Calendar**
+- **View Guides**
+- **Learn About El Puente**
+- **View Box Details**
+
+### Contextual / Tertiary Actions
+
+Use lower-emphasis links for actions such as:
+
+- View Store;
+- View Event;
+- Read Guide;
+- View Details.
+
+A section should generally have one visually dominant action.
+
+Repeated conversion CTAs are acceptable only when they serve a different point in the user's journey.
+
+---
+
+## 8.4 Mobile Information Priority
+
+The mobile experience must preserve the following priority:
+
+```text
+1. Value proposition
+2. Immediate quote path
+3. Product discovery
+4. Current purchase opportunities
+5. Relevant operational timing
+6. Process clarity
+7. Education
+8. Brand / trust reinforcement
+9. Final conversion
+```
+
+The homepage should remain comprehensive without requiring every section to become a large content archive.
+
+Discovery and educational sections should function as **curated previews** that lead to dedicated pages.
+
+Avoid allowing:
+
+- large product grids;
+- long guide lists;
+- complete calendars;
+- full store catalogs;
+- excessive operational detail;
+
+to make the homepage unnecessarily long or marketplace-like.
+
+---
+
+## 8.5 Trust Distribution
+
+Trust should not be isolated in the About section.
+
+It should be reinforced throughout the homepage.
+
+### Hero
+
+Trust through a clear and understandable value proposition.
+
+### Explore
+
+Trust through curation and accurate representation of retailer relationships.
+
+### Opportunities
+
+Trust through verification dates, conditions, and editorial reasoning.
+
+### Shopping Calendar
+
+Trust through clear confirmed / estimated date states.
+
+### Shipping Boxes
+
+Trust through real operational dates and transparent status.
+
+### How It Works
+
+Trust through process clarity.
+
+### Learn to Buy Better
+
+Trust through useful, balanced buying guidance.
+
+### About El Puente
+
+Trust through business identity and positioning.
+
+### Final Quote Request
+
+Trust through clear expectations about what happens after submission.
+
+---
+
+## 8.6 Primary Homepage User Paths
+
+### Path A — User Already Knows the Product
+
+```text
+Homepage
 ↓
-Quick Product Request
+Hero / Quick Product Request
 ↓
-Explore the U.S. Market
+Request Flow
 ↓
-Why Buy in the United States
+Quote Request
+↓
+Confirmation
+```
+
+This path should be short and should not require exploration.
+
+---
+
+### Path B — User Knows the Need but Not the Product
+
+```text
+Homepage
+↓
+Explore
+↓
+Store / Category / Recommendation
+↓
+Relevant Product or Opportunity
+↓
+Request Quote
+```
+
+This path converts discovery into qualified purchase intent.
+
+---
+
+### Path C — User Is Opportunity Driven
+
+```text
+Homepage
 ↓
 Current Opportunities
 ↓
+Understand Why It Matters
+↓
+Request Quote
+```
+
+Time-sensitive information must remain verified and contextual.
+
+---
+
+### Path D — User Is Timing Driven
+
+```text
+Homepage
+↓
 Shopping Calendar
 ↓
-Current / Next Shipping Box
+Relevant Event
+↓
+Related Shipping Cycle
+↓
+Request Product
+```
+
+This path connects U.S. shopping timing with El Puente's operational timing.
+
+---
+
+### Path E — User Needs Trust Before Acting
+
+```text
+Homepage
 ↓
 How It Works
 ↓
-Learn to Buy Better
+Learn / About / FAQ / Policies
 ↓
-About El Puente
+Understand Expectations
 ↓
-Final Quote Request
+Request Product
 ```
+
+The user should be able to build confidence without encountering unnecessary operational complexity.
+
+---
+
+## 8.7 Architecture Review Conclusions
+
+The homepage architecture is considered valid when the following principles are preserved:
+
+1. **High-intent users receive an immediate conversion path.**
+2. **Discovery users receive meaningful alternatives to submitting a product link.**
+3. **The website communicates value before logistics.**
+4. **The Quick Product Request does not duplicate the full quote form.**
+5. **The final quote section does not unnecessarily repeat the complete form.**
+6. **Discovery sections remain curated previews rather than full catalogs.**
+7. **Trust is distributed throughout the experience rather than isolated in one section.**
+8. **Operational information appears when it becomes relevant to the purchase decision.**
+9. **Real dates, verification context, and status replace artificial urgency.**
+10. **Only one CTA should normally dominate each visual region.**
+11. **Useful context should follow the user into the quote-request flow.**
+12. **Users should never need to consume the complete homepage before taking action.**
+13. **Mobile hierarchy must remain understandable without relying on desktop composition.**
+14. **Every meaningful interaction should provide a useful next step.**
+15. **The homepage should remain an orientation and conversion surface, not an archive of all website content.**
 
 The exact visual composition is defined in `DESIGN.md`.
 
@@ -1901,13 +2238,13 @@ Do not create new pages merely because more pages make the site appear larger.
 
 Use this section for significant web-experience decisions.
 
-| Date | Decision | Reason | Status |
-| --- | --- | --- | --- |
-| 2026-09-15 | Use quote requests as the primary website conversion. | Supports the business model without requiring ecommerce infrastructure. | Approved |
-| 2026-09-15 | Structure the experience around Discovery → Education → Transaction. | Supports users before and after they identify a product. | Approved |
-| 2026-09-15 | Use curated store and product surfaces instead of complete retailer mirrors. | Preserves context and keeps the MVP maintainable. | Approved |
-| 2026-09-15 | Make mobile the primary UX baseline. | A significant share of traffic is expected from social and messaging channels. | Approved |
-| 2026-09-25 | Use English as the working language for repository documentation. | Keeps project documentation consistent. | Approved |
+| Date       | Decision                                                                     | Reason                                                                         | Status   |
+| ---------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------- |
+| 2026-09-15 | Use quote requests as the primary website conversion.                        | Supports the business model without requiring ecommerce infrastructure.        | Approved |
+| 2026-09-15 | Structure the experience around Discovery → Education → Transaction.         | Supports users before and after they identify a product.                       | Approved |
+| 2026-09-15 | Use curated store and product surfaces instead of complete retailer mirrors. | Preserves context and keeps the MVP maintainable.                              | Approved |
+| 2026-09-15 | Make mobile the primary UX baseline.                                         | A significant share of traffic is expected from social and messaging channels. | Approved |
+| 2026-09-25 | Use English as the working language for repository documentation.            | Keeps project documentation consistent.                                        | Approved |
 
 ---
 

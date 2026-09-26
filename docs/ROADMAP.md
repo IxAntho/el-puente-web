@@ -549,8 +549,7 @@ Completed conclusions:
 
 ### 2.2 Homepage UX Architecture & Conversion Hierarchy
 
-**Status:** 🟡 In progress  
-**Current task:** Yes
+**Status:** ✅ Complete
 
 Purpose:
 
@@ -582,30 +581,22 @@ About El Puente
 Final Quote Request
 ```
 
-For each region, define:
+Homepage UX Architecture & Conversion Hierarchy is complete when:
 
-- user question being answered;
-- UX purpose;
-- information priority;
-- primary action;
-- secondary action only when justified;
-- destination or behavior;
-- mobile priority;
-- relationship to Discovery, Education, and Transaction;
-- trust role;
-- context that must be preserved into the quote flow.
-
-Then validate the complete page for:
-
-- duplication;
-- mobile scroll weight;
-- CTA competition;
-- excessive cognitive load;
-- dead ends;
-- missing trust transitions;
-- known-product user friction;
-- discovery-user friction;
-- unnecessary logistics emphasis.
+- [x] every homepage section has a defined user question;
+- [x] every homepage section has a defined UX purpose;
+- [x] information priority is defined;
+- [x] primary CTA behavior is defined;
+- [x] secondary actions are limited and justified;
+- [x] mobile priorities are established;
+- [x] Discovery / Education / Transaction responsibilities are clear;
+- [x] trust responsibilities are distributed intentionally;
+- [x] quote-context preservation is defined;
+- [x] high-intent and discovery user paths are both supported;
+- [x] CTA competition has been addressed;
+- [x] unnecessary form duplication has been avoided;
+- [x] homepage scroll weight is controlled through curated previews;
+- [x] the architecture can now be translated into a mobile low-fidelity wireframe.
 
 #### Exit Criteria
 
@@ -615,7 +606,8 @@ Then validate the complete page for:
 
 ### 2.3 Mobile Low-Fidelity Wireframe
 
-**Status:** ⬜ Pending
+**Status:** 🟡 In progress
+**Current task:** Yes
 
 Purpose:
 
