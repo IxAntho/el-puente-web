@@ -606,8 +606,7 @@ Homepage UX Architecture & Conversion Hierarchy is complete when:
 
 ### 2.3 Mobile Low-Fidelity Wireframe
 
-**Status:** 🟡 In progress
-**Current task:** Yes
+**Status:** ✅ Complete
 
 Purpose:
 
@@ -637,11 +636,35 @@ Do **not** focus on:
 
 A complete mobile homepage wireframe exists and every major section has a clear purpose, hierarchy, and next action.
 
+### Mobile Wireframe Validation Criteria
+
+The mobile low-fidelity wireframe is approved when:
+
+- [x] the value proposition appears before logistics;
+- [x] the primary quote path is visible immediately;
+- [x] high-intent users have a short conversion path;
+- [x] users without a defined product have clear discovery options;
+- [x] the Quick Product Request remains lighter than the full form;
+- [x] sections follow the approved homepage architecture;
+- [x] one primary content column is preserved;
+- [x] no major section requires hover;
+- [x] CTA hierarchy remains clear;
+- [x] opportunities are curated rather than presented as a dense grid;
+- [x] shopping-calendar content is previewed rather than fully reproduced;
+- [x] the shipping box communicates timing clearly;
+- [x] How It Works remains understandable without excessive copy;
+- [x] educational content is intentionally limited on the homepage;
+- [x] About reinforces trust without becoming a full company page;
+- [x] the complete quote form is not duplicated at the bottom of the homepage;
+- [x] the footer provides useful secondary navigation without reproducing every possible route;
+- [x] the structure is ready for mobile UX validation before desktop adaptation.
+
 ---
 
 ### 2.4 Mobile UX Validation
 
-**Status:** ⬜ Pending
+**Status:** 🟡 In progress
+**Current task:** Yes
 
 Validate the mobile wireframe against:
 
