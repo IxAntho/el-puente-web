@@ -1,0 +1,832 @@
+# El Puente Web — Design System
+
+> Source of truth for visual language, responsive composition, reusable interface patterns, interaction, and accessibility.
+
+**Status:** Implementation-ready design baseline  
+**Approach:** Code-first visual refinement in Antigravity  
+**Primary design:** Mobile-first  
+**Accessibility target:** WCAG 2.2 AA  
+
+---
+
+## 1. Design Direction
+
+El Puente Web should feel:
+
+- minimalist;
+- premium;
+- editorial;
+- professional;
+- clear;
+- trustworthy;
+- approachable.
+
+It should not resemble:
+
+- a crowded marketplace;
+- a dropshipping store;
+- a generic SaaS template;
+- a discount warehouse;
+- an AI-generated trend template.
+
+Design exists to improve:
+
+```text
+CLARITY + CURATION + TRUST + ACTION
+```
+
+---
+
+## 2. Principles
+
+1. **Content before decoration.**
+2. **Editorial before marketplace.**
+3. **Mobile first.**
+4. **Whitespace is structural.**
+5. **Hierarchy before density.**
+6. **One strong action at a time.**
+7. **Real information over decorative urgency.**
+8. **Motion with purpose.**
+9. **Consistency without monotony.**
+
+Do not use a card simply because content needs a container.
+
+---
+
+## 3. Typography
+
+Primary family:
+
+> **Montserrat**
+
+Approved weights:
+
+```text
+400 Regular
+500 Medium
+600 SemiBold
+700 Bold
+```
+
+Use thin weights only for large decorative/display text when readability remains strong.
+
+### Type Scale
+
+| Role | Mobile | Desktop |
+| --- | ---: | ---: |
+| Display XL | 42–48 | 64–72 |
+| Display L | 36–42 | 48–56 |
+| H1 | 32–38 | 40–48 |
+| H2 | 26–30 | 32–36 |
+| H3 | 22–24 | 24–28 |
+| H4 | 18–20 | 20–22 |
+| Body Large | 18–20 | 18–20 |
+| Body | 16–18 | 16–18 |
+| Small | 14 | 14 |
+| Label | 12–14 | 12–14 |
+
+Line-height guidance:
+
+```text
+Display 1.0–1.1
+Headings 1.1–1.25
+Body 1.5–1.7
+```
+
+Long-form reading width: approximately 55–75 characters per line.
+
+---
+
+## 4. Color
+
+Official El Puente brand colors remain a **brand input**.
+
+Do not invent permanent brand hex values.
+
+Until official values are supplied, implementation should use a development-safe monochrome/neutral baseline and semantic tokens.
+
+Required semantic roles:
+
+```text
+background
+surface
+surface-muted
+text
+text-muted
+text-inverse
+border
+border-strong
+brand
+brand-hover
+brand-active
+brand-contrast
+success
+warning
+danger
+info
+focus
+```
+
+Rules:
+
+- neutral surfaces carry most of the interface;
+- brand color is used intentionally;
+- warning/danger colors carry real semantic meaning;
+- status must never depend on color alone;
+- official palette must pass WCAG 2.2 AA before launch.
+
+---
+
+## 5. Layout Tokens
+
+### Container
+
+```text
+max-width: 1280px
+```
+
+Suggested horizontal gutters:
+
+```text
+small mobile: 16px
+large mobile / tablet: 24px
+desktop: 32px
+```
+
+### Spacing Scale
+
+```text
+4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
+```
+
+Section spacing:
+
+```text
+mobile: 48–80px
+desktop: 80–128px
+```
+
+### Grid
+
+- Mobile: one primary column.
+- Tablet: selective two-column compositions.
+- Desktop: conceptual 12-column grid.
+- Wide desktop: keep max-width; do not stretch indefinitely.
+
+Implementation breakpoints use the project defaults defined in `ARCHITECTURE.md`.
+
+---
+
+## 6. Surfaces, Borders & Radius
+
+Prefer separation through:
+
+- whitespace;
+- typography;
+- subtle background differences;
+- borders.
+
+Use shadows only when elevation needs explanation.
+
+Radius scale:
+
+```text
+sm 6px
+md 10px
+lg 16px
+xl 24px
+pill 999px
+```
+
+Do not use oversized rounded containers everywhere.
+
+---
+
+## 7. Responsive Homepage Composition
+
+### Mobile
+
+Approved order:
+
+```text
+Header
+Hero
+Quick Product Request
+Explore
+Why Buy in the U.S.
+Current Opportunities
+Shopping Calendar
+Shipping Box
+How It Works
+Learn
+About
+Final Quote
+Footer
+```
+
+Rules:
+
+- one primary content column;
+- no essential horizontal swipe;
+- CTA hierarchy remains visible;
+- forms remain single-column;
+- no hover dependency.
+
+### Desktop
+
+Preserve the same information order.
+
+Use width to improve composition, not add more content.
+
+Recommended patterns:
+
+| Section | Desktop Composition |
+| --- | --- |
+| Hero | 5/7 or 6/6 text + visual |
+| Quick Request | Compact horizontal input + CTA |
+| Explore | 3–4 curated entries |
+| Why U.S. | Narrative + structured list |
+| Opportunities | Featured 2/3 + secondary 1/3 |
+| Calendar | Context + vertical/event timeline |
+| Shipping Box | Wide contained operational surface |
+| How It Works | 5-step horizontal sequence when readable |
+| Guides | Featured + secondary |
+| About | Image + text split |
+| Final Quote | Centered focused closing |
+
+Desktop must not simply stretch mobile cards.
+
+---
+
+## 8. Mobile UX Constraints
+
+Homepage preview limits:
+
+```text
+Explore: 3–4
+Opportunities: 1 featured + max 2 secondary
+Calendar: 1 primary + max 2 upcoming
+Guides: 1 featured + max 2 secondary
+```
+
+Quick Request:
+
+```text
+Question
+→ one input
+→ helper text
+→ Continue Request
+```
+
+The input accepts a link or short description.
+
+Sticky header is optional; do not make it a dependency.
+
+---
+
+## 9. Header & Navigation
+
+### Mobile
+
+```text
+[Logo / wordmark]                [Menu]
+```
+
+Menu:
+
+- single-level;
+- easy to dismiss;
+- keyboard accessible;
+- primary request action visually distinct.
+
+### Desktop
+
+```text
+Logo + navigation + Request a Product
+```
+
+Avoid mega menus for the MVP.
+
+---
+
+## 10. Buttons & Links
+
+### Button Hierarchy
+
+```text
+Primary   → transactional / strongest next action
+Secondary → supporting action
+Tertiary  → text/link action
+```
+
+Default button minimum height:
+
+```text
+48px
+```
+
+Minimum interactive target:
+
+```text
+44 × 44px
+```
+
+Buttons require:
+
+- default;
+- hover where applicable;
+- focus-visible;
+- active;
+- disabled;
+- loading when relevant.
+
+Do not use pill buttons universally.
+
+---
+
+## 11. Form Controls
+
+Default minimum control height:
+
+```text
+48px
+```
+
+Inputs must provide:
+
+- visible label;
+- optional/required clarity;
+- helper text when useful;
+- error association;
+- focus state;
+- disabled state;
+- autofill-safe readability.
+
+Textarea grows vertically.
+
+Do not use placeholder text as the only label.
+
+### Validation
+
+Errors must:
+
+- explain what is wrong;
+- appear near the field;
+- use text plus visual state;
+- preserve user input.
+
+### Submission
+
+Loading:
+- prevent duplicates;
+- preserve data;
+- communicate progress.
+
+Success:
+- confirm receipt;
+- explain next step.
+
+Failure:
+- preserve recoverable data;
+- offer retry or official contact.
+
+---
+
+## 12. Component Patterns
+
+Approved implementation patterns:
+
+1. Header / mobile navigation
+2. Footer
+3. Button
+4. Text link
+5. Section heading
+6. Quick request entry
+7. Input / textarea / select / checkbox / radio
+8. Store discovery item
+9. Product/recommendation item
+10. Opportunity feature
+11. Shopping-event item
+12. Shipping-box panel
+13. Process step
+14. Guide preview
+15. Status badge
+16. Information/trust callout
+17. Empty/loading/error/success state
+
+Create new patterns only when real content cannot be expressed cleanly with these.
+
+---
+
+## 13. Card Usage
+
+Cards are appropriate when a content object benefits from a clear boundary.
+
+Use selectively for:
+
+- shipping boxes;
+- opportunities;
+- products;
+- stores;
+- guides.
+
+Do not wrap plain editorial text in cards by default.
+
+Avoid equal-card grids when one item should have editorial priority.
+
+---
+
+## 14. Opportunity Pattern
+
+Hierarchy:
+
+```text
+Visual
+Retailer/context
+Title
+Why it matters
+Reference price / timing if relevant
+Verification context
+Primary action
+```
+
+Homepage:
+
+```text
+Featured opportunity
++
+up to 2 secondary opportunities
+```
+
+Avoid marketplace-style equal grids.
+
+---
+
+## 15. Shipping Box Pattern
+
+Priority:
+
+```text
+Status
+Deadline
+Estimated Shipping Date
+Relevant Note
+Action
+```
+
+Use a contained surface because these values belong to one operational object.
+
+No fake countdowns.
+
+---
+
+## 16. Process Pattern
+
+How It Works:
+
+```text
+01 Find Something
+02 Get a Quote
+03 Confirm Purchase
+04 El Puente Imports It
+05 Receive It
+```
+
+Mobile: connected vertical sequence.  
+Desktop: horizontal sequence when space allows.
+
+Keep copy concise.
+
+---
+
+## 17. Imagery
+
+Priority:
+
+1. official product imagery when appropriate;
+2. real El Puente imagery;
+3. relevant editorial photography;
+4. high-quality supporting imagery.
+
+Avoid generic stock imagery when real/product imagery communicates better.
+
+Use consistent crops within repeated content.
+
+Do not apply misleading product edits.
+
+### Text Over Images
+
+Avoid placing essential text over busy imagery.
+
+If text overlays are used:
+
+- ensure strong contrast;
+- keep copy short;
+- use a stable readable area.
+
+---
+
+## 18. Retailer Logos
+
+Retailer logos are third-party brand identifiers, not UI icons.
+
+Rules:
+
+- use official assets where practical;
+- prefer SVG;
+- preserve proportions and clear space;
+- never stretch, redraw, distort, or arbitrarily recolor;
+- use approved official variants for dark/light backgrounds;
+- do not create unofficial monochrome variants;
+- normalize visual weight through container sizing, not logo editing;
+- do not imply partnership or endorsement;
+- fallback to retailer name in text if no suitable asset exists.
+
+Suggested assets:
+
+```text
+public/retailers/logos/
+├── amazon.svg
+├── sephora.svg
+├── nike.svg
+└── ...
+```
+
+---
+
+## 19. Iconography
+
+Primary UI icon library:
+
+> **Lucide**
+
+Use Lucide for standard UI actions such as:
+
+- menu;
+- search;
+- arrow/chevron;
+- external link;
+- calendar;
+- package;
+- truck;
+- clock;
+- check;
+- alert/info;
+- close;
+- upload.
+
+Rules:
+
+- use one general-purpose icon system;
+- preserve consistent stroke style;
+- icons support labels when meaning could be unclear;
+- icon-only controls require accessible names;
+- decorative icons should be hidden from assistive technology;
+- do not mix random SVG icon sets;
+- retailer logos are not UI icons.
+
+Do not store Lucide icons manually in `public/`.
+
+Custom brand-specific icons, if truly needed:
+
+```text
+public/icons/custom/
+```
+
+---
+
+## 20. Motion
+
+Motion should communicate:
+
+- state;
+- feedback;
+- navigation;
+- continuity.
+
+Suggested durations:
+
+```text
+fast: 120–180ms
+normal: 180–280ms
+slow: 280–400ms
+```
+
+Avoid:
+
+- continuous decorative motion;
+- excessive parallax;
+- auto-playing distractions;
+- animation required to understand content.
+
+Respect `prefers-reduced-motion`.
+
+---
+
+## 21. Status, Price & Date Design
+
+### Status
+
+Always combine text with visual treatment.
+
+Examples:
+
+```text
+Open
+Upcoming
+Closed
+In Transit
+Delivered
+```
+
+### Price
+
+Suggested hierarchy:
+
+```text
+Product
+Why it matters
+Reference price
+Verification context
+Action
+```
+
+Reference retailer price must not appear to be the final El Puente quote.
+
+### Date
+
+Use explicit labels and readable date formats.
+
+Clearly distinguish:
+
+```text
+Estimated
+Confirmed
+```
+
+Deadlines may receive stronger emphasis when real.
+
+---
+
+## 22. Accessibility
+
+Target:
+
+> **WCAG 2.2 AA**
+
+Require:
+
+- adequate contrast;
+- visible focus;
+- keyboard navigation;
+- logical headings/landmarks;
+- persistent labels;
+- error associations;
+- alt-text decisions;
+- accessible names;
+- minimum practical touch targets;
+- reduced-motion support;
+- no color-only meaning.
+
+Premium styling must not reduce legibility.
+
+---
+
+## 23. Development Asset Structure
+
+```text
+public/
+├── brand/
+│   ├── logos/
+│   └── favicon/
+├── retailers/
+│   └── logos/
+├── icons/
+│   └── custom/
+└── images/
+    ├── homepage/
+    ├── products/
+    ├── opportunities/
+    ├── guides/
+    └── el-puente/
+```
+
+Fonts should not be stored locally unless the project explicitly chooses self-hosting.
+
+---
+
+## 24. Brand Inputs Still Needed
+
+These do **not** block frontend structure:
+
+- official color values;
+- final logo files/variants;
+- final homepage imagery.
+
+Implementation should use neutral development fallbacks until supplied.
+
+They **must** be resolved before final visual QA/launch.
+
+---
+
+## 25. Code-First Design Handoff
+
+The project no longer requires Stitch as a mandatory gate.
+
+Approved workflow:
+
+```text
+WEBSITE.md + DESIGN.md
+→ Antigravity mobile implementation
+→ responsive desktop expansion
+→ visual refinement in code
+→ accessibility/design QA
+→ optional Stitch exploration only if useful
+```
+
+Stitch may still be used for inspiration or alternatives, but it must not silently redefine approved hierarchy or design rules.
+
+---
+
+## 26. Design QA
+
+Before a UI task is complete, verify:
+
+### Hierarchy
+- primary message obvious;
+- primary action obvious;
+- metadata secondary.
+
+### Consistency
+- tokens reused;
+- typography/spacing consistent;
+- new patterns justified.
+
+### Responsive
+- small-mobile usable;
+- no overflow;
+- desktop improves composition rather than scaling blindly.
+
+### Accessibility
+- contrast;
+- focus;
+- keyboard;
+- labels;
+- touch targets;
+- motion preferences.
+
+### Content Integrity
+- dates/status clear;
+- reference prices correctly labeled;
+- no unsupported implication.
+
+---
+
+## 27. Anti-Patterns
+
+Avoid:
+
+- glassmorphism;
+- neon/decorative gradients;
+- blobs;
+- excessive blur/glow;
+- unnecessary 3D;
+- oversized pills everywhere;
+- cards everywhere;
+- dense marketplace grids;
+- generic AI-startup aesthetics;
+- excessive badges/icons;
+- busy text-over-image;
+- fake urgency;
+- dark patterns;
+- arbitrary spacing/radius/shadow values.
+
+---
+
+## 28. Design Decisions
+
+| Decision | Status |
+| --- | --- |
+| Montserrat primary typeface | Approved |
+| Weights 400/500/600/700 | Approved |
+| Minimalist premium editorial direction | Approved |
+| Mobile-first | Approved |
+| WCAG 2.2 AA target | Approved |
+| Neutral development palette until official colors | Approved |
+| 1280px max container | Approved |
+| Spacing scale defined above | Approved |
+| Button/control sizing defined above | Approved |
+| Lucide icon library | Approved |
+| Retailer-logo handling defined above | Approved |
+| Homepage mobile composition | Approved |
+| Homepage desktop adaptation | Approved |
+| Core component patterns | Approved |
+| Form-state requirements | Approved |
+| Code-first design refinement; Stitch optional | Approved |
+| Official brand colors/logo imagery | Required before final launch QA |
+
+---
+
+## 29. Guiding Statement
+
+> **El Puente Web should feel like a curated gateway to the U.S. market, not a crowded store.**

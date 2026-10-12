@@ -1,0 +1,805 @@
+# El Puente Web — Website
+
+> Source of truth for information architecture, page responsibilities, navigation, user flows, CTAs, forms, and functional UX.
+
+**Status:** Implementation-ready  
+**Product focus:** Conversion MVP  
+**Primary market:** Guatemala  
+**Public experience:** Spanish  
+
+---
+
+## 1. Ownership
+
+`WEBSITE.md` owns:
+
+- sitemap/navigation;
+- page responsibilities;
+- homepage hierarchy;
+- CTAs;
+- forms/request behavior;
+- critical user flows;
+- trust/freshness UX;
+- functional acceptance criteria.
+
+| Topic | Owner |
+| --- | --- |
+| Product | `PRODUCT.md` |
+| Visual / interaction design | `DESIGN.md` |
+| Technical implementation | `ARCHITECTURE.md` |
+| Execution | `ROADMAP.md` |
+
+---
+
+## 2. UX Objective
+
+> **Help users understand El Puente quickly and move naturally toward a qualified quote request.**
+
+```text
+INTEREST → UNDERSTANDING → CONFIDENCE → QUOTE REQUEST
+```
+
+Support:
+
+- users with a known product;
+- users with a need but no product;
+- discovery-driven users;
+- event/promotion-driven users;
+- trust-seeking users;
+- users checking shipping timing.
+
+A visitor should not need to understand the entire website before acting.
+
+---
+
+## 3. UX Principles
+
+1. Value before logistics.
+2. Mobile first.
+3. Short path for high intent.
+4. Discovery for uncertain users.
+5. Context before conversion.
+6. Trust through clarity.
+7. Real urgency only.
+8. No dead ends.
+9. Preserve known context.
+10. Curation over density.
+
+---
+
+## 4. Navigation
+
+```text
+Explore
+Opportunities
+Shopping Calendar
+How It Works
+Guides
+Shipping Boxes
+About
+Request a Product
+```
+
+Primary conversion CTA:
+
+> **Request a Product**
+
+Mobile navigation remains single-level.
+
+---
+
+## 5. Sitemap
+
+```text
+/
+├── explore/
+│   └── [store]/
+├── opportunities/
+├── calendar/
+│   └── [event]/
+├── how-it-works/
+├── guides/
+│   └── [slug]/
+├── shipping-boxes/
+├── about/
+├── request-product/
+├── faq/
+├── policies/
+└── privacy/
+```
+
+Accounts, orders, tracking, favorites, and checkout are future-scope only.
+
+---
+
+## 6. Page Matrix
+
+| Route | Responsibility | Primary Outcome |
+| --- | --- | --- |
+| `/` | Orient, build interest/trust, convert | Request Product / Quote |
+| `/explore/` | Curated discovery | Explore / Request |
+| `/explore/[store]/` | Retailer relevance + selected content | View / Request |
+| `/opportunities/` | Current purchase opportunities | Request Quote |
+| `/calendar/` | Relevant U.S. shopping periods | View Event |
+| `/calendar/[event]/` | Event guidance and preparation | Request Product |
+| `/how-it-works/` | Process clarity | Request Product |
+| `/guides/` | Educational content index | Read Guide |
+| `/guides/[slug]/` | Purchase-decision guidance | Contextual action |
+| `/shipping-boxes/` | Shipping-cycle information | Request / Details |
+| `/about/` | Positioning and trust | Learn / Request |
+| `/request-product/` | Main conversion form | Request Quote |
+| `/faq/` | Resolve friction | Relevant next action |
+| `/policies/` | Real business rules | Understand conditions |
+| `/privacy/` | Data handling | Understand privacy |
+
+---
+
+## 7. Homepage
+
+### Questions Answered
+
+1. Why should I care?
+2. What can I buy?
+3. Why buy in the U.S.?
+4. What is worth considering now?
+5. When should I buy?
+6. How does El Puente work?
+7. Can I trust it?
+8. What should I do next?
+
+The homepage is an orientation and conversion surface, not a full archive.
+
+### Approved Order
+
+```text
+Hero
+↓
+Quick Product Request
+↓
+Explore the U.S. Market
+↓
+Why Buy in the United States
+↓
+Current Opportunities
+↓
+Shopping Calendar
+↓
+Current / Next Shipping Box
+↓
+How It Works
+↓
+Learn to Buy Better
+↓
+About El Puente
+↓
+Final Quote Request
+```
+
+### Architecture
+
+| Section | Purpose | Main Action | Priority |
+| --- | --- | --- | --- |
+| Hero | Immediate value | Request a Product | High |
+| Quick Request | Capture high intent | Continue Request | High |
+| Explore | Create discovery | Explore Products | High |
+| Why U.S. | Explain value | No dominant CTA | Medium |
+| Opportunities | Convert timely relevance | Request a Quote | High |
+| Calendar | Anticipate timing | View Calendar | Medium |
+| Shipping Box | Show operational timing | State-dependent | High |
+| How It Works | Reduce uncertainty | Request a Product | Medium–High |
+| Learn | Improve decisions | View Guides | Medium |
+| About | Reinforce trust | Learn About El Puente | Medium |
+| Final Quote | Close the journey | Request a Quote | High |
+
+### Homepage Limits
+
+- Explore: 3–4 featured entries.
+- Opportunities: 1 featured + up to 2 secondary.
+- Calendar: 1 primary + up to 2 upcoming.
+- Guides: 1 featured + up to 2 secondary.
+- Never reproduce complete destination collections on the homepage.
+
+---
+
+## 8. Homepage Section Contract
+
+### Hero
+
+Must contain:
+
+- value proposition;
+- short supporting copy;
+- `Request a Product`;
+- `See How It Works`;
+- relevant visual.
+
+Do not lead with freight, warehouse, box dimensions, or long logistics copy.
+
+### Quick Product Request
+
+```text
+Product link or short description
+→ Continue Request
+→ Full request flow if needed
+```
+
+Rules:
+
+- one initial input;
+- accepts link, product name, or short description;
+- initial value persists into full request flow;
+- no full customer form on homepage;
+- use `Continue Request`, not `Send Request`, while more data is required.
+
+### Explore
+
+Curated retailers/categories/products/collections.
+
+Do not imply:
+
+- complete retailer catalogs;
+- partnership;
+- real-time inventory unless verified.
+
+### Why Buy in the U.S.
+
+Topics:
+
+- greater variety;
+- promotional periods;
+- earlier launches;
+- exclusive products;
+- potential savings.
+
+Never claim importing is always cheaper.
+
+### Opportunities
+
+When relevant show:
+
+- retailer;
+- product/campaign;
+- why it matters;
+- verified reference price;
+- verification date;
+- validity/deadline;
+- caveats;
+- quote action.
+
+Expired information must not look active.
+
+### Shopping Calendar
+
+```text
+U.S. EVENT → PURCHASE OPPORTUNITY → EL PUENTE SHIPPING CONTEXT
+```
+
+Clearly distinguish estimated and confirmed dates.
+
+### Shipping Box
+
+Show:
+
+- name/number;
+- status;
+- order deadline;
+- estimated shipping date;
+- public note;
+- next action.
+
+Status model:
+
+```text
+Upcoming | Open | Closed | In Transit | Delivered
+```
+
+### How It Works
+
+```text
+Find Something
+→ Get a Quote
+→ Confirm Purchase
+→ El Puente Imports It
+→ Receive It
+```
+
+### Learn
+
+Content supports real purchase decisions; it is not a generic blog.
+
+### About
+
+Answer:
+
+- What is El Puente?
+- What problem does it solve?
+- How is it different from a simple reseller?
+- Why trust the process?
+
+### Final Quote
+
+Show:
+
+- concise closing context;
+- what happens next;
+- `Request a Quote`;
+- optional official contact.
+
+Do not duplicate the complete form.
+
+---
+
+## 9. Quote Request
+
+Route:
+
+```text
+/request-product/
+```
+
+Purpose:
+
+> **Collect only enough information for El Puente to evaluate and continue a purchase request.**
+
+### Field Contract
+
+| Group | Fields |
+| --- | --- |
+| Product | description; optional link; optional image; variant when relevant; quantity |
+| Optional Context | budget; preferred retailer; notes |
+| Customer | name; WhatsApp; delivery preference if known; consent |
+
+Exact fields may be adjusted only to match real operations.
+
+Primary CTA:
+
+> **Request a Quote**
+
+After submission:
+
+- confirm receipt;
+- explain next step;
+- show operational follow-up context;
+- show official contact when appropriate.
+
+Do not promise a response time until confirmed by the business.
+
+---
+
+## 10. Context Preservation
+
+Request entry points may include:
+
+- homepage;
+- store;
+- recommendation;
+- opportunity;
+- guide;
+- event;
+- shipping box;
+- campaign;
+- direct route.
+
+Known context should be carried into the request whenever possible.
+
+```text
+Opportunity → Request Quote → opportunity/store/product context preserved
+Store Product → Request → retailer/product context preserved
+```
+
+---
+
+## 11. Critical Flows
+
+### Product-Ready
+
+```text
+Entry
+→ Request / Quick Request
+→ Product Details
+→ Contact
+→ Submit
+→ Confirmation
+```
+
+### Need-Driven
+
+```text
+Homepage
+→ Explore
+→ Store / Category / Recommendation
+→ Product / Opportunity
+→ Request
+```
+
+### Opportunity-Driven
+
+```text
+Homepage / Opportunities
+→ Opportunity
+→ Relevance
+→ Request
+```
+
+### Timing-Driven
+
+```text
+Calendar
+→ Event
+→ Categories / Stores
+→ Shipping Context
+→ Request or Return Later
+```
+
+### Trust-Seeking
+
+```text
+Homepage
+→ How It Works
+→ FAQ / Policies / About
+→ Request
+```
+
+### Social Traffic
+
+```text
+Social Campaign
+→ Matching Website Content
+→ Relevant Recommendation
+→ Direct Request Path
+```
+
+Specific campaigns should not default to the generic homepage when a better destination exists.
+
+---
+
+## 12. CTA System
+
+### Primary
+- `Request a Product`
+- `Request a Quote`
+- `Continue Request`
+
+### Secondary
+- `Explore Products`
+- `See How It Works`
+- `View Opportunities`
+- `View Shopping Calendar`
+- `View Guides`
+- `View Box Details`
+- `Learn About El Puente`
+
+### Tertiary
+- `View Store`
+- `View Event`
+- `Read Guide`
+
+Rules:
+
+- one dominant action per region;
+- do not make every link a button;
+- action text must describe what happens;
+- repeated transactional CTAs are acceptable at different intent stages.
+
+---
+
+## 13. Discovery Content Rules
+
+Store/discovery surfaces should explain:
+
+- why the retailer/category matters;
+- selected products;
+- current opportunities;
+- related guidance;
+- how to request something.
+
+Do not:
+
+- mirror full catalogs;
+- imply partnership unless verified;
+- imply real-time inventory unless verified;
+- display stale promotions as current.
+
+---
+
+## 14. Opportunities, Events, Guides & Boxes
+
+### Opportunities
+
+May include:
+
+- verified promotions;
+- seasonal events;
+- limited launches;
+- strong-value situations;
+- strategically timed recommendations.
+
+Editorial explanation is required.
+
+### Calendar / Events
+
+Show:
+
+- event name;
+- confirmed or estimated date;
+- relevant retailers/categories;
+- short explanation;
+- related shipping context where relevant.
+
+Historical recurring dates are not guaranteed future dates.
+
+### Guides
+
+```text
+Title
+→ Summary
+→ Guidance
+→ Examples
+→ Risks / Caveats
+→ Related Content
+→ Useful Next Action
+```
+
+Do not force irrelevant quote CTAs.
+
+### Shipping Boxes
+
+May show:
+
+- name;
+- status;
+- opening date;
+- order deadline;
+- estimated shipping date;
+- delivery context where appropriate;
+- public note;
+- action.
+
+All timing must reflect real operations.
+
+---
+
+## 15. FAQ, Policies & Privacy
+
+### FAQ
+Only answer real operational questions.
+
+### Policies
+Potential areas:
+
+- quote validity;
+- payment;
+- purchasing;
+- cancellation/returns;
+- retailer limitations;
+- restricted products;
+- delivery;
+- shipping estimates;
+- customer responsibilities.
+
+Policy language must match actual business practice.
+
+### Privacy
+Explain:
+
+- what data is collected;
+- why;
+- how it is used;
+- contact method for privacy questions;
+- relevant third parties.
+
+Technical implementation belongs in `ARCHITECTURE.md`.
+
+---
+
+## 16. Trust, Price & Freshness
+
+Trust is distributed throughout the site.
+
+Use:
+
+- transparent process;
+- realistic dates/timing;
+- verified information;
+- real business information;
+- clear quote conditions;
+- real customer evidence when available.
+
+Never use fabricated testimonials, fake review counts, fake partnerships, false scarcity, or unsupported guarantees.
+
+### Reference Prices
+
+When shown:
+
+- identify currency;
+- indicate prices may change;
+- include verification context;
+- distinguish retailer reference price from final El Puente quote.
+
+Suggested pattern:
+
+> **Reference price — verified on [date]**
+
+### Freshness
+
+Especially important for:
+
+- opportunities;
+- prices;
+- promotions;
+- events;
+- shipping boxes.
+
+Expired content must be removed, archived, or marked ended.
+
+---
+
+## 17. Search, Filters & Campaign Pages
+
+**Search:** deferred until content volume justifies it.
+
+**Filters:** use only when they materially reduce friction.
+
+**Campaign pages:** create only when they match a real campaign, preserve context, avoid unnecessary duplication, and provide a direct path to action.
+
+---
+
+## 18. UX States
+
+### Empty
+Explain what is missing, why, and the next action.
+
+### Loading
+Communicate progress and prevent duplicate submissions.
+
+### Error
+Explain the problem, preserve recoverable input, provide recovery, hide technical details.
+
+### Success
+Confirm completion, next step, and expected follow-up.
+
+---
+
+## 19. Footer
+
+| Group | Links |
+| --- | --- |
+| Explore | Explore, Opportunities, Shopping Calendar, Guides |
+| El Puente | How It Works, Shipping Boxes, About, FAQ |
+| Support / Legal | Policies, Privacy, Contact |
+| Primary | Request a Product |
+
+Do not turn the footer into a complete sitemap.
+
+---
+
+## 20. Internal Linking
+
+Useful patterns:
+
+```text
+Guide → Event → Store → Request
+Store → Product → Guide → Request
+Event → Categories → Stores → Shipping Box
+```
+
+Links should support user journeys, not exist only for SEO.
+
+---
+
+## 21. Social & WhatsApp
+
+```text
+Social Post
+→ Matching Website Content
+→ Qualified Request Path
+```
+
+WhatsApp remains an important follow-up channel but should not be the only structured intake path.
+
+```text
+Website Request
+→ Structured Information
+→ El Puente Follow-up
+→ WhatsApp when appropriate
+```
+
+---
+
+## 22. Responsive & Accessibility UX
+
+Require:
+
+- keyboard navigation;
+- visible focus;
+- semantic navigation;
+- descriptive links;
+- persistent labels;
+- understandable errors;
+- logical headings;
+- usable targets;
+- no essential hover dependency.
+
+Across viewport sizes:
+
+- preserve information hierarchy;
+- keep primary actions clear;
+- keep forms usable;
+- keep deadlines/status understandable.
+
+Detailed visual rules belong in `DESIGN.md`.
+
+---
+
+## 23. Acceptance Criteria
+
+### Homepage
+- value is understandable immediately;
+- quote path appears early;
+- high-intent users act quickly;
+- discovery exists;
+- opportunities/timing can be surfaced;
+- process/trust are clear;
+- previews remain curated;
+- mobile navigation works;
+- final CTA is clear.
+
+### Quote Request
+- mobile/desktop usable;
+- required/optional fields clear;
+- product link or description accepted;
+- variants supported when relevant;
+- known context preserved;
+- validation understandable;
+- recoverable data retained;
+- success and next steps clear.
+
+### Content Pages
+- purpose obvious;
+- relevance explained;
+- no unsupported claims;
+- freshness clear;
+- useful next step;
+- mobile usable;
+- relevant internal links.
+
+---
+
+## 24. MVP Non-Goals
+
+No requirement for:
+
+- authentication;
+- dashboards;
+- checkout;
+- favorites;
+- real-time retailer inventory;
+- complex faceted search;
+- dynamic pricing engines;
+- automated tracking;
+- advanced personalization.
+
+---
+
+## 25. Approved UX Decisions
+
+| Decision | Status |
+| --- | --- |
+| Quote request is primary conversion | Approved |
+| Discovery → Education → Transaction | Approved |
+| Mobile is UX baseline | Approved |
+| Curated content replaces catalog mirroring | Approved |
+| Homepage order is fixed | Approved |
+| Quick Request is one lightweight input | Approved |
+| Quick Request uses `Continue Request` | Approved |
+| Known context persists into request | Approved |
+| Trust is distributed | Approved |
+| Homepage previews are limited | Approved |
+| One CTA normally dominates each region | Approved |
+| Search/complex filters deferred | Approved |
+
+---
+
+## 26. Guiding Statement
+
+> **El Puente Web should make access to the U.S. market feel understandable, useful, and actionable.**
