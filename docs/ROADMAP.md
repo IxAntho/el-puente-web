@@ -663,8 +663,7 @@ The mobile low-fidelity wireframe is approved when:
 
 ### 2.4 Mobile UX Validation
 
-**Status:** 🟡 In progress
-**Current task:** Yes
+**Status:** ✅ Complete
 
 Validate the mobile wireframe against:
 
@@ -683,11 +682,29 @@ Validate the mobile wireframe against:
 
 The mobile hierarchy can be approved without relying on desktop layout to solve usability problems.
 
+### Stage 2.4 Completion Criteria
+
+Mobile UX Validation is complete when:
+
+- [x] high-intent user flow has been validated;
+- [x] discovery user flow has been validated;
+- [x] trust-seeking user flow has been validated;
+- [x] CTA density has been reviewed;
+- [x] homepage scroll weight has been reviewed;
+- [x] preview-content limits have been established;
+- [x] Quick Product Request behavior has been clarified;
+- [x] navigation behavior has been validated;
+- [x] small-screen constraints have been defined;
+- [x] accessibility expectations have been confirmed;
+- [x] no homepage section requires reordering;
+- [x] the mobile hierarchy is ready to expand to desktop.
+
 ---
 
 ### 2.5 Desktop Adaptation
 
-**Status:** ⬜ Pending
+**Status:** 🟡 In progress
+**Current task:** Yes
 
 Purpose:
 

@@ -709,16 +709,1099 @@ Exact technical breakpoint values belong in `ARCHITECTURE.md`.
 
 ## 17. Page Composition
 
-Most pages should combine:
+### 17.1 Homepage Mobile Low-Fidelity Wireframe
 
-- clear opening statement;
-- meaningful visual anchor;
-- structured content;
-- useful next action.
+The homepage must be designed mobile-first using one primary content column.
 
-Avoid repeating the exact homepage visual language on every page.
+This wireframe defines:
 
-Each page can have its own rhythm while remaining within the design system.
+- section order;
+- relative hierarchy;
+- content grouping;
+- CTA placement;
+- basic interaction structure;
+- expected scroll progression.
+
+It does **not** define:
+
+- final colors;
+- final typography sizes;
+- final imagery;
+- decorative treatment;
+- animation;
+- exact spacing values;
+- final component styling.
+
+---
+
+#### Mobile Page Structure
+
+```text
+┌──────────────────────────────┐
+│ HEADER                       │
+│                              │
+│ [El Puente Logo]       [☰]   │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ HERO                         │
+│                              │
+│ Optional eyebrow             │
+│                              │
+│ MAIN HEADLINE                │
+│ Main El Puente promise       │
+│                              │
+│ Short supporting text        │
+│                              │
+│ [ Request a Product ]        │
+│                              │
+│ See How It Works →           │
+│                              │
+│ [ Hero image placeholder ]   │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ QUICK PRODUCT REQUEST        │
+│                              │
+│ What are you looking for     │
+│ in the United States?        │
+│                              │
+│ [ Product / link input     ] │
+│                              │
+│ Short helper examples        │
+│                              │
+│ [ Send Request ]             │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ EXPLORE THE U.S. MARKET      │
+│                              │
+│ Section heading              │
+│ Short discovery context      │
+│                              │
+│ ───────────────────────────  │
+│ [Logo] Store / Collection  → │
+│        Short context         │
+│ ───────────────────────────  │
+│ [Logo] Store / Collection  → │
+│        Short context         │
+│ ───────────────────────────  │
+│ [Logo] Store / Collection  → │
+│        Short context         │
+│ ───────────────────────────  │
+│                              │
+│ [ Explore Products ]         │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ WHY BUY IN THE U.S.?         │
+│                              │
+│ Short introductory copy      │
+│                              │
+│ 01  Greater variety          │
+│     Short explanation        │
+│                              │
+│ 02  Better sale periods      │
+│     Short explanation        │
+│                              │
+│ 03  Earlier launches         │
+│     Short explanation        │
+│                              │
+│ 04  Exclusive products       │
+│     Short explanation        │
+│                              │
+│ 05  Potential savings        │
+│     Short explanation        │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ CURRENT OPPORTUNITIES        │
+│                              │
+│ Worth considering right now │
+│                              │
+│ [ Image placeholder ]        │
+│                              │
+│ Retailer / context           │
+│ Opportunity title            │
+│ Why it matters               │
+│ Verification / validity      │
+│                              │
+│ [ Request a Quote ]          │
+│                              │
+│ ───────────────────────────  │
+│ Secondary opportunity        │
+│ Why it matters            →  │
+│ ───────────────────────────  │
+│                              │
+│ View Opportunities →         │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ SHOPPING CALENDAR            │
+│                              │
+│ Upcoming buying periods      │
+│                              │
+│ ● NEXT EVENT                 │
+│   Event name                 │
+│   Date / status              │
+│   Why it matters             │
+│                              │
+│ ○ Upcoming event             │
+│   Date                       │
+│                              │
+│ ○ Upcoming event             │
+│   Date                       │
+│                              │
+│ [ View Shopping Calendar ]   │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ CURRENT / NEXT SHIPPING BOX  │
+│                              │
+│ [ STATUS ]                   │
+│                              │
+│ Box name / number            │
+│                              │
+│ Order deadline               │
+│ DD Month YYYY                │
+│                              │
+│ Estimated shipping           │
+│ DD Month YYYY                │
+│                              │
+│ Relevant note                │
+│                              │
+│ [ Request a Product ]        │
+│                              │
+│ View Box Details →           │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ HOW IT WORKS                 │
+│                              │
+│ 01                           │
+│ Find Something              │
+│ Short explanation            │
+│ │                            │
+│ 02                           │
+│ Get a Quote                  │
+│ Short explanation            │
+│ │                            │
+│ 03                           │
+│ Confirm Purchase             │
+│ Short explanation            │
+│ │                            │
+│ 04                           │
+│ El Puente Imports It         │
+│ Short explanation            │
+│ │                            │
+│ 05                           │
+│ Receive It                   │
+│ Short explanation            │
+│                              │
+│ [ Request a Product ]        │
+│                              │
+│ See Full Process →           │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ LEARN TO BUY BETTER          │
+│                              │
+│ [ Guide image placeholder ]  │
+│                              │
+│ Featured guide               │
+│ Guide title                  │
+│ Short summary                │
+│                              │
+│ Read Guide →                 │
+│                              │
+│ ───────────────────────────  │
+│ Guide title               →  │
+│ ───────────────────────────  │
+│ Guide title               →  │
+│ ───────────────────────────  │
+│                              │
+│ [ View Guides ]              │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ ABOUT EL PUENTE              │
+│                              │
+│ [ Real image placeholder ]   │
+│                              │
+│ Short positioning statement  │
+│                              │
+│ Short trust / business copy  │
+│                              │
+│ Learn About El Puente →      │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ FINAL QUOTE REQUEST          │
+│                              │
+│ Ready to request something?  │
+│                              │
+│ Short explanation of what    │
+│ happens next.                │
+│                              │
+│ [ Request a Quote ]          │
+│                              │
+│ Alternative official         │
+│ contact when appropriate     │
+└──────────────────────────────┘
+
+              ↓
+
+┌──────────────────────────────┐
+│ FOOTER                       │
+│                              │
+│ El Puente                    │
+│ Short brand statement        │
+│                              │
+│ Explore                      │
+│ Opportunities                │
+│ Shopping Calendar            │
+│ Guides                       │
+│                              │
+│ How It Works                 │
+│ Shipping Boxes               │
+│ About                        │
+│ FAQ                          │
+│                              │
+│ Policies                     │
+│ Privacy                      │
+│ Contact                      │
+│                              │
+│ Request a Product            │
+└──────────────────────────────┘
+```
+
+---
+
+### Header Behavior
+
+The mobile header should remain visually compact.
+
+Default structure:
+
+```text
+[Logo]                         [Menu]
+```
+
+The opened mobile navigation should expose:
+
+- Explore;
+- Opportunities;
+- Shopping Calendar;
+- How It Works;
+- Guides;
+- Shipping Boxes;
+- About;
+- Request a Product.
+
+`Request a Product` must remain visually distinguishable as the primary conversion action.
+
+Whether the header becomes sticky should be evaluated during mobile UX validation rather than assumed at wireframe stage.
+
+---
+
+### Hero Composition
+
+The mobile Hero should prioritize:
+
+```text
+Headline
+↓
+Supporting context
+↓
+Primary CTA
+↓
+Secondary action
+↓
+Visual
+```
+
+The user should understand the main value proposition and primary action before needing to scroll.
+
+Avoid placing operational information in the Hero.
+
+---
+
+### Quick Product Request Composition
+
+The Quick Product Request should behave as a lightweight intent-capture surface.
+
+Low-fidelity structure:
+
+```text
+Question
+↓
+Single initial input
+↓
+Helper / examples
+↓
+Send Request
+```
+
+It should not reproduce the complete `/request-product/` form.
+
+If additional information is necessary, the user's initial input should be carried into the complete request flow.
+
+---
+
+### Discovery Composition
+
+The Explore section should avoid becoming a dense retailer-logo grid.
+
+Use a small curated set of discovery entries with enough context to explain why each entry matters.
+
+Preferred low-fidelity pattern:
+
+```text
+Retailer / collection identity
++
+Short editorial context
++
+Clear navigation action
+```
+
+The number of homepage entries should remain intentionally limited.
+
+The complete discovery experience belongs on `/explore/`.
+
+---
+
+### Opportunity Composition
+
+Current Opportunities should prioritize one strong opportunity before secondary items.
+
+Preferred hierarchy:
+
+```text
+Primary Opportunity
+↓
+Why It Matters
+↓
+Timing / Verification
+↓
+Request Quote
+
+Secondary Opportunities
+↓
+View All
+```
+
+This creates editorial hierarchy and avoids a marketplace-style product grid.
+
+---
+
+### Calendar Composition
+
+The homepage should not display the complete annual calendar.
+
+Show:
+
+1. the nearest relevant event;
+2. a limited number of upcoming events;
+3. a link to the complete Shopping Calendar.
+
+A vertical timeline is preferred at low fidelity because it communicates sequence clearly on narrow screens.
+
+---
+
+### Shipping Box Composition
+
+A shipping-box surface may use a contained card because the information represents one coherent operational object.
+
+Priority:
+
+```text
+Status
+↓
+Deadline
+↓
+Estimated Shipping Date
+↓
+Relevant Note
+↓
+Action
+```
+
+Do not use artificial countdowns.
+
+---
+
+### How It Works Composition
+
+Use a vertical five-step sequence.
+
+The visual relationship between steps should make the process feel continuous without requiring complex animation.
+
+Each step should contain:
+
+```text
+Step number
++
+Short title
++
+Short explanation
+```
+
+Avoid long operational paragraphs on the homepage.
+
+---
+
+### Educational Content Composition
+
+The Learn section should emphasize one featured guide and a small number of secondary links.
+
+Avoid displaying a large article-card grid on mobile.
+
+The homepage introduces educational content; `/guides/` contains the complete collection.
+
+---
+
+### About Composition
+
+The About section should remain concise.
+
+Use:
+
+```text
+Real El Puente visual
+↓
+Positioning statement
+↓
+Short trust context
+↓
+Learn About El Puente
+```
+
+The detailed company story belongs on `/about/`.
+
+---
+
+### Final Conversion Composition
+
+Do not repeat the complete quote form.
+
+Use:
+
+```text
+Short conversion headline
+↓
+What happens next
+↓
+Request a Quote
+↓
+Alternative official contact, when appropriate
+```
+
+The final section should feel like the natural end of the homepage journey rather than another promotional block.
+
+---
+
+### Mobile Scroll Control
+
+To prevent excessive homepage length:
+
+- use curated previews rather than complete collections;
+- keep supporting copy concise;
+- avoid repeated introductory paragraphs;
+- do not display complete store catalogs;
+- do not display the complete shopping calendar;
+- do not display large guide grids;
+- do not repeat the full request form;
+- avoid unnecessary cards around simple text;
+- allow major sections to have distinct visual rhythms.
+
+Longer sections are justified only when they materially improve understanding, trust, discovery, or conversion.
+
+---
+
+### Mobile CTA Distribution
+
+The expected high-level CTA rhythm is:
+
+```text
+Hero
+→ Request a Product
+
+Quick Request
+→ Send Request
+
+Explore
+→ Explore Products
+
+Why Buy in the U.S.
+→ No dominant CTA
+
+Current Opportunities
+→ Request a Quote
+
+Shopping Calendar
+→ View Shopping Calendar
+
+Shipping Box
+→ Request a Product / View Box Details
+
+How It Works
+→ Request a Product
+
+Learn
+→ View Guides
+
+About
+→ Learn About El Puente
+
+Final Conversion
+→ Request a Quote
+```
+
+Not every CTA should receive identical visual emphasis.
+
+Only the primary action within each region should dominate.
+
+---
+
+### 17.2 Homepage Mobile UX Validation
+
+The mobile low-fidelity wireframe has been reviewed against the approved homepage architecture, critical user paths, mobile-first principles, CTA hierarchy, accessibility requirements, and expected scroll behavior.
+
+The structure is approved with the constraints and refinements defined below.
+
+---
+
+#### Validation Outcome
+
+```text
+Homepage architecture      → Approved
+Mobile section order        → Approved
+Primary conversion path     → Approved
+Discovery path              → Approved
+Trust progression           → Approved
+Single-column structure     → Approved
+Overall scroll strategy     → Approved with content limits
+CTA distribution            → Approved with hierarchy constraints
+Quick Product Request       → Approved with behavior clarification
+```
+
+No structural section needs to be removed or reordered before desktop adaptation.
+
+---
+
+### High-Intent User Validation
+
+A visitor who already knows what they want must be able to move through:
+
+```text
+Header
+↓
+Hero
+↓
+Request a Product
+```
+
+or:
+
+```text
+Hero
+↓
+Quick Product Request
+↓
+Complete Request Flow
+```
+
+This journey must remain possible without requiring the user to interact with:
+
+- Explore;
+- Opportunities;
+- Shopping Calendar;
+- Shipping Boxes;
+- How It Works;
+- Guides;
+- About.
+
+**Result:** Approved.
+
+The homepage provides a sufficiently short conversion path for high-intent users.
+
+---
+
+### Discovery User Validation
+
+A visitor without a defined product should be able to move through:
+
+```text
+Hero
+↓
+Explore the U.S. Market
+↓
+Relevant Store / Collection
+↓
+Product / Opportunity
+↓
+Request Quote
+```
+
+The homepage must expose enough curated content to create interest without behaving like a complete product catalog.
+
+**Result:** Approved.
+
+---
+
+### Trust-Seeking User Validation
+
+A visitor who needs confidence before submitting a request can move through:
+
+```text
+Hero
+↓
+Why Buy in the U.S.
+↓
+Shipping Context
+↓
+How It Works
+↓
+Learn / About
+↓
+Final Quote Request
+```
+
+Trust is distributed throughout the page rather than depending on a single About section.
+
+**Result:** Approved.
+
+---
+
+### Quick Product Request Validation
+
+The Quick Product Request must remain lighter than the complete quote form.
+
+Recommended mobile structure:
+
+```text
+What are you looking for?
+↓
+[ Paste a product link or describe it ]
+↓
+Short helper text
+↓
+[ Continue Request ]
+```
+
+The initial field should accept either:
+
+- a product link;
+- a product name;
+- a short product description.
+
+The entered value must persist into the complete request flow.
+
+The Quick Product Request should **not** ask for:
+
+- full customer information;
+- delivery preferences;
+- detailed notes;
+- budget;
+- every product variant;
+
+unless one of those fields later becomes operationally necessary at this stage.
+
+The CTA should not imply that a complete quote request has already been submitted when additional information is still required.
+
+For that reason, the preferred action label is:
+
+> **Continue Request**
+
+rather than:
+
+> **Send Request**
+
+unless the business later decides that the lightweight interaction itself creates a valid operational request.
+
+---
+
+### CTA Density Validation
+
+The homepage contains several conversion opportunities, which is intentional.
+
+However, they must not all receive identical visual emphasis.
+
+Use the following hierarchy:
+
+```text
+HIGH EMPHASIS
+Hero → Request a Product
+Quick Request → Continue Request
+Current Opportunity → Request a Quote
+Final Conversion → Request a Quote
+```
+
+```text
+MEDIUM EMPHASIS
+Explore → Explore Products
+Shopping Calendar → View Shopping Calendar
+Shipping Box → state-dependent action
+How It Works → Request a Product
+Learn → View Guides
+```
+
+```text
+LOW EMPHASIS / TEXT ACTION
+See How It Works
+View Store
+View Event
+Read Guide
+View Box Details
+Learn About El Puente
+See Full Process
+```
+
+Repeated transactional CTAs are acceptable because they appear at different stages of user intent.
+
+They should not visually make every section feel like a sales banner.
+
+---
+
+### Mobile Scroll Validation
+
+The homepage is intentionally comprehensive.
+
+To keep its length manageable, the following maximum preview guidance should apply:
+
+#### Explore
+
+Show approximately:
+
+```text
+3–4 featured discovery entries
+```
+
+before the full Explore action.
+
+#### Current Opportunities
+
+Show:
+
+```text
+1 primary opportunity
++
+up to 2 secondary opportunities
+```
+
+#### Shopping Calendar
+
+Show:
+
+```text
+1 next / primary event
++
+up to 2 upcoming events
+```
+
+#### Learn to Buy Better
+
+Show:
+
+```text
+1 featured guide
++
+up to 2 secondary guides
+```
+
+The homepage must not attempt to reproduce the complete content of its destination pages.
+
+---
+
+### Why Buy in the U.S. Validation
+
+The five value points may remain on mobile, but they should use a compact editorial treatment.
+
+Preferred structure:
+
+```text
+01  Greater Variety
+    Short explanation
+
+02  Better Promotional Seasons
+    Short explanation
+
+03  Earlier Launches
+    Short explanation
+
+04  Exclusive Products
+    Short explanation
+
+05  Potential Savings
+    Short explanation
+```
+
+Do not place every benefit inside a separate large card.
+
+This section should remain easy to scan and relatively compact.
+
+---
+
+### Opportunities Validation
+
+The first opportunity should receive stronger hierarchy than the remaining items.
+
+Avoid:
+
+```text
+Opportunity
+Opportunity
+Opportunity
+Opportunity
+```
+
+with identical visual weight.
+
+Prefer:
+
+```text
+FEATURED OPPORTUNITY
+Large visual
+Strong context
+Request Quote
+
+↓
+
+Secondary opportunity
+Secondary opportunity
+
+↓
+
+View Opportunities
+```
+
+This preserves El Puente's editorial positioning.
+
+---
+
+### Shopping Calendar Validation
+
+A vertical timeline remains the preferred mobile pattern.
+
+Do not require horizontal swiping to understand upcoming events.
+
+The nearest relevant event should receive the greatest emphasis.
+
+Estimated and confirmed dates must remain visually distinguishable.
+
+---
+
+### Shipping Box Validation
+
+The shipping-box section should remain a contained information surface because:
+
+- the data belongs to one operational object;
+- dates need clear grouping;
+- status needs strong visibility.
+
+The section should prioritize:
+
+```text
+Status
+↓
+Order Deadline
+↓
+Estimated Shipping Date
+↓
+Relevant Note
+↓
+Action
+```
+
+Avoid:
+
+- artificial countdown timers;
+- exaggerated urgency;
+- excessive operational detail.
+
+---
+
+### How It Works Validation
+
+All five steps may remain visible on the homepage.
+
+Each step should remain concise.
+
+Recommended maximum structure:
+
+```text
+Number
+Title
+1–2 short lines
+```
+
+The section should explain the process rather than document internal operations.
+
+A long five-card stack should be avoided.
+
+Prefer a visually connected vertical sequence.
+
+---
+
+### Navigation Validation
+
+The mobile navigation should expose all primary destinations without nested navigation.
+
+When opened as an overlay or drawer, it must:
+
+- allow easy dismissal;
+- prevent accidental interaction with background content;
+- preserve keyboard navigation;
+- expose the primary conversion action;
+- maintain comfortable tap targets.
+
+The MVP should not introduce multi-level mobile menus.
+
+---
+
+### Sticky Header Decision
+
+A sticky header is **not required** for the MVP.
+
+The homepage already exposes conversion paths near the top through:
+
+- the Hero;
+- the Quick Product Request.
+
+Sticky behavior may be introduced later if testing shows that returning to navigation or conversion becomes unnecessarily difficult.
+
+If used, the sticky header must remain compact and must not consume excessive vertical space.
+
+---
+
+### Interaction Validation
+
+The mobile homepage must not depend on:
+
+- hover states;
+- hidden hover content;
+- horizontal swipe for essential information;
+- uncontrolled auto-advancing carousels;
+- precise gestures;
+- animation to explain functionality.
+
+Every primary interaction must remain understandable through visible text and interface hierarchy.
+
+---
+
+### Accessibility Validation
+
+Before high-fidelity approval, mobile components must support:
+
+- comfortable touch targets around 44 × 44 px where applicable;
+- visible focus states;
+- persistent form labels;
+- clear required / optional distinction;
+- understandable validation messages;
+- semantic heading hierarchy;
+- keyboard-compatible navigation;
+- adequate contrast;
+- status information that does not depend on color alone;
+- reduced-motion preferences;
+- readable text at small viewport widths.
+
+Forms must remain single-column on small mobile screens.
+
+---
+
+### Small-Screen Stress Test
+
+The design must remain functional at narrow mobile widths.
+
+Avoid:
+
+- fixed-width content;
+- horizontal overflow;
+- oversized headings that create repeated one-word lines;
+- multiple buttons forced onto one row;
+- wide tables;
+- tightly packed tap targets;
+- retailer logos that force horizontal layout expansion.
+
+When space becomes constrained, elements should stack vertically rather than shrink below usable sizes.
+
+---
+
+### Approved Mobile Hierarchy
+
+After validation, the mobile homepage remains:
+
+```text
+Header
+↓
+Hero
+↓
+Quick Product Request
+↓
+Explore the U.S. Market
+↓
+Why Buy in the United States
+↓
+Current Opportunities
+↓
+Shopping Calendar
+↓
+Current / Next Shipping Box
+↓
+How It Works
+↓
+Learn to Buy Better
+↓
+About El Puente
+↓
+Final Quote Request
+↓
+Footer
+```
+
+No section reorder is required.
+
+---
+
+### Mobile UX Validation Conclusions
+
+The wireframe is approved under the following conditions:
+
+1. homepage preview content remains intentionally limited;
+2. Quick Product Request remains lightweight;
+3. Quick Request input persists into the full request flow;
+4. CTA emphasis varies according to user intent;
+5. not every section becomes a card;
+6. no essential interaction depends on horizontal swiping;
+7. five-point value and five-step process sections remain visually compact;
+8. opportunities retain editorial hierarchy;
+9. real operational information is clearly labeled;
+10. mobile navigation remains simple and accessible;
+11. sticky navigation remains optional rather than mandatory;
+12. the full quote form is not duplicated on the homepage;
+13. small-screen usability is preserved before decorative refinement.
 
 ---
 
