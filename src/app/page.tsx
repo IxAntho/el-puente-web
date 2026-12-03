@@ -9,23 +9,35 @@ export default function HomePage() {
   return (
     <main id="contenido" tabIndex={-1}>
       <section className="container-wide hero" aria-labelledby="hero-title">
-        <div>
+        <div className="hero-copy">
           <p className="eyebrow">De Estados Unidos a Guatemala</p>
-          <h1 id="hero-title">Encontrá lo que querés. Traelo con El Puente.</h1>
-          <p className="lead">Explorá el mercado de Estados Unidos, entendé qué vale la pena comprar y cotizá cómo traerlo a Guatemala. Te acompañamos desde la búsqueda hasta la compra.</p>
+          <h1 id="hero-title">Comprá en Estados Unidos <span>desde Guatemala.</span></h1>
+          <p className="lead">Descubrí productos, compará tus opciones y cotizá cómo traerlos a Guatemala con El Puente.</p>
           <div className="hero-actions">
             <Link href={quotePath} className="button">Solicitá un producto</Link>
             <a href="#como-funciona" className="text-link">Mirá cómo funciona</a>
           </div>
         </div>
-        <figure className="hero-photo">
+        <figure className="hero-gallery">
           <Image
-            src="/images/homepage/hero-products.webp"
+            className="hero-photo"
+            src="/images/homepage/hero-finds.webp"
             alt="Productos de cuidado personal junto a empaques de El Puente"
-            fill
+            width={880}
+            height={960}
             preload
-            sizes="(min-width: 1280px) 600px, (min-width: 960px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 420px, (min-width: 960px) 34vw, 65vw"
           />
+          <Image
+            className="hero-detail"
+            src="/images/homepage/hero-shoes.webp"
+            alt="Un par de tenis color crema"
+            width={520}
+            height={500}
+            loading="eager"
+            sizes="(min-width: 1280px) 220px, (min-width: 960px) 17vw, 35vw"
+          />
+          <figcaption><Package size={18} aria-hidden="true" /> Compras gestionadas por El Puente</figcaption>
         </figure>
       </section>
 
@@ -47,21 +59,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="explorar" className="container-wide section-pad" aria-labelledby="explore-title">
+      <section id="explorar" className="container-wide section-pad explore-section" aria-labelledby="explore-title">
         <p className="eyebrow">Explorá el mercado</p>
         <h2 id="explore-title">¿Qué podés encontrar en Estados Unidos?</h2>
         <p className="lead section-intro">Usá estas categorías para empezar a buscar. Revisamos qué se puede importar al cotizar cada producto.</p>
         <div className="category-grid">
           {categories.map(({ name, image, description }) => (
             <article className="category" key={name}>
-              <div className="category-photo">
-                <Image src={`/images/homepage/${image}.webp`} alt="" fill sizes="(min-width: 1200px) 390px, (min-width: 700px) 33vw, 100vw" />
+              <Image className="category-photo" src={`/images/homepage/${image}.webp`} alt="" width={720} height={500} sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" />
+              <div className="category-copy">
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <Link className="text-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
+                  Cotizá un producto <span className="sr-only">de {name.toLowerCase()}</span>
+                </Link>
               </div>
-              <h3>{name}</h3>
-              <p>{description}</p>
-              <Link className="text-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
-                Cotizá un producto <span className="sr-only">de {name.toLowerCase()}</span>
-              </Link>
             </article>
           ))}
         </div>
@@ -81,7 +93,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="oportunidades" className="container-wide section-pad editorial-grid" aria-labelledby="opportunities-title">
+      <section id="oportunidades" className="container-wide section-pad editorial-grid opportunities-section" aria-labelledby="opportunities-title">
         <div>
           <p className="eyebrow">Oportunidades</p>
           <h2 id="opportunities-title">¿Encontraste una oferta?</h2>
@@ -92,14 +104,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="calendario" className="muted-section" aria-labelledby="calendar-title">
+      <section id="calendario" className="calendar-section" aria-labelledby="calendar-title">
         <div className="container-wide section-pad editorial-grid">
           <div>
             <p className="eyebrow">Calendario de compras</p>
             <h2 id="calendar-title">Prepará tu próxima compra</h2>
           </div>
           <div className="inline-callout">
-            <CalendarDays aria-hidden="true" size={24} />
+            <span className="icon-tile"><CalendarDays aria-hidden="true" size={23} /></span>
             <div>
               <h3>Black Friday y Cyber Monday</h3>
               <p>Estas temporadas de ofertas suelen caer entre finales de noviembre e inicios de diciembre. Anotá el precio habitual de lo que buscás y comparalo durante la promoción. Consultá las fechas de cada tienda y la ventana de envío antes de comprar.</p>
@@ -110,7 +122,7 @@ export default function HomePage() {
 
       <section id="envios" className="container-wide section-pad" aria-labelledby="shipping-title">
         <div className="shipping-panel">
-          <Package aria-hidden="true" size={27} />
+          <span className="icon-tile"><Package aria-hidden="true" size={24} /></span>
           <div className="shipping-text">
             <h2 id="shipping-title">Próximo envío a Guatemala</h2>
             <p>La próxima fecha todavía no está publicada. Podés preparar tu solicitud y preguntar por el calendario al cotizar.</p>
@@ -156,9 +168,7 @@ export default function HomePage() {
           <h2 id="about-title">Un equipo en Guatemala que te ayuda a comprar en Estados Unidos</h2>
           <p className="lead section-intro">Te ayudamos a encontrar opciones, entender los costos y coordinar la compra e importación cuando decidís avanzar. Cada solicitud empieza con lo que vos querés traer.</p>
         </div>
-        <figure className="about-photo">
-          <Image src="/images/homepage/packing.webp" alt="Caja abierta con productos que El Puente prepara para enviar" fill sizes="(min-width: 800px) 45vw, 100vw" />
-        </figure>
+        <Image className="about-photo" src="/images/homepage/packing.webp" alt="Caja abierta con productos que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 800px) 45vw, 100vw" />
       </section>
 
       <section className="final-section" aria-labelledby="final-title">

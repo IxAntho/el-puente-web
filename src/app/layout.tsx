@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | El Puente",
   },
   description: "Descubrí qué comprar en Estados Unidos, compará tus opciones y pedí ayuda para cotizar e importar tu compra a Guatemala.",
-  icons: { icon: "/images/homepage/brand-mark.webp" },
+  icons: { icon: "/images/homepage/el-puente-mark.webp" },
   openGraph: {
     title: "El Puente | Compras de Estados Unidos a Guatemala",
     description: "Descubrí qué conviene comprar y solicitá una cotización para traerlo a Guatemala.",

@@ -8,7 +8,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container-wide header-row">
         <Link href="/" className="brand" aria-label="El Puente, inicio">
-          <Image src="/images/homepage/brand-mark.webp" width={48} height={48} alt="" />
+          <Image src="/images/homepage/el-puente-mark.webp" width={48} height={48} alt="" />
           <span>El Puente</span>
         </Link>
         <nav className="desktop-nav" aria-label="Menú principal">
