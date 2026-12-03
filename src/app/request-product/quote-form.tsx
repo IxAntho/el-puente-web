@@ -1,0 +1,176 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+type Fields = {
+  description: string;
+  link: string;
+  variant: string;
+  quantity: string;
+};
+
+type Errors = Partial<Record<keyof Fields, string>>;
+
+function isProductLink(value: string) {
+  if (!/^https?:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return Boolean(url.hostname && !url.username && !url.password);
+  } catch {
+    return false;
+  }
+}
+
+export function QuoteForm({ initialQuery, category }: { initialQuery: string; category?: string }) {
+  const [fields, setFields] = useState<Fields>({
+    description: isProductLink(initialQuery) ? "" : initialQuery,
+    link: isProductLink(initialQuery) ? initialQuery : "",
+    variant: "",
+    quantity: "1",
+  });
+  const [errors, setErrors] = useState<Errors>({});
+  const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState("");
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const description = useRef<HTMLTextAreaElement>(null);
+  const link = useRef<HTMLInputElement>(null);
+  const quantity = useRef<HTMLInputElement>(null);
+  const draftText = useRef<HTMLTextAreaElement>(null);
+  const editing = useRef(false);
+
+  useEffect(() => {
+    if (draft) {
+      reviewHeading.current?.focus();
+    } else if (editing.current) {
+      description.current?.focus();
+      editing.current = false;
+    }
+  }, [draft]);
+
+  function updateField(field: keyof Fields, value: string) {
+    setFields((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function review(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const product = fields.description.trim();
+    const website = fields.link.trim();
+    const variant = fields.variant.trim();
+    const units = Number(fields.quantity);
+    const nextErrors: Errors = {};
+
+    if (!product && !website) nextErrors.description = "Escribí el nombre del producto o agregá su enlace.";
+    if (website && !isProductLink(website)) nextErrors.link = "Ingresá un enlace válido que empiece con https:// o http://.";
+    if (!Number.isInteger(units) || units < 1 || units > 999) nextErrors.quantity = "Ingresá una cantidad entera entre 1 y 999.";
+    setErrors(nextErrors);
+
+    if (nextErrors.description) return description.current?.focus();
+    if (nextErrors.link) return link.current?.focus();
+    if (nextErrors.quantity) return quantity.current?.focus();
+
+    const lines = ["Hola, El Puente. Quiero solicitar una cotización.", ""];
+    if (product) lines.push("Producto: " + product);
+    if (website) lines.push("Enlace: " + website);
+    if (category) lines.push("Categoría: " + category);
+    if (variant) lines.push("Variante: " + variant);
+    lines.push("Cantidad: " + units);
+    setStatus("");
+    setDraft(lines.join("\n"));
+  }
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setStatus("Copiaste el borrador.");
+    } catch {
+      draftText.current?.focus();
+      draftText.current?.select();
+      setStatus("Seleccionamos el texto para que podás copiarlo.");
+    }
+  }
+
+  return (
+    <div className="mt-5">
+      <form
+        className="quote-form"
+        id="quote-form"
+        method="post"
+        onSubmit={review}
+        noValidate
+        hidden={Boolean(draft)}
+        aria-describedby="quote-note"
+      >
+        <div>
+          <label htmlFor="product-description">Nombre o descripción</label>
+          <textarea
+            ref={description}
+            id="product-description"
+            rows={3}
+            maxLength={1000}
+            value={fields.description}
+            onChange={(event) => updateField("description", event.target.value)}
+            aria-invalid={Boolean(errors.description)}
+            aria-describedby={errors.description ? "description-error" : undefined}
+          />
+          {errors.description && <p className="field-error" id="description-error" role="alert">{errors.description}</p>}
+        </div>
+        <div>
+          <label htmlFor="product-link">Enlace del producto <span>(si lo tenés)</span></label>
+          <input
+            ref={link}
+            id="product-link"
+            type="url"
+            maxLength={1000}
+            value={fields.link}
+            onChange={(event) => updateField("link", event.target.value)}
+            aria-invalid={Boolean(errors.link)}
+            aria-describedby={errors.link ? "link-error" : undefined}
+          />
+          {errors.link && <p className="field-error" id="link-error" role="alert">{errors.link}</p>}
+        </div>
+        <div>
+          <label htmlFor="variant">Talla, color o modelo <span>(opcional)</span></label>
+          <input id="variant" maxLength={160} value={fields.variant} onChange={(event) => updateField("variant", event.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="quantity">Cantidad</label>
+          <input
+            ref={quantity}
+            id="quantity"
+            type="number"
+            min={1}
+            max={999}
+            inputMode="numeric"
+            required
+            value={fields.quantity}
+            onChange={(event) => updateField("quantity", event.target.value)}
+            aria-invalid={Boolean(errors.quantity)}
+            aria-describedby={errors.quantity ? "quantity-error" : undefined}
+          />
+          {errors.quantity && <p className="field-error" id="quantity-error" role="alert">{errors.quantity}</p>}
+        </div>
+        <button className="button" type="submit">Revisá tu solicitud</button>
+      </form>
+
+      {draft && (
+        <div className="quote-review">
+          <h2 ref={reviewHeading} tabIndex={-1}>Tu borrador está listo</h2>
+          <p>Podés guardarlo para cuando esté habilitado el envío.</p>
+          <div>
+            <label htmlFor="quote-text">Texto de la solicitud</label>
+            <textarea ref={draftText} id="quote-text" value={draft} rows={7} readOnly />
+          </div>
+          <div className="quote-actions">
+            <button className="button" type="button" onClick={copyDraft}>Copiá el borrador</button>
+            <button className="text-link" type="button" onClick={() => {
+              editing.current = true;
+              setDraft("");
+            }}>Editá los datos</button>
+          </div>
+          <p className="quote-status" role="status">{status}</p>
+        </div>
+      )}
+    </div>
+  );
+}

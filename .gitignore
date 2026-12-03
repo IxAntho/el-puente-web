@@ -28,3 +28,7 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# TypeScript and Next.js generated files
+*.tsbuildinfo
+next-env.d.ts
