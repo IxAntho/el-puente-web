@@ -225,9 +225,7 @@ motion
 z-index
 ```
 
-Brand colors remain semantic tokens until official values are supplied.
-
-Development may use a neutral monochrome fallback. Do not present fallback values as official brand colors.
+Define the official palette from `DESIGN.md` in `src/app/globals.css` and use semantic tokens for recurring color roles.
 
 Avoid arbitrary values when an existing token/utility communicates the same design intent.
 

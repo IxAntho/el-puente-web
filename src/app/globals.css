@@ -2,21 +2,30 @@
 
 :root {
   color-scheme: light;
-  --background: #fbf9f5;
-  --surface: #fff;
-  --surface-muted: #f1ece2;
-  --surface-strong: #e9e0d2;
-  --text: #242927;
-  --text-muted: #545952;
-  --border: #d9d6cd;
-  --border-strong: #807f78;
-  --brand: #252d2a;
-  --brand-hover: #414640;
-  --brand-active: #191c19;
-  --brand-contrast: #fffaf3;
-  --text-inverse-muted: #e9e3d9;
-  --focus: #365b83;
-  --danger: #922e28;
+  --color-cream: #FCF1E5;
+  --color-navy-blue: #1D2E48;
+  --color-peach: #EE9879;
+  --color-slate-blue: #4C6A92;
+  --color-white: #FFFFFF;
+  --color-coral: #E87966;
+  --color-light-pink: #F2C9D7;
+  --color-dusty-pink: #E8A6B8;
+  --color-burnt-orange: #D2691E;
+
+  --background: var(--color-cream);
+  --surface: var(--color-white);
+  --surface-muted: color-mix(in srgb, var(--color-cream) 35%, var(--color-white));
+  --text: var(--color-navy-blue);
+  --text-muted: var(--color-slate-blue);
+  --border: color-mix(in srgb, var(--color-slate-blue) 24%, var(--color-cream));
+  --border-strong: var(--color-slate-blue);
+  --brand: var(--color-navy-blue);
+  --brand-hover: var(--color-slate-blue);
+  --brand-active: color-mix(in srgb, var(--color-navy-blue) 80%, var(--color-slate-blue));
+  --brand-contrast: var(--color-white);
+  --text-inverse-muted: var(--color-cream);
+  --focus: var(--color-slate-blue);
+  --danger: color-mix(in srgb, var(--color-coral) 50%, var(--color-navy-blue));
   --radius-sm: .375rem;
   --radius-md: .625rem;
   --radius-lg: 1rem;
@@ -48,10 +57,10 @@ summary::-webkit-details-marker { display: none; }
 .button:hover { background: var(--brand-hover); }
 .button:active { background: var(--brand-active); }
 .button-secondary { border-color: currentColor; background: transparent; color: var(--brand); }
-.button-secondary:hover { background: var(--surface-muted); }
+.button-secondary:hover { background: var(--background); }
 .button-secondary:active { background: var(--border); }
 .button-inverse { background: var(--surface); color: var(--text); }
-.button-inverse:hover, .button-inverse:active { background: var(--surface-muted); }
+.button-inverse:hover, .button-inverse:active { background: var(--background); }
 .text-link { display: inline-flex; min-height: 2.75rem; align-items: center; width: fit-content; color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .skip-link { position: fixed; z-index: 10; top: .75rem; left: .75rem; transform: translateY(-200%); background: var(--surface); padding: .65rem 1rem; }
@@ -78,7 +87,7 @@ main:focus { outline: none; }
 .hero-photo, .hero-detail, .category-photo, .about-photo { display: block; width: 100%; border-radius: var(--radius-md); background: var(--surface-muted); }
 .hero-photo { grid-row: 1 / 3; height: 100%; aspect-ratio: .94; }
 .hero-detail { min-height: 0; height: 100%; }
-.hero-gallery figcaption { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; row-gap: .25rem; padding: .55rem .65rem; border-radius: var(--radius-md); background: var(--surface-muted); color: var(--text); font-size: .75rem; font-weight: 600; line-height: 1.4; }
+.hero-gallery figcaption { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; row-gap: .25rem; padding: .55rem .65rem; border-radius: var(--radius-md); background: var(--color-light-pink); color: var(--text); font-size: .75rem; font-weight: 600; line-height: 1.4; }
 .hero-gallery figcaption svg { flex: none; }
 
 .quick-panel { display: grid; align-items: center; gap: 1rem 2rem; padding: 1.25rem; background: var(--brand); color: var(--brand-contrast); border: 1px solid var(--brand); border-radius: var(--radius-lg); }
@@ -89,8 +98,9 @@ main:focus { outline: none; }
 .search-field:focus-within { outline: 3px solid var(--brand-contrast); outline-offset: 2px; }
 .search-field input { width: 100%; min-height: 3rem; outline: none; color: var(--text); }
 .search-field input::placeholder { color: var(--text-muted); opacity: 1; }
-.quick-panel .button { background: var(--surface-strong); color: var(--text); }
-.quick-panel .button:hover { background: var(--surface); }
+.quick-panel .button { background: var(--color-peach); color: var(--text); }
+.quick-panel .button:hover { background: color-mix(in srgb, var(--color-peach) 70%, var(--surface)); }
+.quick-panel .button:active { background: var(--color-coral); }
 .quick-panel .button:focus-visible { outline-color: var(--brand-contrast); }
 
 .explore-section .section-intro { max-width: 55ch; }
@@ -109,9 +119,10 @@ main:focus { outline: none; }
 .support-copy .text-link { margin-top: .4rem; }
 .calendar-section .section-pad { padding-bottom: 0; }
 .inline-callout { display: flex; align-items: flex-start; gap: .9rem; }
-.icon-tile { display: inline-grid; flex: none; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: var(--radius-sm); background: var(--surface-strong); color: var(--text); }
+.icon-tile { display: inline-grid; flex: none; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: var(--radius-sm); background: var(--color-dusty-pink); color: var(--text); }
 .inline-callout p { margin-top: .5rem; }
 .shipping-panel { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; padding: clamp(1.25rem, 3.8vw, 2rem); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-muted); }
+.shipping-panel .icon-tile { background: var(--color-peach); }
 .shipping-text { flex: 1 1 min(100%, 24rem); }
 .shipping-text h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); text-wrap: initial; }
 .shipping-text p { margin-top: .45rem; }
@@ -143,7 +154,7 @@ main:focus { outline: none; }
 .quote-page h1 { font-size: clamp(2.25rem, 6.6vw, 3.75rem); text-wrap: initial; }
 .quote-page .lead { margin-top: .8rem; }
 .quote-card { margin-top: 1.75rem; padding: clamp(1.15rem, 4vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.quote-notice { padding: .75rem 1rem; border-left: 3px solid var(--border-strong); background: var(--surface-muted); color: var(--text); }
+.quote-notice { padding: .75rem 1rem; border-left: 3px solid var(--color-burnt-orange); background: var(--surface-muted); color: var(--text); }
 .quote-form { display: grid; gap: 1rem; }
 .quote-form label, .quote-review label { display: block; font-weight: 700; }
 .quote-form label span { font-size: .875rem; color: var(--text-muted); font-weight: 500; }

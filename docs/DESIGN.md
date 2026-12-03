@@ -99,41 +99,23 @@ Long-form reading width: approximately 55–75 characters per line.
 
 ## 4. Color
 
-Official El Puente brand colors remain a **brand input**.
+| Official color | Hex | CSS token | Website use |
+| --- | --- | --- | --- |
+| Cream | `#FCF1E5` | `--color-cream` | Page background and supporting text on Navy Blue |
+| Navy Blue | `#1D2E48` | `--color-navy-blue` | Primary text, primary buttons and quote panels |
+| Peach | `#EE9879` | `--color-peach` | Quick Request button and shipping icon tile |
+| Slate Blue | `#4C6A92` | `--color-slate-blue` | Secondary text, interactive borders, focus rings on light surfaces and primary button hover |
+| White | `#FFFFFF` | `--color-white` | Navigation, cards, form surfaces and primary text on Navy Blue |
+| Coral | `#E87966` | `--color-coral` | Quick Request button active state and the base for the darker validation tone |
+| Light Pink | `#F2C9D7` | `--color-light-pink` | Homepage photo caption background |
+| Dusty Pink | `#E8A6B8` | `--color-dusty-pink` | Shopping calendar icon tile |
+| Burnt Orange | `#D2691E` | `--color-burnt-orange` | Quote form notice border |
 
-Do not invent permanent brand hex values.
+Define palette values in `src/app/globals.css`. Map them to semantic tokens for recurring roles such as backgrounds, text, borders, buttons, focus and validation. Tints and interaction states can blend official colors.
 
-Until official values are supplied, implementation should use a development-safe monochrome/neutral baseline and semantic tokens.
+Keep Cream and White predominant, use Navy Blue for emphasis, and limit each component to a small set of accents. Pair Navy Blue text with Peach, Coral and the pinks. Use Burnt Orange for accents such as the notice border. Pair Slate Blue text with Cream or White.
 
-Required semantic roles:
-
-```text
-background
-surface
-surface-muted
-text
-text-muted
-text-inverse
-border
-border-strong
-brand
-brand-hover
-brand-active
-brand-contrast
-success
-warning
-danger
-info
-focus
-```
-
-Rules:
-
-- neutral surfaces carry most of the interface;
-- brand color is used intentionally;
-- warning/danger colors carry real semantic meaning;
-- status must never depend on color alone;
-- official palette must pass WCAG 2.2 AA before launch.
+Target WCAG 2.2 AA. Use at least 4.5:1 for normal text and 3:1 for large text and essential control boundaries. Use White focus indicators on Navy Blue surfaces. Give success, warning, danger and info states semantic roles and pair status colors with visible labels or messages.
 
 ---
 
@@ -719,11 +701,8 @@ Fonts should not be stored locally unless the project explicitly chooses self-ho
 
 These do **not** block frontend structure:
 
-- official color values;
 - final logo files/variants;
 - final homepage imagery.
-
-Implementation should use neutral development fallbacks until supplied.
 
 They **must** be resolved before final visual QA/launch.
 
@@ -812,7 +791,7 @@ Avoid:
 | Minimalist premium editorial direction | Approved |
 | Mobile-first | Approved |
 | WCAG 2.2 AA target | Approved |
-| Neutral development palette until official colors | Approved |
+| Official El Puente palette in section 4 | Approved |
 | 1280px max container | Approved |
 | Spacing scale defined above | Approved |
 | Button/control sizing defined above | Approved |
@@ -823,7 +802,7 @@ Avoid:
 | Core component patterns | Approved |
 | Form-state requirements | Approved |
 | Code-first design refinement; Stitch optional | Approved |
-| Official brand colors/logo imagery | Required before final launch QA |
+| Final logo variants and homepage imagery | Required before final launch QA |
 
 ---
 
