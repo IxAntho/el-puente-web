@@ -55,45 +55,27 @@ Do not use a card simply because content needs a container.
 
 ## 3. Typography
 
-Primary family:
+**Montserrat** is the brand foundation. Use Regular (400) for reading, Medium (500) for supporting labels, Semibold (600) for section and card headings, links, and form labels, and Bold (700) for page titles and primary actions.
 
-> **Montserrat**
-
-Approved weights:
-
-```text
-400 Regular
-500 Medium
-600 SemiBold
-700 Bold
-```
-
-Use thin weights only for large decorative/display text when readability remains strong.
+**Cormorant Garamond Semibold Italic** gives the homepage a more conversational, editorial voice. Use it at display sizes for the hero's “desde Guatemala.” line and the closing quote headline. Keep the rest of the interface in Montserrat.
 
 ### Type Scale
 
-| Role | Mobile | Desktop |
+| Role | Approximate size at the default root size | Line height |
 | --- | ---: | ---: |
-| Display XL | 42–48 | 64–72 |
-| Display L | 36–42 | 48–56 |
-| H1 | 32–38 | 40–48 |
-| H2 | 26–30 | 32–36 |
-| H3 | 22–24 | 24–28 |
-| H4 | 18–20 | 20–22 |
-| Body Large | 18–20 | 18–20 |
-| Body | 16–18 | 16–18 |
-| Small | 14 | 14 |
-| Label | 12–14 | 12–14 |
+| Homepage display | 38–70 px | 1.04 |
+| Homepage editorial emphasis | 1.14× the display size | 1.04 |
+| Closing editorial headline | 36–54 px | 1.04 |
+| Page title | 36–60 px | 1.04 |
+| Section heading | 29–38 px | 1.16 |
+| Panel and compact heading | 21–30 px | 1.16 |
+| Subheading | 19 px | 1.3 |
+| Body and lead | 16 px and 17–19 px | 1.65 |
+| Supporting labels and captions | 13–14 px | 1.45–1.65 |
 
-Line-height guidance:
+Define font families, size, weight, line height and letter spacing in `src/app/globals.css`. Give display text and headings modest negative tracking. Set introductory labels in sentence case with light positive tracking, and let headings wrap naturally across screen sizes.
 
-```text
-Display 1.0–1.1
-Headings 1.1–1.25
-Body 1.5–1.7
-```
-
-Long-form reading width: approximately 55–75 characters per line.
+Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. Preload Montserrat for the shared site shell. Cormorant loads where the homepage uses it. Keep precomposed and combining Spanish accents, ñ, ü, and opening question and exclamation marks in both subsets.
 
 ---
 
@@ -693,7 +675,7 @@ public/
     └── el-puente/
 ```
 
-Fonts should not be stored locally unless the project explicitly chooses self-hosting.
+Source fonts and their OFL licenses live in `public/brand/fonts/`. The optimized subsets served by Next.js live in `src/app/fonts/`.
 
 ---
 
@@ -787,7 +769,8 @@ Avoid:
 | Decision | Status |
 | --- | --- |
 | Montserrat primary typeface | Approved |
-| Weights 400/500/600/700 | Approved |
+| Montserrat weights 400/500/600/700 | Approved |
+| Cormorant Garamond Semibold Italic for homepage display emphasis | Approved |
 | Minimalist premium editorial direction | Approved |
 | Mobile-first | Approved |
 | WCAG 2.2 AA target | Approved |

@@ -7,8 +7,19 @@ import "./globals.css";
 
 const montserrat = localFont({
   src: "./fonts/montserrat-latin.woff2",
-  weight: "100 900",
+  weight: "400 700",
+  variable: "--font-montserrat",
   display: "swap",
+});
+
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-semibold-italic-latin.woff2",
+  weight: "600",
+  style: "italic",
+  variable: "--font-cormorant",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -28,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-GT" className={montserrat.className}>
+    <html lang="es-GT" className={`${montserrat.variable} ${cormorant.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">Ir al contenido</a>
         <SiteHeader />
