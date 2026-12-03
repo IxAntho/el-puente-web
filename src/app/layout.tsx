@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-GT" className={`${montserrat.variable} ${cormorant.variable}`}>
+    <html lang="es-GT" data-scroll-behavior="smooth" className={`${montserrat.variable} ${cormorant.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">Ir al contenido</a>
         <SiteHeader />

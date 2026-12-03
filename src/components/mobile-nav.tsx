@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { navigation } from "../data/home";
@@ -24,7 +24,11 @@ export function MobileNav() {
         }
       }}
     >
-      <summary ref={trigger} className="menu-trigger"><Menu size={20} aria-hidden="true" /> Menú</summary>
+      <summary ref={trigger} className="menu-trigger">
+        <Menu className="menu-open-icon" size={20} aria-hidden="true" />
+        <X className="menu-close-icon" size={20} aria-hidden="true" />
+        Menú
+      </summary>
       <nav className="menu-panel" aria-label="Menú principal">
         {navigation.map(({ label, id }) => (
           <Link href={`/#${id}`} onClick={closeMenu} key={id}>{label}</Link>

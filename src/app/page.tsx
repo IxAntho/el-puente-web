@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChevronDown, Package, Search } from "lucide-react";
+import { ScrollReveals } from "../components/scroll-reveals";
 import { categories, guides, process } from "../data/home";
 
 const quotePath = "/request-product";
@@ -65,15 +66,20 @@ export default function HomePage() {
         <p className="lead section-intro">Usá estas categorías para empezar a buscar. Revisamos qué se puede importar al cotizar cada producto.</p>
         <div className="category-grid">
           {categories.map(({ name, image, description }) => (
-            <article className="category" key={name}>
-              <Image className="category-photo" src={`/images/homepage/${image}.webp`} alt="" width={720} height={500} sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" />
-              <div className="category-copy">
-                <h3>{name}</h3>
-                <p>{description}</p>
-                <Link className="text-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
-                  Cotizá un producto <span className="sr-only">de {name.toLowerCase()}</span>
-                </Link>
-              </div>
+            <article className="category" data-scroll-reveal key={name}>
+              <Link
+                className="category-link"
+                href={{ pathname: quotePath, query: { category: image, source: "category" } }}
+              >
+                <div className="category-media">
+                  <Image className="category-photo" src={`/images/homepage/${image}.webp`} alt="" width={720} height={500} sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" />
+                </div>
+                <div className="category-copy">
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <span className="text-link">Cotizá un producto</span>
+                </div>
+              </Link>
             </article>
           ))}
         </div>
@@ -136,7 +142,7 @@ export default function HomePage() {
         <h2 id="process-title">De la búsqueda a la entrega</h2>
         <ol className="process-list" role="list">
           {process.map(([title, text], index) => (
-            <li key={title}>
+            <li data-scroll-reveal key={title}>
               <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -168,16 +174,17 @@ export default function HomePage() {
           <h2 id="about-title">Un equipo en Guatemala que te ayuda a comprar en Estados Unidos</h2>
           <p className="lead section-intro">Te ayudamos a encontrar opciones, entender los costos y coordinar la compra e importación cuando decidís avanzar. Cada solicitud empieza con lo que vos querés traer.</p>
         </div>
-        <Image className="about-photo" src="/images/homepage/packing.webp" alt="Caja abierta con productos que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 800px) 45vw, 100vw" />
+        <Image className="about-photo" data-scroll-reveal src="/images/homepage/packing.webp" alt="Caja abierta con productos que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 800px) 45vw, 100vw" />
       </section>
 
       <section className="final-section" aria-labelledby="final-title">
         <div className="container-wide section-pad">
-          <h2 id="final-title">¿Listo para cotizar?</h2>
+          <h2 id="final-title" data-scroll-reveal>¿Listo para cotizar?</h2>
           <p>Empezá con un enlace, el nombre del producto o una descripción breve.</p>
           <Link href={quotePath} className="button button-inverse">Solicitá una cotización</Link>
         </div>
       </section>
+      <ScrollReveals />
     </main>
   );
 }

@@ -561,29 +561,17 @@ public/icons/custom/
 
 ## 20. Motion
 
-Motion should communicate:
+| Pattern | Behavior |
+| --- | --- |
+| Controls and navigation | Use 140 ms for button and link feedback. A 1 px press confirms button activation. The mobile menu opens with a 220 ms entrance and swaps its icon to reflect the open state. Homepage section links scroll smoothly. |
+| Homepage entrances | Use a 340 ms, 8 px rise for the italic hero line and selected content such as category cards and process steps. A shared Intersection Observer starts each scroll reveal once the item is 15% visible. |
+| Stagger | Offset adjacent category cards and process steps by 45 ms when they share a row. Items in single-column layouts enter independently. |
+| Category discovery | Let the entire card open its context-specific quote request. The image scales to 104% inside its frame on hover-capable devices, and keyboard focus highlights the same action. |
+| Disclosures and feedback | Use 220 ms for guide chevron transitions and copy feedback. Keep the native disclosure behavior and the quote form's live status. |
 
-- state;
-- feedback;
-- navigation;
-- continuity.
+Keep durations and easing in `src/app/globals.css`. Use CSS transforms for movement and leave content readable throughout. Keep layouts in their normal flow and open the mobile menu over the page. Text, focus, and state indicators carry the interaction on their own.
 
-Suggested durations:
-
-```text
-fast: 120–180ms
-normal: 180–280ms
-slow: 280–400ms
-```
-
-Avoid:
-
-- continuous decorative motion;
-- excessive parallax;
-- auto-playing distractions;
-- animation required to understand content.
-
-Respect `prefers-reduced-motion`.
+Honor `prefers-reduced-motion` by using instant section navigation and state changes. If JavaScript or Intersection Observer is unavailable, show scroll-reveal content in its normal position.
 
 ---
 
