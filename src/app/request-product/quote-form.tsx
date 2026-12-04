@@ -166,7 +166,7 @@ export function QuoteForm({ initialQuery, category }: { initialQuery: string; ca
             <button className="text-link" type="button" onClick={() => {
               editing.current = true;
               setDraft("");
-            }}>Editá los datos</button>
+            }}><span className="bridge-label">Editá los datos</span></button>
           </div>
           <p className="quote-status" role="status">{status}</p>
         </div>

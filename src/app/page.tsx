@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Package, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown, Package, Search, Sparkles } from "lucide-react";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
 import { categories, guides, process, retailers } from "../data/home";
@@ -19,7 +19,9 @@ export default function HomePage() {
             <p className="lead">Descubrí productos, compará tus opciones y cotizá cómo traer lo que te gusta con El Puente.</p>
             <div className="hero-actions">
               <Link href={quotePath} className="button">Cotizá un producto</Link>
-              <a href="#como-funciona" className="text-link">Mirá cómo funciona</a>
+              <a href="#como-funciona" className="text-link">
+                <span className="bridge-label">Mirá cómo funciona</span><ArrowDown size={16} className="link-arrow link-arrow-down" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -77,7 +79,9 @@ export default function HomePage() {
                   <div className="category-copy">
                     <h3>{name}</h3>
                     <p>{description}</p>
-                    <span className="text-link">Cotizá un producto</span>
+                    <span className="text-link">
+                      <span className="bridge-label">Cotizá un producto</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
+                    </span>
                   </div>
                 </Link>
               </article>
@@ -131,7 +135,9 @@ export default function HomePage() {
               <p className="eyebrow">Oportunidades</p>
               <h3 id="opportunities-title">¿Encontraste una oferta?</h3>
               <p>Mandanos el enlace para cotizar cuánto te costaría traerla a Guatemala.</p>
-              <Link href={quotePath} className="text-link">Pedí una cotización</Link>
+              <Link href={quotePath} className="text-link">
+                <span className="bridge-label">Pedí una cotización</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
+              </Link>
             </section>
           </div>
         </div>
@@ -161,7 +167,7 @@ export default function HomePage() {
           <div className="guide-list">
             {guides.map(({ title, detail }) => (
               <details key={title}>
-                <summary>{title}<ChevronDown size={20} aria-hidden="true" /></summary>
+                <summary><span className="bridge-label">{title}</span><ChevronDown size={20} aria-hidden="true" /></summary>
                 <p>{detail}</p>
               </details>
             ))}
@@ -171,7 +177,7 @@ export default function HomePage() {
 
       <div className="trust section-pad">
         <div className="container-wide trust-grid">
-          <figure className="trust-visual" data-scroll-reveal>
+          <figure className="trust-visual" data-scroll-reveal="photos">
             <Image className="trust-box" src="/images/homepage/packing.webp" alt="Ropa empacada en una caja que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 960px) 43vw, 85vw" />
             <Image className="trust-detail" src="/images/homepage/box-story.webp" alt="Detalle de paquetes dentro de otra caja abierta" width={880} height={753} sizes="(min-width: 960px) 22vw, 45vw" />
           </figure>
@@ -187,7 +193,9 @@ export default function HomePage() {
               <div>
                 <h3 id="shipping-title">Próximo envío a Guatemala</h3>
                 <p>La próxima fecha todavía no está publicada. Podés preguntar por el calendario al cotizar.</p>
-                <Link href={quotePath} className="text-link">Consultá al cotizar</Link>
+                <Link href={quotePath} className="text-link">
+                  <span className="bridge-label">Consultá al cotizar</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
+                </Link>
               </div>
             </section>
           </div>

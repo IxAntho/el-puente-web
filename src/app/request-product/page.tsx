@@ -19,7 +19,7 @@ export default async function RequestProductPage({
 
   return (
     <main className="container-wide section-pad quote-page" id="contenido" tabIndex={-1}>
-      <Link className="text-link" href="/">Volvé al inicio</Link>
+      <Link className="text-link" href="/"><span className="bridge-label">Volvé al inicio</span></Link>
       <p className="eyebrow mt-5">Cotización</p>
       <h1>Solicitá un producto</h1>
       <p className="lead">Compartí el enlace o contanos qué querés traer. Agregá la talla, el color o el modelo cuando corresponda.</p>

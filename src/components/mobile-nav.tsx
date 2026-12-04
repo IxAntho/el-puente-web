@@ -25,13 +25,15 @@ export function MobileNav() {
       }}
     >
       <summary ref={trigger} className="menu-trigger">
-        <Menu className="menu-open-icon" size={20} aria-hidden="true" />
-        <X className="menu-close-icon" size={20} aria-hidden="true" />
+        <span className="menu-icon" aria-hidden="true">
+          <Menu className="menu-open-icon" size={20} />
+          <X className="menu-close-icon" size={20} />
+        </span>
         Menú
       </summary>
       <nav className="menu-panel" aria-label="Menú principal">
         {navigation.map(({ label, id }) => (
-          <Link href={`/#${id}`} onClick={closeMenu} key={id}>{label}</Link>
+          <Link href={`/#${id}`} onClick={closeMenu} key={id}><span className="bridge-label">{label}</span></Link>
         ))}
         <Link href="/request-product" className="button" onClick={closeMenu}>Cotizá un producto</Link>
       </nav>

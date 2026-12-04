@@ -58,12 +58,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <nav className="footer-nav" aria-label="Enlaces de pie de página">
               <div>
                 <p>Encontrá qué comprar</p>
-                {navigation.filter(({ group }) => group === "market").map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
+                {navigation.filter(({ group }) => group === "market").map(({ label, id }) => (
+                  <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
+                ))}
               </div>
               <div>
                 <p>Comprá con El Puente</p>
-                {navigation.filter(({ group }) => group === "service").map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
-                <Link href="/request-product">Solicitá un producto</Link>
+                {navigation.filter(({ group }) => group === "service").map(({ label, id }) => (
+                  <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
+                ))}
+                <Link href="/request-product"><span className="bridge-label">Solicitá un producto</span></Link>
               </div>
             </nav>
           </div>

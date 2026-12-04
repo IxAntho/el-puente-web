@@ -528,15 +528,14 @@ public/icons/custom/
 
 | Pattern | Behavior |
 | --- | --- |
-| Controls and navigation | Use 140 ms for button and link feedback. A 1 px press confirms button activation. The mobile menu opens with a 220 ms entrance and swaps its icon to reflect the open state. Homepage section links scroll smoothly. |
-| Homepage entrances | Use a 340 ms, 8 px rise for the italic hero line, photo stack and selected chapter items. A shared Intersection Observer starts each scroll reveal once the item is 15% visible. |
-| Stagger | Offset adjacent category cards and process steps by 45 ms when they share a row. Items in single-column layouts enter independently. |
-| Category discovery | Let the entire card open its context-specific quote request. The image scales to 104% inside its frame on hover-capable devices, and keyboard focus highlights the same action. Hero photographs use a restrained scale over their fixed frames. |
-| Disclosures and feedback | Use 220 ms for guide chevron transitions and copy feedback. Keep the native disclosure behavior and the quote form's live status. |
+| Links | Draw a low coral arch from left to right in 240 ms on navigation, footer and secondary actions. Keep editorial links underlined at rest. Nudge directional icons toward their destination and use a darker stroke on Peach. Keyboard focus displays the same cue alongside an independent focus outline. |
+| Controls | Give primary buttons 150 ms feedback with a 1 px lift and press. Open the native mobile disclosure over the page in 240 ms and rotate the menu icon into its new state. Guide chevrons turn as the native disclosure opens. |
+| Entrances | Settle the italic hero line and photographs over 420 ms. Lead with the center photo and use 50 ms offsets for its neighbors. A shared Intersection Observer starts selected chapter entrances near the viewport edge. Discovery cards and process steps stagger where they share a row. The process rail draws in the reading direction. |
+| Photography | Settle the shipping photos in sequence. Zoom discovery photos to 104% inside their frame on pointer hover or keyboard focus. Give a newly selected seasonal photo a small settle inside its fixed frame. |
 
-Keep durations and easing in `src/app/globals.css`. Use CSS transforms for movement and leave content readable throughout. Keep layouts in their normal flow and open the mobile menu over the page. Text, focus, and state indicators carry the interaction on their own.
+Define durations, distances and easing in `src/app/globals.css`. Use a quick settling curve for arrivals and a softer curve for state changes. Keep text legible throughout and move frames, icons and strokes within their existing layout. Animations play once per scroll target. Touch users can access all controls and content directly.
 
-Honor `prefers-reduced-motion` by using instant section navigation and state changes. If JavaScript or Intersection Observer is unavailable, show scroll-reveal content in its normal position.
+Honor `prefers-reduced-motion` with instant section navigation and state changes. Keep focus indicators, link decoration and selected states visible. If JavaScript or Intersection Observer is unavailable, keep all homepage content in its normal position. Native links, season selection and disclosures remain usable.
 
 ---
 
