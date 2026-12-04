@@ -176,7 +176,7 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Quick Request | Light Pink panel with one field and a continuation action |
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
-| Opportunities and calendar | Peach opportunity panel beside a seasonal photograph and calendar on Cream |
+| Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
 | Process and guides | Light Pink chapter with a step rail and a White guide accordion |
 | About and shipping | Overlapping box photographs, service explanation and shipping status |
 | Closing and footer | Full-bleed Coral quote action followed by a grouped Navy Blue footer |

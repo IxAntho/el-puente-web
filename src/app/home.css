@@ -142,19 +142,70 @@
 .reason-list dd { margin-top: .3rem; }
 
 .timing { background: var(--color-white); }
-.timing-grid { display: grid; gap: 1rem; margin-top: clamp(1.6rem, 4vw, 2.8rem); }
-.opportunity, .calendar { min-width: 0; overflow: hidden; border-radius: var(--chapter-radius); }
-.opportunity { display: flex; flex-direction: column; background: var(--color-peach); }
-.opportunity > div { padding: clamp(1.2rem, 3vw, 2.25rem); }
-.opportunity .eyebrow, .opportunity p { color: var(--text); }
-.opportunity h3, .calendar h3 { font-size: var(--font-size-panel-heading); }
-.opportunity h3 + p, .calendar h3 + p { margin-top: .5rem; }
-.opportunity img, .calendar img { width: 100%; height: auto; display: block; object-fit: cover; }
-.opportunity img { margin-top: auto; aspect-ratio: 2.1; object-position: center 46%; }
-.calendar { display: flex; flex-direction: column; background: var(--color-cream); }
-.calendar img { aspect-ratio: 1.75; object-position: center 37%; }
-.calendar-copy { display: flex; gap: .85rem; align-items: start; padding: clamp(1.2rem, 3vw, 2.25rem); }
-.calendar-copy svg { flex: none; margin-top: .1rem; color: var(--color-slate-blue); }
+.timing-heading { display: grid; gap: 1rem 2.5rem; align-items: end; }
+.timing-heading .lead { margin: 0; max-width: 47ch; }
+.seasonal-guide {
+  --season-surface: var(--color-cream);
+  --season-ink: var(--color-navy-blue);
+  --season-label: var(--color-slate-blue);
+  margin-top: clamp(1.8rem, 5vw, 3.5rem);
+}
+.seasonal-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 1.5rem; margin-bottom: 1rem; }
+.seasonal-header .eyebrow { margin-bottom: .25rem; }
+.seasonal-header h3 { font-size: var(--font-size-panel-heading); }
+.season-picker { display: none; min-width: 0; flex-wrap: wrap; gap: .4rem; }
+.season-choice { cursor: pointer; }
+.season-choice span {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: .9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2rem;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+.season-choice input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--brand-contrast); }
+.season-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.seasonal-stage { display: grid; overflow: hidden; border-radius: var(--chapter-radius); background: var(--season-surface); }
+.season-photos { position: relative; min-width: 0; aspect-ratio: 1.65; background: var(--color-slate-blue); }
+.season-photo { position: absolute; inset: 0; }
+:where(.season-photo + .season-photo) { display: none; }
+.season-photo[data-season="fall"] img { object-position: center 39%; }
+.season-photo[data-season="winter"] img { object-position: center 49%; }
+.season-photo[data-season="summer"] img { object-position: center 51%; }
+.season-notes { display: grid; align-items: center; gap: 1.4rem; padding: clamp(1.3rem, 3.9vw, 3.25rem); color: var(--season-ink); }
+.season-note .eyebrow { margin-bottom: .55rem; color: var(--season-label); }
+.season-note h4 { font-size: clamp(1.8rem, 3.7vw, 3.35rem); font-weight: var(--weight-semibold); line-height: 1.06; letter-spacing: var(--tracking-heading); text-wrap: balance; }
+.season-note h4 + p { max-width: 42ch; margin-top: .8rem; color: inherit; }
+
+@supports selector(:has(*)) {
+  .season-picker { display: flex; }
+  .season-photo { display: block; opacity: 0; }
+  .season-note { grid-area: 1 / 1; }
+  .season-photo, .season-note { visibility: hidden; }
+  .seasonal-guide:has(#season-fall:checked) [data-season="fall"],
+  .seasonal-guide:has(#season-winter:checked) [data-season="winter"],
+  .seasonal-guide:has(#season-summer:checked) [data-season="summer"] { visibility: visible; opacity: 1; }
+  .seasonal-guide:has(#season-winter:checked) {
+    --season-surface: var(--color-navy-blue);
+    --season-ink: var(--color-white);
+    --season-label: var(--color-light-pink);
+  }
+  .seasonal-guide:has(#season-summer:checked) {
+    --season-surface: var(--color-peach);
+    --season-label: var(--color-navy-blue);
+  }
+}
+
+.timing-notes { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.timing-tech, .opportunity { padding: clamp(1.2rem, 3vw, 2.15rem); border-radius: var(--radius-lg); }
+.timing-tech { border: 1px solid var(--border); background: var(--surface); }
+.opportunity { background: var(--color-light-pink); }
+.opportunity p { color: var(--text); }
+.timing-notes h3 { font-size: var(--font-size-compact-heading); }
+.timing-notes h3 + p { margin-top: .45rem; }
+.opportunity .text-link { margin-top: .25rem; }
 
 .learning { padding-bottom: clamp(2.75rem, 6vw, 5.5rem); background: var(--color-light-pink); }
 .process-section .chapter-heading { text-align: center; }
@@ -209,7 +260,9 @@
   .category-beauty .category-photo { object-position: 65% center; }
   .category:nth-child(2) { --motion-delay: var(--motion-stagger); }
   .category:nth-child(3) { --motion-delay: calc(2 * var(--motion-stagger)); }
-  .timing-grid { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+  .timing-heading, .timing-notes { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .seasonal-stage { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); }
+  .season-photos { aspect-ratio: auto; min-height: clamp(23rem, 36vw, 32rem); }
 }
 
 @media (min-width: 60rem) {
@@ -234,6 +287,7 @@
   .hero-stack { animation: motion-rise var(--motion-entrance) var(--motion-ease) var(--motion-stagger) backwards; }
   .guide-list summary svg { transition: rotate var(--motion-standard) var(--motion-ease); }
   .retailer-strip a { transition: background-color var(--motion-fast) var(--motion-ease); }
+  .season-photo { transition: opacity var(--motion-standard) var(--motion-ease); }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {

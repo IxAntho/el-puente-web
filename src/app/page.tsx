@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, ChevronDown, Package, Search, Sparkles } from "lucide-react";
+import { ChevronDown, Package, Search, Sparkles } from "lucide-react";
 import { ScrollReveals } from "../components/scroll-reveals";
+import { SeasonalGuide } from "../components/seasonal-guide";
 import { categories, guides, process, retailers } from "../data/home";
 import "./home.css";
 
@@ -115,29 +116,22 @@ export default function HomePage() {
 
       <section className="timing section-pad" aria-labelledby="timing-title">
         <div className="container-wide">
-          <div className="chapter-heading" data-scroll-reveal>
-            <h2 id="timing-title">El momento <em>también cuenta.</em></h2>
+          <div className="chapter-heading timing-heading" data-scroll-reveal>
+            <h2 id="timing-title">El momento <em>también importa.</em></h2>
+            <p className="lead">Comprar mejor también significa saber cuándo comprar. En Estados Unidos, el inventario cambia con las temporadas, los lanzamientos y las promos. Te ayudamos a comparar antes de decidir.</p>
           </div>
-          <div className="timing-grid">
-            <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title" data-scroll-reveal>
-              <div>
-                <p className="eyebrow">Oportunidades</p>
-                <h3 id="opportunities-title">¿Encontraste una oferta?</h3>
-                <p>Por ahora no hay ofertas verificadas destacadas. Si viste un precio que te interesa, mandanos el enlace para evaluar cuánto te costaría traerlo.</p>
-                <Link href={quotePath} className="text-link">Pedí una cotización</Link>
-              </div>
-              <Image src="/images/homepage/samba-detail.webp" alt="Tenis crema con franjas azules" width={640} height={360} sizes="(min-width: 800px) 30vw, 90vw" />
+          <SeasonalGuide />
+          <div className="timing-notes">
+            <section className="timing-tech" aria-labelledby="timing-tech-title">
+              <p className="eyebrow">Tecnología</p>
+              <h3 id="timing-tech-title">¿Salió un modelo nuevo?</h3>
+              <p>A veces la generación anterior baja de precio. Compará qué funciones necesitás y guardá el precio habitual para revisar promos como Black Friday o Cyber Monday.</p>
             </section>
-            <section id="calendario" className="calendar" aria-labelledby="calendar-title" data-scroll-reveal>
-              <Image src="/images/homepage/autumn-light.webp" alt="Atardecer sobre un vecindario en otoño" width={880} height={660} sizes="(min-width: 800px) 50vw, 90vw" />
-              <div className="calendar-copy">
-                <CalendarDays size={24} aria-hidden="true" />
-                <div>
-                  <p className="eyebrow">Calendario de compras</p>
-                  <h3 id="calendar-title">Black Friday y Cyber Monday</h3>
-                  <p>Suelen caer entre finales de noviembre e inicios de diciembre. Guardá el precio habitual y comparalo durante la promoción. Confirmá las fechas con cada tienda.</p>
-                </div>
-              </div>
+            <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title">
+              <p className="eyebrow">Oportunidades</p>
+              <h3 id="opportunities-title">¿Encontraste una oferta?</h3>
+              <p>Mandanos el enlace para cotizar cuánto te costaría traerla a Guatemala.</p>
+              <Link href={quotePath} className="text-link">Pedí una cotización</Link>
             </section>
           </div>
         </div>
