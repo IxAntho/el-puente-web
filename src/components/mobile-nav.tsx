@@ -33,7 +33,7 @@ export function MobileNav() {
         {navigation.map(({ label, id }) => (
           <Link href={`/#${id}`} onClick={closeMenu} key={id}>{label}</Link>
         ))}
-        <Link href="/request-product" className="button" onClick={closeMenu}>Solicitá un producto</Link>
+        <Link href="/request-product" className="button" onClick={closeMenu}>Cotizá un producto</Link>
       </nav>
     </details>
   );

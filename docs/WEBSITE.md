@@ -149,31 +149,19 @@ Accounts, orders, tracking, favorites, and checkout are future-scope only.
 
 The homepage is an orientation and conversion surface, not a full archive.
 
-### Approved Order
+### Homepage Sequence
 
-```text
-Hero
-↓
-Quick Product Request
-↓
-Explore the U.S. Market
-↓
-Why Buy in the United States
-↓
-Current Opportunities
-↓
-Shopping Calendar
-↓
-Current / Next Shipping Box
-↓
-How It Works
-↓
-Learn to Buy Better
-↓
-About El Puente
-↓
-Final Quote Request
-```
+The chapter order follows Discovery → Education → Transaction. The hero and Quick Request give ready-to-buy visitors a direct path.
+
+1. Hero and Quick Request
+2. Category and retailer discovery
+3. Why buy in the U.S.
+4. Opportunity guidance and shopping calendar
+5. Purchasing process and guides
+6. About El Puente and shipping information
+7. Final quote action and footer
+
+Existing section anchors remain navigable when their topics share a chapter.
 
 ### Architecture
 
@@ -789,7 +777,7 @@ No requirement for:
 | Discovery → Education → Transaction | Approved |
 | Mobile is UX baseline | Approved |
 | Curated content replaces catalog mirroring | Approved |
-| Homepage order is fixed | Approved |
+| Homepage groups related topics into editorial chapters with existing anchors | Approved |
 | Quick Request is one lightweight input | Approved |
 | Quick Request uses `Continue Request` | Approved |
 | Known context persists into request | Approved |

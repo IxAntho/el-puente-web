@@ -1,29 +1,40 @@
 export const navigation = [
-  { label: "Explorá", id: "explorar" },
-  { label: "Oportunidades", id: "oportunidades" },
-  { label: "Calendario", id: "calendario" },
-  { label: "Cómo funciona", id: "como-funciona" },
-  { label: "Guías", id: "guias" },
-  { label: "Envíos", id: "envios" },
-  { label: "Sobre El Puente", id: "nosotros" },
+  { label: "Explorá", id: "explorar", group: "market", primary: true },
+  { label: "Oportunidades", id: "oportunidades", group: "market", primary: false },
+  { label: "Calendario", id: "calendario", group: "market", primary: false },
+  { label: "Cómo funciona", id: "como-funciona", group: "service", primary: true },
+  { label: "Guías", id: "guias", group: "market", primary: true },
+  { label: "Envíos", id: "envios", group: "service", primary: false },
+  { label: "Sobre El Puente", id: "nosotros", group: "service", primary: true },
 ] as const;
 
 export const categories = [
   {
     name: "Ropa y calzado",
     image: "shoes",
+    photo: { src: "shoes.webp", width: 720, height: 500, sizes: "(min-width: 800px) 54vw, 92vw" },
     description: "Compará modelos y revisá la guía de tallas de cada marca antes de elegir.",
   },
   {
     name: "Belleza y cuidado personal",
     image: "beauty",
+    photo: { src: "skincare-finds.webp", width: 820, height: 615, sizes: "(min-width: 800px) 22vw, 42vw" },
     description: "Fijate en el tono, la presentación y el tamaño. Consultanos si se puede importar.",
   },
   {
     name: "Accesorios de uso diario",
     image: "everyday",
+    photo: { src: "everyday.webp", width: 720, height: 500, sizes: "(min-width: 800px) 22vw, 42vw" },
     description: "Desde termos hasta bolsos. Revisá la capacidad, el peso y las medidas.",
   },
+] as const;
+
+export const retailers = [
+  { name: "Amazon", image: "amazon", href: "https://www.amazon.com/", width: 232, height: 78 },
+  { name: "Target", image: "target", href: "https://www.target.com/", width: 57, height: 80 },
+  { name: "Nike", image: "nike", href: "https://www.nike.com/", width: 153, height: 80 },
+  { name: "Sephora", image: "sephora", href: "https://www.sephora.com/", width: 232, height: 31 },
+  { name: "Adidas", image: "adidas", href: "https://www.adidas.com/us", width: 135, height: 80 },
 ] as const;
 
 export const process = [

@@ -131,7 +131,7 @@ Locked:
 - premium;
 - editorial;
 - Montserrat;
-- Cream and White as the predominant surfaces;
+- official palette with Coral as a prominent editorial surface;
 - purposeful imagery;
 - restrained motion;
 - no marketplace/SaaS visual language.

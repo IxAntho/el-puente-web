@@ -1,161 +1,168 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, ChevronDown, Package, Search } from "lucide-react";
+import { CalendarDays, ChevronDown, Package, Search, Sparkles } from "lucide-react";
 import { ScrollReveals } from "../components/scroll-reveals";
-import { categories, guides, process } from "../data/home";
+import { categories, guides, process, retailers } from "../data/home";
+import "./home.css";
 
 const quotePath = "/request-product";
 
 export default function HomePage() {
   return (
-    <main id="contenido" tabIndex={-1}>
-      <section className="container-wide hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">De Estados Unidos a Guatemala</p>
-          <h1 id="hero-title">Comprá en Estados Unidos <span>desde Guatemala.</span></h1>
-          <p className="lead">Descubrí productos, compará tus opciones y cotizá cómo traerlos a Guatemala con El Puente.</p>
-          <div className="hero-actions">
-            <Link href={quotePath} className="button">Solicitá un producto</Link>
-            <a href="#como-funciona" className="text-link">Mirá cómo funciona</a>
-          </div>
-        </div>
-        <figure className="hero-gallery">
-          <Image
-            className="hero-photo"
-            src="/images/homepage/hero-finds.webp"
-            alt="Productos de cuidado personal junto a empaques de El Puente"
-            width={880}
-            height={960}
-            preload
-            sizes="(min-width: 1280px) 420px, (min-width: 960px) 34vw, 65vw"
-          />
-          <Image
-            className="hero-detail"
-            src="/images/homepage/hero-shoes.webp"
-            alt="Un par de tenis color crema"
-            width={520}
-            height={500}
-            loading="eager"
-            sizes="(min-width: 1280px) 220px, (min-width: 960px) 17vw, 35vw"
-          />
-          <figcaption><Package size={18} aria-hidden="true" /> Compras gestionadas por El Puente</figcaption>
-        </figure>
-      </section>
-
-      <section className="container-wide quick-section" aria-labelledby="quick-title">
-        <div className="quick-panel">
-          <div>
-            <h2 id="quick-title">¿Ya tenés algo en mente?</h2>
-            <p id="quick-help">Pegá el enlace o escribí el nombre del producto.</p>
-          </div>
-          <form action={quotePath} className="quick-form">
-            <input type="hidden" name="source" value="home" />
-            <div className="search-field">
-              <Search size={20} aria-hidden="true" />
-              <label className="sr-only" htmlFor="quick-query">Enlace o nombre del producto</label>
-              <input name="query" id="quick-query" required pattern={".*\\S.*"} maxLength={1000} aria-describedby="quick-help" placeholder="Ej. Tenis blancos talla 38" />
+    <main className="home" id="contenido" tabIndex={-1}>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container-wide">
+          <div className="hero-copy">
+            <p className="eyebrow">Compras asistidas desde Guatemala</p>
+            <h1 id="hero-title">Comprá en Estados Unidos. <em>Traelo a Guate.</em></h1>
+            <p className="lead">Descubrí productos, compará tus opciones y cotizá cómo traer lo que te gusta con El Puente.</p>
+            <div className="hero-actions">
+              <Link href={quotePath} className="button">Cotizá un producto</Link>
+              <a href="#como-funciona" className="text-link">Mirá cómo funciona</a>
             </div>
-            <button className="button" type="submit">Continuá tu solicitud</button>
-          </form>
+          </div>
+
+          <figure className="hero-stage">
+            <div className="hero-stack">
+              <div className="hero-shot hero-shot-finds">
+                <Image src="/images/homepage/daily-finds.webp" alt="Productos de uso diario sobre empaques de El Puente" width={555} height={740} sizes="(min-width: 1100px) 285px, (min-width: 700px) 25vw, 30vw" />
+              </div>
+              <div className="hero-shot hero-shot-box">
+                <Image src="/images/homepage/full-box.webp" alt="Caja abierta con prendas, calzado y artículos de cuidado personal" width={660} height={880} preload sizes="(min-width: 1100px) 390px, (min-width: 700px) 36vw, 42vw" />
+              </div>
+              <div className="hero-shot hero-shot-style">
+                <Image src="/images/homepage/personal-find.webp" alt="Productos de Victoria’s Secret junto a una caja de El Puente" width={360} height={640} sizes="(min-width: 1100px) 230px, (min-width: 700px) 22vw, 27vw" />
+              </div>
+              <Sparkles className="hero-sparkle" aria-hidden="true" />
+            </div>
+            <figcaption><Package size={18} aria-hidden="true" /> Compras reales gestionadas por El Puente</figcaption>
+          </figure>
+
+          <section className="quick-panel" aria-labelledby="quick-title">
+            <div>
+              <h2 id="quick-title">¿Ya tenés algo en mente?</h2>
+              <p id="quick-help">Pegá un enlace o escribí el nombre del producto.</p>
+            </div>
+            <form action={quotePath} className="quick-form">
+              <input type="hidden" name="source" value="home" />
+              <div className="search-field">
+                <Search size={20} aria-hidden="true" />
+                <label className="sr-only" htmlFor="quick-query">Enlace o nombre del producto</label>
+                <input name="query" id="quick-query" required pattern={".*\\S.*"} maxLength={1000} aria-describedby="quick-help" placeholder="Ej. Tenis blancos talla 38" />
+              </div>
+              <button className="button" type="submit">Continuá tu solicitud</button>
+            </form>
+          </section>
         </div>
       </section>
 
-      <section id="explorar" className="container-wide section-pad explore-section" aria-labelledby="explore-title">
-        <p className="eyebrow">Explorá el mercado</p>
-        <h2 id="explore-title">¿Qué podés encontrar en Estados Unidos?</h2>
-        <p className="lead section-intro">Usá estas categorías para empezar a buscar. Revisamos qué se puede importar al cotizar cada producto.</p>
-        <div className="category-grid">
-          {categories.map(({ name, image, description }) => (
-            <article className="category" data-scroll-reveal key={name}>
-              <Link
-                className="category-link"
-                href={{ pathname: quotePath, query: { category: image, source: "category" } }}
-              >
-                <div className="category-media">
-                  <Image className="category-photo" src={`/images/homepage/${image}.webp`} alt="" width={720} height={500} sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" />
-                </div>
-                <div className="category-copy">
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <span className="text-link">Cotizá un producto</span>
-                </div>
-              </Link>
-            </article>
-          ))}
+      <section id="explorar" className="discovery section-pad" aria-labelledby="explore-title">
+        <div className="container-wide">
+          <div className="chapter-heading discovery-heading" data-scroll-reveal>
+            <div>
+              <p className="eyebrow">Explorá el mercado</p>
+              <h2 id="explore-title">Tu próximo <em>hallazgo.</em></h2>
+            </div>
+            <p className="lead">¿No sabés por dónde empezar? Explorá estas categorías. Al cotizar revisamos qué se puede importar.</p>
+          </div>
+
+          <div className="category-grid">
+            {categories.map(({ name, image, photo, description }) => (
+              <article className={`category category-${image}`} data-scroll-reveal key={image}>
+                <Link className="category-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
+                  <div className="category-media">
+                    <Image className="category-photo" src={`/images/homepage/${photo.src}`} alt="" width={photo.width} height={photo.height} sizes={photo.sizes} />
+                  </div>
+                  <div className="category-copy">
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                    <span className="text-link">Cotizá un producto</span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="retailer-strip">
+            <p id="retailer-heading">Tiendas de EE. UU. para empezar a buscar</p>
+            <ul aria-labelledby="retailer-heading" role="list">
+              {retailers.map(({ name, image, href, width, height }) => (
+                <li key={name}>
+                  <a href={href}>
+                    <Image src={`/images/homepage/retailer-${image}.webp`} alt={name} width={width} height={height} unoptimized />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="muted-section" aria-labelledby="why-title">
-        <div className="container-wide section-pad editorial-grid">
-          <div>
+      <section className="why-chapter section-pad" aria-labelledby="why-title">
+        <div className="container-wide why-grid">
+          <div className="chapter-heading" data-scroll-reveal>
             <p className="eyebrow">Evaluá tus opciones</p>
-            <h2 id="why-title">¿Por qué comprar en Estados Unidos?</h2>
+            <h2 id="why-title">Más opciones para <em>elegir mejor.</em></h2>
+            <p className="lead">Comprar en Estados Unidos puede ampliar lo que encontrás. Compará lo que te gusta con el costo de traerlo.</p>
           </div>
           <dl className="reason-list">
-            <div><dt>Más opciones</dt><dd>Encontrá modelos, tallas o presentaciones que quizá sean difíciles de conseguir en Guatemala.</dd></div>
+            <div><dt>Más variedad</dt><dd>Buscá modelos, tallas o presentaciones difíciles de conseguir en Guatemala.</dd></div>
             <div><dt>Lanzamientos y ediciones especiales</dt><dd>Algunos productos llegan primero al mercado estadounidense o se venden solo en ciertas tiendas.</dd></div>
-            <div><dt>Mejor criterio para comparar</dt><dd>Una oferta puede valer la pena si el costo total de importarla sigue siendo conveniente.</dd></div>
+            <div><dt>Un precio con contexto</dt><dd>Una oferta puede valer la pena si el costo total, con la importación, sigue siendo conveniente.</dd></div>
           </dl>
         </div>
       </section>
 
-      <section id="oportunidades" className="container-wide section-pad editorial-grid opportunities-section" aria-labelledby="opportunities-title">
-        <div>
-          <p className="eyebrow">Oportunidades</p>
-          <h2 id="opportunities-title">¿Encontraste una oferta?</h2>
-        </div>
-        <div className="support-copy">
-          <p>Por ahora no hay ofertas verificadas destacadas. Si viste un precio que te interesa, compartinos el enlace para evaluar el producto y el costo de traerlo.</p>
-          <Link href={quotePath} className="text-link">Pedí una cotización</Link>
-        </div>
-      </section>
-
-      <section id="calendario" className="calendar-section" aria-labelledby="calendar-title">
-        <div className="container-wide section-pad editorial-grid">
-          <div>
-            <p className="eyebrow">Calendario de compras</p>
-            <h2 id="calendar-title">Prepará tu próxima compra</h2>
+      <section className="timing section-pad" aria-labelledby="timing-title">
+        <div className="container-wide">
+          <div className="chapter-heading" data-scroll-reveal>
+            <h2 id="timing-title">El momento <em>también cuenta.</em></h2>
           </div>
-          <div className="inline-callout">
-            <span className="icon-tile"><CalendarDays aria-hidden="true" size={23} /></span>
-            <div>
-              <h3>Black Friday y Cyber Monday</h3>
-              <p>Estas temporadas de ofertas suelen caer entre finales de noviembre e inicios de diciembre. Anotá el precio habitual de lo que buscás y comparalo durante la promoción. Consultá las fechas de cada tienda y la ventana de envío antes de comprar.</p>
-            </div>
+          <div className="timing-grid">
+            <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title" data-scroll-reveal>
+              <div>
+                <p className="eyebrow">Oportunidades</p>
+                <h3 id="opportunities-title">¿Encontraste una oferta?</h3>
+                <p>Por ahora no hay ofertas verificadas destacadas. Si viste un precio que te interesa, mandanos el enlace para evaluar cuánto te costaría traerlo.</p>
+                <Link href={quotePath} className="text-link">Pedí una cotización</Link>
+              </div>
+              <Image src="/images/homepage/samba-detail.webp" alt="Tenis crema con franjas azules" width={640} height={360} sizes="(min-width: 800px) 30vw, 90vw" />
+            </section>
+            <section id="calendario" className="calendar" aria-labelledby="calendar-title" data-scroll-reveal>
+              <Image src="/images/homepage/autumn-light.webp" alt="Atardecer sobre un vecindario en otoño" width={880} height={660} sizes="(min-width: 800px) 50vw, 90vw" />
+              <div className="calendar-copy">
+                <CalendarDays size={24} aria-hidden="true" />
+                <div>
+                  <p className="eyebrow">Calendario de compras</p>
+                  <h3 id="calendar-title">Black Friday y Cyber Monday</h3>
+                  <p>Suelen caer entre finales de noviembre e inicios de diciembre. Guardá el precio habitual y comparalo durante la promoción. Confirmá las fechas con cada tienda.</p>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </section>
 
-      <section id="envios" className="container-wide section-pad" aria-labelledby="shipping-title">
-        <div className="shipping-panel">
-          <span className="icon-tile"><Package aria-hidden="true" size={24} /></span>
-          <div className="shipping-text">
-            <h2 id="shipping-title">Próximo envío a Guatemala</h2>
-            <p>La próxima fecha todavía no está publicada. Podés preparar tu solicitud y preguntar por el calendario al cotizar.</p>
+      <div className="learning">
+        <section id="como-funciona" className="container-wide section-pad process-section" aria-labelledby="process-title">
+          <div className="chapter-heading" data-scroll-reveal>
+            <p className="eyebrow">Cómo funciona</p>
+            <h2 id="process-title">De la búsqueda <em>a la entrega.</em></h2>
           </div>
-          <Link href={quotePath} className="button button-secondary">Consultá al cotizar</Link>
-        </div>
-      </section>
-
-      <section id="como-funciona" className="container-wide process-section" aria-labelledby="process-title">
-        <p className="eyebrow">Cómo funciona</p>
-        <h2 id="process-title">De la búsqueda a la entrega</h2>
-        <ol className="process-list" role="list">
-          {process.map(([title, text], index) => (
-            <li data-scroll-reveal key={title}>
-              <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="guias" className="muted-section" aria-labelledby="guide-title">
-        <div className="container-wide section-pad editorial-grid">
-          <div>
+          <ol className="process-list" role="list">
+            {process.map(([title, text], index) => (
+              <li data-scroll-reveal key={title}>
+                <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section id="guias" className="container-wide guides-chapter" aria-labelledby="guide-title">
+          <div className="chapter-heading">
             <p className="eyebrow">Guías</p>
-            <h2 id="guide-title">Comprá con más información</h2>
+            <h2 id="guide-title">Comprá con más información.</h2>
           </div>
           <div className="guide-list">
             {guides.map(({ title, detail }) => (
@@ -165,23 +172,39 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section id="nosotros" className="container-wide section-pad about-grid" aria-labelledby="about-title">
-        <div>
-          <p className="eyebrow">Sobre El Puente</p>
-          <h2 id="about-title">Un equipo en Guatemala que te ayuda a comprar en Estados Unidos</h2>
-          <p className="lead section-intro">Te ayudamos a encontrar opciones, entender los costos y coordinar la compra e importación cuando decidís avanzar. Cada solicitud empieza con lo que vos querés traer.</p>
-        </div>
-        <Image className="about-photo" data-scroll-reveal src="/images/homepage/packing.webp" alt="Caja abierta con productos que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 800px) 45vw, 100vw" />
-      </section>
+      <div className="trust section-pad">
+        <div className="container-wide trust-grid">
+          <figure className="trust-visual" data-scroll-reveal>
+            <Image className="trust-box" src="/images/homepage/packing.webp" alt="Ropa empacada en una caja que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 960px) 43vw, 85vw" />
+            <Image className="trust-detail" src="/images/homepage/box-story.webp" alt="Detalle de paquetes dentro de otra caja abierta" width={880} height={753} sizes="(min-width: 960px) 22vw, 45vw" />
+          </figure>
 
-      <section className="final-section" aria-labelledby="final-title">
-        <div className="container-wide section-pad">
-          <h2 id="final-title" data-scroll-reveal>¿Listo para cotizar?</h2>
-          <p>Empezá con un enlace, el nombre del producto o una descripción breve.</p>
-          <Link href={quotePath} className="button button-inverse">Solicitá una cotización</Link>
+          <div className="trust-copy">
+            <section id="nosotros" className="chapter-heading" aria-labelledby="about-title" data-scroll-reveal>
+              <p className="eyebrow">Sobre El Puente</p>
+              <h2 id="about-title">Un equipo de Guate <em>de tu lado.</em></h2>
+              <p className="lead">Te ayudamos a encontrar opciones, entender el costo y coordinar la compra y la importación cuando decidís avanzar.</p>
+            </section>
+            <section id="envios" className="shipping-panel" aria-labelledby="shipping-title">
+              <Package size={26} aria-hidden="true" />
+              <div>
+                <h3 id="shipping-title">Próximo envío a Guatemala</h3>
+                <p>La próxima fecha todavía no está publicada. Podés preguntar por el calendario al cotizar.</p>
+                <Link href={quotePath} className="text-link">Consultá al cotizar</Link>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section className="closing section-pad" aria-labelledby="final-title">
+        <div className="container-wide chapter-heading" data-scroll-reveal>
+          <h2 id="final-title">¿Qué querés <em>traer a Guate?</em></h2>
+          <p className="lead">Empezá con un enlace, el nombre del producto o una descripción. Te ayudamos a dar el siguiente paso.</p>
+          <Link href={quotePath} className="button">Solicitá una cotización</Link>
         </div>
       </section>
       <ScrollReveals />

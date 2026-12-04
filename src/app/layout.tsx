@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteHeader } from "../components/site-header";
+import { navigation } from "../data/home";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -46,12 +48,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className="site-footer">
           <div className="container-wide footer-row">
-            <div><Link className="brand" href="/">El Puente</Link><p>Compras asistidas desde Guatemala.</p></div>
-            <nav aria-label="Enlaces de pie de página">
-              <Link href="/#explorar">Explorá</Link>
-              <Link href="/#como-funciona">Cómo funciona</Link>
-              <Link href="/#guias">Guías</Link>
-              <Link href="/request-product">Solicitá un producto</Link>
+            <div className="footer-brand">
+              <Link className="brand" href="/" aria-label="El Puente, inicio">
+                <Image src="/images/homepage/el-puente-mark.webp" alt="" width={48} height={48} />
+                <span>El Puente</span>
+              </Link>
+              <p>Compras asistidas desde Guatemala.</p>
+            </div>
+            <nav className="footer-nav" aria-label="Enlaces de pie de página">
+              <div>
+                <p>Encontrá qué comprar</p>
+                {navigation.filter(({ group }) => group === "market").map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
+              </div>
+              <div>
+                <p>Comprá con El Puente</p>
+                {navigation.filter(({ group }) => group === "service").map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
+                <Link href="/request-product">Solicitá un producto</Link>
+              </div>
             </nav>
           </div>
         </footer>

@@ -13,10 +13,10 @@
 
 El Puente Web should feel:
 
-- minimalist;
-- premium;
+- youthful and expressive;
+- premium and approachable;
 - editorial;
-- professional;
+- clear and purposeful;
 - clear;
 - trustworthy;
 - approachable.
@@ -57,15 +57,15 @@ Do not use a card simply because content needs a container.
 
 **Montserrat** is the brand foundation. Use Regular (400) for reading, Medium (500) for supporting labels, Semibold (600) for section and card headings, links, and form labels, and Bold (700) for page titles and primary actions.
 
-**Cormorant Garamond Semibold Italic** gives the homepage a more conversational, editorial voice. Use it at display sizes for the hero's “desde Guatemala.” line and the closing quote headline. Keep the rest of the interface in Montserrat.
+**Cormorant Garamond Semibold Italic** gives the homepage a conversational, editorial voice. Pair it with Montserrat in short highlights within the hero and chapter headlines. Keep body copy, controls, and the rest of the interface in Montserrat.
 
 ### Type Scale
 
 | Role | Approximate size at the default root size | Line height |
 | --- | ---: | ---: |
-| Homepage display | 38–70 px | 1.04 |
-| Homepage editorial emphasis | 1.14× the display size | 1.04 |
-| Closing editorial headline | 36–54 px | 1.04 |
+| Homepage display | 39–89 px | 0.98 |
+| Homepage chapter heading | 39–76 px | 1 |
+| Homepage editorial emphasis | 1.09–1.13× its heading size | Inherits the heading rhythm |
 | Page title | 36–60 px | 1.04 |
 | Section heading | 29–38 px | 1.16 |
 | Panel and compact heading | 21–30 px | 1.16 |
@@ -73,7 +73,7 @@ Do not use a card simply because content needs a container.
 | Body and lead | 16 px and 17–19 px | 1.65 |
 | Supporting labels and captions | 13–14 px | 1.45–1.65 |
 
-Define font families, size, weight, line height and letter spacing in `src/app/globals.css`. Give display text and headings modest negative tracking. Set introductory labels in sentence case with light positive tracking, and let headings wrap naturally across screen sizes.
+Define shared type tokens in `src/app/globals.css` and the homepage display scale in `src/app/home.css`. Give display text and headings modest negative tracking. Set introductory labels in sentence case with light positive tracking, and let headings wrap naturally across screen sizes.
 
 Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. Preload Montserrat for the shared site shell. Cormorant loads where the homepage uses it. Keep precomposed and combining Spanish accents, ñ, ü, and opening question and exclamation marks in both subsets.
 
@@ -83,19 +83,19 @@ Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. 
 
 | Official color | Hex | CSS token | Website use |
 | --- | --- | --- | --- |
-| Cream | `#FCF1E5` | `--color-cream` | Page background and supporting text on Navy Blue |
-| Navy Blue | `#1D2E48` | `--color-navy-blue` | Primary text, primary buttons and quote panels |
-| Peach | `#EE9879` | `--color-peach` | Quick Request button and shipping icon tile |
+| Cream | `#FCF1E5` | `--color-cream` | Discovery, calendar, form surfaces and supporting text on Navy Blue |
+| Navy Blue | `#1D2E48` | `--color-navy-blue` | Primary text, primary buttons, buying advice chapter and footer |
+| Peach | `#EE9879` | `--color-peach` | Lead discovery card, opportunity panel and shipping photo frame |
 | Slate Blue | `#4C6A92` | `--color-slate-blue` | Secondary text, interactive borders, focus rings on light surfaces and primary button hover |
 | White | `#FFFFFF` | `--color-white` | Navigation, cards, form surfaces and primary text on Navy Blue |
-| Coral | `#E87966` | `--color-coral` | Quick Request button active state and the base for the darker validation tone |
-| Light Pink | `#F2C9D7` | `--color-light-pink` | Homepage photo caption background |
-| Dusty Pink | `#E8A6B8` | `--color-dusty-pink` | Shopping calendar icon tile |
+| Coral | `#E87966` | `--color-coral` | Hero photo stage, full-bleed closing and the base for the darker validation tone |
+| Light Pink | `#F2C9D7` | `--color-light-pink` | Quick Request, beauty card and purchase process chapter |
+| Dusty Pink | `#E8A6B8` | `--color-dusty-pink` | Optional warm accent for future supporting surfaces |
 | Burnt Orange | `#D2691E` | `--color-burnt-orange` | Quote form notice border |
 
 Define palette values in `src/app/globals.css`. Map them to semantic tokens for recurring roles such as backgrounds, text, borders, buttons, focus and validation. Tints and interaction states can blend official colors.
 
-Keep Cream and White predominant, use Navy Blue for emphasis, and limit each component to a small set of accents. Pair Navy Blue text with Peach, Coral and the pinks. Use Burnt Orange for accents such as the notice border. Pair Slate Blue text with Cream or White.
+Let White and Cream provide breathing room between colored chapters. Use large Coral surfaces for the photographic introduction and closing action, with Navy Blue and Light Pink defining the education chapters. Limit each component to a small set of accents. Pair Navy Blue text with Peach, Coral and the pinks. Use Burnt Orange for accents such as the notice border. Pair Slate Blue text with Cream or White.
 
 Target WCAG 2.2 AA. Use at least 4.5:1 for normal text and 3:1 for large text and essential control boundaries. Use White focus indicators on Navy Blue surfaces. Give success, warning, danger and info states semantic roles and pair status colors with visible labels or messages.
 
@@ -168,57 +168,20 @@ Do not use oversized rounded containers everywhere.
 
 ## 7. Responsive Homepage Composition
 
-### Mobile
+The editorial homepage pairs a centered, white introduction with an overlapping photographic stage and a direct quote action. The published Outcrowd reference still informed the headline proportions, whitespace and use of layered color panels. The remaining chapter compositions are specific to El Puente.
 
-Approved order:
-
-```text
-Header
-Hero
-Quick Product Request
-Explore
-Why Buy in the U.S.
-Current Opportunities
-Shopping Calendar
-Shipping Box
-How It Works
-Learn
-About
-Final Quote
-Footer
-```
-
-Rules:
-
-- one primary content column;
-- no essential horizontal swipe;
-- CTA hierarchy remains visible;
-- forms remain single-column;
-- no hover dependency.
-
-### Desktop
-
-Preserve the same information order.
-
-Use width to improve composition, not add more content.
-
-Recommended patterns:
-
-| Section | Desktop Composition |
+| Chapter | Composition |
 | --- | --- |
-| Hero | 5/7 or 6/6 text + visual |
-| Quick Request | Compact horizontal input + CTA |
-| Explore | 3–4 curated entries |
-| Why U.S. | Narrative + structured list |
-| Opportunities | Featured 2/3 + secondary 1/3 |
-| Calendar | Context + vertical/event timeline |
-| Shipping Box | Wide contained operational surface |
-| How It Works | 5-step horizontal sequence when readable |
-| Guides | Featured + secondary |
-| About | Image + text split |
-| Final Quote | Centered focused closing |
+| Introduction | Centered headline, one supporting sentence, two short actions and a Coral collage of real purchases |
+| Quick Request | Light Pink panel with one field and a continuation action |
+| Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
+| Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
+| Opportunities and calendar | Peach opportunity panel beside a seasonal photograph and calendar on Cream |
+| Process and guides | Light Pink chapter with a step rail and a White guide accordion |
+| About and shipping | Overlapping box photographs, service explanation and shipping status |
+| Closing and footer | Full-bleed Coral quote action followed by a grouped Navy Blue footer |
 
-Desktop must not simply stretch mobile cards.
+At narrow widths, keep the chapters in a single reading column. Desktop gives the discovery grid asymmetric proportions and uses a horizontal step rail. Keep typography and focus readable at every breakpoint.
 
 ---
 
@@ -269,7 +232,7 @@ Menu:
 Logo + navigation + Request a Product
 ```
 
-Avoid mega menus for the MVP.
+The desktop header keeps the four main waypoints visible. Additional landing anchors are available in the single-level mobile menu and the grouped footer.
 
 ---
 
@@ -478,6 +441,8 @@ Use consistent crops within repeated content.
 
 Do not apply misleading product edits.
 
+The landing uses the supplied open box, full box and personal care photos as editorial evidence. Reuse local product and seasonal images, publish sized WebP derivatives, and keep their originals in the asset library. Keep captions outside the photos so the products and text stay legible.
+
 ### Text Over Images
 
 Avoid placing essential text over busy imagery.
@@ -564,9 +529,9 @@ public/icons/custom/
 | Pattern | Behavior |
 | --- | --- |
 | Controls and navigation | Use 140 ms for button and link feedback. A 1 px press confirms button activation. The mobile menu opens with a 220 ms entrance and swaps its icon to reflect the open state. Homepage section links scroll smoothly. |
-| Homepage entrances | Use a 340 ms, 8 px rise for the italic hero line and selected content such as category cards and process steps. A shared Intersection Observer starts each scroll reveal once the item is 15% visible. |
+| Homepage entrances | Use a 340 ms, 8 px rise for the italic hero line, photo stack and selected chapter items. A shared Intersection Observer starts each scroll reveal once the item is 15% visible. |
 | Stagger | Offset adjacent category cards and process steps by 45 ms when they share a row. Items in single-column layouts enter independently. |
-| Category discovery | Let the entire card open its context-specific quote request. The image scales to 104% inside its frame on hover-capable devices, and keyboard focus highlights the same action. |
+| Category discovery | Let the entire card open its context-specific quote request. The image scales to 104% inside its frame on hover-capable devices, and keyboard focus highlights the same action. Hero photographs use a restrained scale over their fixed frames. |
 | Disclosures and feedback | Use 220 ms for guide chevron transitions and copy feedback. Keep the native disclosure behavior and the quote form's live status. |
 
 Keep durations and easing in `src/app/globals.css`. Use CSS transforms for movement and leave content readable throughout. Keep layouts in their normal flow and open the mobile menu over the page. Text, focus, and state indicators carry the interaction on their own.

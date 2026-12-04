@@ -12,9 +12,9 @@ export function SiteHeader() {
           <span>El Puente</span>
         </Link>
         <nav className="desktop-nav" aria-label="Menú principal">
-          {navigation.map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
+          {navigation.filter(({ primary }) => primary).map(({ label, id }) => <Link href={`/#${id}`} key={id}>{label}</Link>)}
         </nav>
-        <Link href="/request-product" className="button desktop-quote">Solicitá un producto</Link>
+        <Link href="/request-product" className="button desktop-quote">Cotizá un producto</Link>
         <MobileNav />
       </div>
     </header>
