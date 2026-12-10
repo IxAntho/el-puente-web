@@ -332,11 +332,11 @@
 
 .trust { background: var(--color-white); }
 .trust-grid { display: grid; align-items: center; gap: clamp(1.75rem, 6vw, 5.5rem); }
-.trust-visual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .4fr); align-items: center; gap: clamp(1rem, 4.4vw, 2rem) clamp(.75rem, 2vw, 1.25rem); padding: clamp(1rem, 3vw, 2rem); border-radius: var(--chapter-radius); background: var(--color-peach); overflow: hidden; }
+.trust-visual { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 1.65rem); padding: clamp(1rem, 3vw, 2rem); border-radius: var(--chapter-radius); background: var(--color-peach); overflow: hidden; }
 .trust-visual img { display: block; height: auto; border: clamp(2px, .4vw, 6px) solid var(--color-white); border-radius: var(--photo-radius); }
-.trust-work { grid-column: 1 / -1; width: 100%; object-fit: contain; rotate: -2deg; }
-.trust-detail { grid-area: 2 / 2; width: 100%; aspect-ratio: 1.18; object-position: center 65%; rotate: 6deg; box-shadow: 0 .35rem 1rem color-mix(in srgb, var(--color-navy-blue) 22%, transparent); }
-.trust-visual figcaption { grid-area: 2 / 1; font-size: var(--font-size-caption); font-weight: var(--weight-semibold); }
+.trust-work { grid-column: 1 / -1; width: 100%; object-fit: contain; rotate: -1.5deg; }
+.trust-detail { width: 100%; object-fit: contain; rotate: 2deg; box-shadow: 0 .35rem 1rem color-mix(in srgb, var(--color-navy-blue) 22%, transparent); }
+.trust-visual figcaption { font-size: var(--font-size-small); font-weight: var(--weight-semibold); }
 .trust-copy h2 { max-width: 17ch; }
 .trust-copy .lead { max-width: 41ch; color: var(--text); }
 .trust-copy .lead + p { max-width: 46ch; margin-top: .8rem; }
@@ -352,6 +352,12 @@
 .closing::after { width: min(58vw, 48rem); inset: -78% -5% auto auto; }
 .closing .lead { max-width: 48ch; margin-inline: auto; color: var(--text); }
 .closing .button { margin-top: 1.25rem; }
+
+@media (min-width: 40rem) {
+  .trust-visual { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+  .trust-detail { grid-area: 2 / 2; }
+  .trust-visual figcaption { grid-area: 2 / 1; max-width: 24ch; }
+}
 
 @media (min-width: 43rem) {
   .quick-form { grid-template-columns: minmax(0, 1fr) auto; }

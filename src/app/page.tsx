@@ -182,9 +182,9 @@ export default function HomePage() {
               </div>
 
               <figure className="trust-visual" data-scroll-reveal="photos">
-                <Image className="trust-work" src="/images/homepage/working-full.webp" alt="Mesa de trabajo de El Puente con una tableta, etiquetas y artículos listos para empacar" width={1672} height={941} sizes="(min-width: 1344px) 560px, (min-width: 960px) 42vw, 85vw" />
-                <Image className="trust-detail" src="/images/homepage/open-box-detail.webp" alt="Detalle de artículos protegidos dentro de una caja" width={720} height={423} sizes="(min-width: 1344px) 165px, (min-width: 960px) 13vw, 26vw" />
-                <figcaption>Así se ve la mesa de El Puente cuando preparamos pedidos.</figcaption>
+                <Image className="trust-work" src="/images/homepage/worktable.webp" alt="Mesa de trabajo de El Puente con una tableta, etiquetas y artículos listos para empacar" width={1672} height={941} sizes="(min-width: 1344px) 560px, (min-width: 960px) 42vw, 85vw" />
+                <Image className="trust-detail" src="/images/homepage/packing.webp" alt="Prendas protegidas y acomodadas dentro de una caja abierta" width={900} height={650} sizes="(min-width: 1344px) 365px, (min-width: 960px) 28vw, (min-width: 640px) 53vw, 86vw" />
+                <figcaption>Así preparamos tus compras, desde la mesa de trabajo hasta la caja.</figcaption>
               </figure>
             </div>
 
