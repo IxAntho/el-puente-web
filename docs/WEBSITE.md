@@ -303,12 +303,7 @@ Show what customers can review before confirming a purchase and what El Puente c
 
 ### About
 
-Answer:
-
-- What is El Puente?
-- What problem does it solve?
-- How is it different from a simple reseller?
-- Why trust the process?
+Explain why a team in Guatemala helps visitors explore the U.S. market and make purchase decisions with confidence. Show the work behind the service and give visitors a way to discover more or get in touch.
 
 ### Final Quote
 
@@ -658,10 +653,9 @@ Confirm completion, next step, and expected follow-up.
 
 | Group | Links |
 | --- | --- |
-| Explore | Explore, Opportunities, Shopping Calendar, Guides |
-| El Puente | How It Works, Shipping Boxes, About, FAQ |
-| Support / Legal | Policies, Privacy, Contact |
-| Primary | Request a Product |
+| Explore | Explore, Immediate Delivery, Opportunities, Shopping Calendar |
+| El Puente | How It Works, Benefits, Shipping, About, Request a Product |
+| Social and contact | Instagram, Facebook, WhatsApp |
 
 Do not turn the footer into a complete sitemap.
 
@@ -690,6 +684,8 @@ Social Post
 ```
 
 WhatsApp remains an important follow-up channel but should not be the only structured intake path.
+
+Show Instagram for discoveries, Facebook for brand updates, and WhatsApp for direct questions and quotes. The About section and global footer use the official destinations in `src/data/brand.ts`.
 
 ```text
 Website Request

@@ -5,6 +5,7 @@ import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
+import { SocialLinks } from "../components/social-links";
 import { categories, process, retailers } from "../data/home";
 import "./home.css";
 
@@ -167,29 +168,44 @@ export default function HomePage() {
       </div>
 
       <div className="trust section-pad">
-        <div className="container-wide trust-grid">
-          <figure className="trust-visual" data-scroll-reveal="photos">
-            <Image className="trust-product" src="/images/products/IMG-PVSBag.jpg" alt="Bolso de un pedido con su envoltorio original" width={900} height={1600} sizes="(min-width: 1344px) 470px, (min-width: 960px) 35vw, 70vw" />
-            <Image className="trust-detail" src="/images/products/IMG-open-box3.jpg" alt="Caja abierta con artículos y paquetes de tiendas de Estados Unidos" width={2252} height={2673} sizes="(min-width: 1344px) 300px, (min-width: 960px) 23vw, 45vw" />
-          </figure>
-
-          <div className="trust-copy">
-            <section id="nosotros" className="chapter-heading" aria-labelledby="about-title" data-scroll-reveal>
-              <p className="eyebrow">Sobre El Puente</p>
-              <h2 id="about-title">Un equipo de Guate <em>de tu lado.</em></h2>
-              <p className="lead">Te ayudamos a encontrar opciones, entender el costo y coordinar la compra y la importación cuando decidís avanzar.</p>
-            </section>
-            <section id="envios" className="shipping-panel" aria-labelledby="shipping-title">
-              <Package size={26} aria-hidden="true" />
-              <div>
-                <h3 id="shipping-title">Próximo envío a Guatemala</h3>
-                <p>La próxima fecha todavía no está publicada. Podés preguntar por el calendario al cotizar.</p>
-                <Link href={quotePath} className="text-link">
-                  <span className="bridge-label">Consultá al cotizar</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
-                </Link>
+        <div className="container-wide">
+          <section id="nosotros" aria-labelledby="about-title">
+            <div className="trust-grid">
+              <div className="trust-copy chapter-heading" data-scroll-reveal>
+                <p className="eyebrow">Sobre El Puente</p>
+                <h2 id="about-title">Tu curiosidad <em>nos conecta.</em></h2>
+                <p className="lead">El Puente nació para acercarte lo que podés descubrir en Estados Unidos. Desde un regalo muy pensado hasta algo para ese pasatiempo que querés probar.</p>
+                <p>Somos un equipo de Guate. Te ayudamos a comparar opciones y entender el costo para que decidás con confianza. Si querés avanzar, coordinamos la compra y la importación.</p>
               </div>
-            </section>
-          </div>
+
+              <figure className="trust-visual" data-scroll-reveal="photos">
+                <div className="trust-photos">
+                  <Image className="trust-work" src="/images/homepage/working-detail.webp" alt="Etiquetas de El Puente y artículos protegidos sobre la mesa de trabajo" width={890} height={463} sizes="(min-width: 1344px) 560px, (min-width: 960px) 42vw, 85vw" />
+                  <Image className="trust-detail" src="/images/products/IMG-open-box3.jpg" alt="Caja abierta con artículos y paquetes de tiendas de Estados Unidos" width={2252} height={2673} sizes="(min-width: 1344px) 230px, (min-width: 960px) 20vw, 36vw" />
+                </div>
+                <figcaption>Así se ve la mesa de El Puente cuando preparamos pedidos.</figcaption>
+              </figure>
+            </div>
+
+            <nav className="about-social" aria-labelledby="about-social-title">
+              <div>
+                <h3 id="about-social-title">Sigamos en contacto.</h3>
+                <p>Encontrá ideas nuevas o escribinos si ya tenés algo en mente.</p>
+              </div>
+              <SocialLinks />
+            </nav>
+          </section>
+
+          <section id="envios" className="shipping-panel" aria-labelledby="shipping-title">
+            <Package size={26} aria-hidden="true" />
+            <div>
+              <h3 id="shipping-title">Próximo envío a Guatemala</h3>
+              <p>La próxima fecha todavía no está publicada. Podés preguntar por el calendario al cotizar.</p>
+              <Link href={quotePath} className="text-link">
+                <span className="bridge-label">Consultá al cotizar</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
         </div>
       </div>
 

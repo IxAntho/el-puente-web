@@ -179,8 +179,8 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
 | Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
 | Process and benefits | Light Pink process rail, a White benefits panel with authentic order photography, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
-| About and shipping | Overlapping product and packing photographs, service explanation and shipping status |
-| Closing and footer | Full-bleed Coral quote action followed by a grouped Navy Blue footer |
+| About and shipping | A brand story beside the worktable photograph, followed by labeled social channels and shipping status. `working-detail.webp` crops the worktable source `IMG-working-2.png` to the packing area. |
+| Closing and footer | Full-bleed Coral quote action followed by a shared Navy Blue footer with grouped navigation, contact and copyright |
 
 At narrow widths, keep the chapters in a single reading column. Desktop gives the discovery grid asymmetric proportions and uses a horizontal step rail. Keep typography and focus readable at every breakpoint.
 
