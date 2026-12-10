@@ -39,7 +39,7 @@ export function PurchaseBenefits() {
 
         <figure className="benefits-photo" data-scroll-reveal>
           <Image
-            src="/images/products/IMG-ProductsReady.png"
+            src="/images/products/IMG-ProductsReady2.png"
             alt="Pedidos envueltos en papel kraft con etiquetas de El Puente"
             fill
             sizes="(min-width: 1344px) 520px, (min-width: 800px) 43vw, 90vw"

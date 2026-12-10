@@ -14,19 +14,19 @@ export const categories = [
   {
     name: "Ropa y calzado",
     image: "shoes",
-    photo: { src: "shoes.webp", width: 720, height: 500, sizes: "(min-width: 800px) 54vw, 92vw" },
+    photo: { src: "/images/homepage/shoes.webp", width: 720, height: 500, sizes: "(min-width: 800px) 54vw, 92vw" },
     description: "Buscá ese par que te pondrías con todo. Antes de elegir, revisá la guía de tallas de la marca.",
   },
   {
     name: "Belleza y cuidado personal",
     image: "beauty",
-    photo: { src: "skincare-finds.webp", width: 820, height: 615, sizes: "(min-width: 800px) 22vw, 42vw" },
+    photo: { src: "/images/homepage/skincare-finds.webp", width: 820, height: 615, sizes: "(min-width: 800px) 22vw, 42vw" },
     description: "Un ratito para tu rutina o un detalle para regalar. Elegí el tono y la presentación que querés. Al cotizar revisamos si se puede importar.",
   },
   {
     name: "Accesorios de uso diario",
     image: "everyday",
-    photo: { src: "everyday.webp", width: 720, height: 500, sizes: "(min-width: 800px) 22vw, 42vw" },
+    photo: { src: "/images/products/IMG-POwalaBottle1.png", width: 941, height: 1672, sizes: "(min-width: 800px) 22vw, 44vw" },
     description: "Una botella para el camino o un bolso para el día entero. Fijate en la capacidad, el peso y las medidas.",
   },
 ] as const;

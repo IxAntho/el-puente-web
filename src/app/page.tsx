@@ -35,10 +35,10 @@ export default function HomePage() {
                 <Image src="/images/products/IMG-PRioDeJaneiro.jpg" alt="Set y botella de cuidado personal de Sol de Janeiro sostenidos en la mano" width={900} height={1600} sizes="(min-width: 1100px) 285px, (min-width: 700px) 25vw, 30vw" />
               </div>
               <div className="hero-shot hero-shot-shoes">
-                <Image src="/images/homepage/hero-shoes.webp" alt="Tenis crema con franjas azules sobre una mesa" width={520} height={500} preload sizes="(min-width: 1100px) 390px, (min-width: 700px) 36vw, 42vw" />
+                <Image src="/images/products/IMG-PdidasSamba.png" alt="Tenis crema con franjas azules sobre una mesa" width={1672} height={941} preload sizes="(min-width: 1100px) 390px, (min-width: 700px) 36vw, 42vw" />
               </div>
               <div className="hero-shot hero-shot-routine">
-                <Image src="/images/products/IMG-PStanleyBottle.jpg" alt="Botella lila de uso diario sostenida en la mano" width={900} height={1600} sizes="(min-width: 1100px) 230px, (min-width: 700px) 22vw, 27vw" />
+                <Image src="/images/products/IMG-PStanleyBottle.png" alt="Botella lila de uso diario sostenida en la mano" width={941} height={1672} sizes="(min-width: 1100px) 230px, (min-width: 700px) 22vw, 27vw" />
               </div>
               <Sparkles className="hero-sparkle" aria-hidden="true" />
             </div>
@@ -80,7 +80,7 @@ export default function HomePage() {
               <article className={`category category-${image}`} data-scroll-reveal key={image}>
                 <Link className="category-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
                   <div className="category-media">
-                    <Image className="category-photo" src={`/images/homepage/${photo.src}`} alt="" width={photo.width} height={photo.height} sizes={photo.sizes} />
+                    <Image className="category-photo" src={photo.src} alt="" width={photo.width} height={photo.height} sizes={photo.sizes} />
                   </div>
                   <div className="category-copy">
                     <h3>{name}</h3>

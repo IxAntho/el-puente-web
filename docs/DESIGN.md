@@ -174,7 +174,7 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | --- | --- |
 | Introduction | Centered headline, a short service explanation, two actions, and a Coral collage showing style, self-care, and everyday use through real purchase photos |
 | Quick Request | Light Pink panel with one field and a continuation action |
-| Services | Full-width Coral panel for assisted purchases, with Cream and Navy Blue treatments for independent shopping and commercial sourcing. Use real product photographs and native disclosures for the steps. |
+| Services | Full-width Coral panel for assisted purchases, with Cream and Navy Blue treatments for independent shopping and commercial sourcing. Let each photograph keep its original proportions and use native disclosures for the steps. |
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
 | Immediate delivery | Coral introduction, one large product photograph and a compact beauty edit with native disclosures. Crop campaign art to the products and show the availability status before the selection. |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |

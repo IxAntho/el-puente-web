@@ -38,11 +38,11 @@ export const services: readonly Service[] = [
     primary: "Cotizá tu producto",
     secondary: "Descubrí qué comprar",
     image: {
-      src: "/images/products/IMG-PVSBag.jpg",
+      src: "/images/products/IMG-PVSBag.png",
       alt: "Bolso crema de una compra gestionada por El Puente",
-      width: 900,
-      height: 1600,
-      sizes: "(min-width: 1344px) 580px, (min-width: 800px) 45vw, 90vw",
+      width: 941,
+      height: 1672,
+      sizes: "(min-width: 365px) 304px, calc(100vw - 4.3rem)",
     },
   },
   {
@@ -65,7 +65,7 @@ export const services: readonly Service[] = [
       alt: "Caja de un Apple Watch sobre una mesa",
       width: 1089,
       height: 816,
-      sizes: "(min-width: 1344px) 455px, (min-width: 800px) 37vw, 90vw",
+      sizes: "(min-width: 1344px) 440px, (min-width: 800px) 34vw, 86vw",
     },
     inquiry: {
       heading: "Cotizá tu envío",
@@ -90,11 +90,11 @@ export const services: readonly Service[] = [
     primary: "Hablemos de tu negocio",
     secondary: "Solicitá una cotización comercial",
     image: {
-      src: "/images/homepage/beauty.webp",
+      src: "/images/products/IMG-BeautyProducts.png",
       alt: "Productos variados de belleza y cuidado personal sobre una mesa",
-      width: 720,
-      height: 500,
-      sizes: "(min-width: 1344px) 725px, (min-width: 800px) 58vw, 90vw",
+      width: 1672,
+      height: 941,
+      sizes: "(min-width: 1344px) 725px, (min-width: 800px) 55vw, 94vw",
     },
     inquiry: {
       heading: "Solicitá una cotización comercial",
