@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Package, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Heart, Package, Search, Sparkles } from "lucide-react";
 import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
 import { ScrollReveals } from "../components/scroll-reveals";
@@ -17,8 +17,8 @@ export default function HomePage() {
         <div className="container-wide">
           <div className="hero-copy">
             <p className="eyebrow">Compras asistidas desde Guatemala</p>
-            <h1 id="hero-title">Comprá en Estados Unidos. <em>Traelo a Guate.</em></h1>
-            <p className="lead">Descubrí productos, compará tus opciones y cotizá cómo traer lo que te gusta con El Puente.</p>
+            <h1 id="hero-title">Eso que te encanta, <em>más cerca.</em></h1>
+            <p className="lead">Algo para estrenar, un regalo o un gusto de todos los días. Te ayudamos a encontrarlo en Estados Unidos, cotizarlo y traerlo a Guatemala.</p>
             <div className="hero-actions">
               <Link href={quotePath} className="button">Cotizá un producto</Link>
               <a href="#como-funciona" className="text-link">
@@ -29,18 +29,18 @@ export default function HomePage() {
 
           <figure className="hero-stage">
             <div className="hero-stack">
-              <div className="hero-shot hero-shot-finds">
-                <Image src="/images/homepage/daily-finds.webp" alt="Productos de uso diario sobre empaques de El Puente" width={555} height={740} sizes="(min-width: 1100px) 285px, (min-width: 700px) 25vw, 30vw" />
+              <div className="hero-shot hero-shot-care">
+                <Image src="/images/products/IMG-PRioDeJaneiro.jpg" alt="Set y botella de cuidado personal de Sol de Janeiro sostenidos en la mano" width={900} height={1600} sizes="(min-width: 1100px) 285px, (min-width: 700px) 25vw, 30vw" />
               </div>
-              <div className="hero-shot hero-shot-box">
-                <Image src="/images/homepage/full-box.webp" alt="Caja abierta con prendas, calzado y artículos de cuidado personal" width={660} height={880} preload sizes="(min-width: 1100px) 390px, (min-width: 700px) 36vw, 42vw" />
+              <div className="hero-shot hero-shot-shoes">
+                <Image src="/images/homepage/hero-shoes.webp" alt="Tenis crema con franjas azules sobre una mesa" width={520} height={500} preload sizes="(min-width: 1100px) 390px, (min-width: 700px) 36vw, 42vw" />
               </div>
-              <div className="hero-shot hero-shot-style">
-                <Image src="/images/homepage/personal-find.webp" alt="Productos de Victoria’s Secret junto a una caja de El Puente" width={360} height={640} sizes="(min-width: 1100px) 230px, (min-width: 700px) 22vw, 27vw" />
+              <div className="hero-shot hero-shot-routine">
+                <Image src="/images/products/IMG-PStanleyBottle.jpg" alt="Botella lila de uso diario sostenida en la mano" width={900} height={1600} sizes="(min-width: 1100px) 230px, (min-width: 700px) 22vw, 27vw" />
               </div>
               <Sparkles className="hero-sparkle" aria-hidden="true" />
             </div>
-            <figcaption><Package size={18} aria-hidden="true" /> Compras reales gestionadas por El Puente</figcaption>
+            <figcaption><Heart size={18} aria-hidden="true" /> Hallazgos de compras reales con El Puente</figcaption>
           </figure>
 
           <section className="quick-panel" aria-labelledby="quick-title">
@@ -65,10 +65,10 @@ export default function HomePage() {
         <div className="container-wide">
           <div className="chapter-heading discovery-heading" data-scroll-reveal>
             <div>
-              <p className="eyebrow">Explorá el mercado</p>
-              <h2 id="explore-title">Tu próximo <em>hallazgo.</em></h2>
+              <p className="eyebrow">Ideas para tu próxima compra</p>
+              <h2 id="explore-title">Para tus días <em>y tus planes.</em></h2>
             </div>
-            <p className="lead">¿No sabés por dónde empezar? Explorá estas categorías. Al cotizar revisamos qué se puede importar.</p>
+            <p className="lead">Pensá en algo que usarías un montón, en ese regalo que tenés en mente o en lo que te hace falta para tu próximo plan.</p>
           </div>
 
           <div className="category-grid">
@@ -112,7 +112,7 @@ export default function HomePage() {
           <div className="chapter-heading" data-scroll-reveal>
             <p className="eyebrow">Evaluá tus opciones</p>
             <h2 id="why-title">Más opciones para <em>elegir mejor.</em></h2>
-            <p className="lead">Comprar en Estados Unidos puede ampliar lo que encontrás. Compará lo que te gusta con el costo de traerlo.</p>
+            <p className="lead">El color que querías, tu talla o un modelo que va mejor con tu rutina. Mirá qué encontrás en Estados Unidos y compará el costo total antes de elegir.</p>
           </div>
           <dl className="reason-list">
             <div><dt>Más variedad</dt><dd>Buscá modelos, tallas o presentaciones difíciles de conseguir en Guatemala.</dd></div>
@@ -133,7 +133,7 @@ export default function HomePage() {
             <section className="timing-tech" aria-labelledby="timing-tech-title">
               <p className="eyebrow">Tecnología</p>
               <h3 id="timing-tech-title">¿Salió un modelo nuevo?</h3>
-              <p>A veces la generación anterior baja de precio. Compará qué funciones necesitás y guardá el precio habitual para revisar promos como Black Friday o Cyber Monday.</p>
+              <p>Pensá qué funciones usás para estudiar, trabajar o entrenar. A veces la generación anterior baja de precio. Guardá el precio habitual para comparar promos como Black Friday o Cyber Monday.</p>
             </section>
             <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title">
               <p className="eyebrow">Oportunidades</p>
@@ -195,8 +195,8 @@ export default function HomePage() {
 
       <section className="closing section-pad" aria-labelledby="final-title">
         <div className="container-wide chapter-heading" data-scroll-reveal>
-          <h2 id="final-title">¿Qué querés <em>traer a Guate?</em></h2>
-          <p className="lead">Empezá con un enlace, el nombre del producto o una descripción. Te ayudamos a dar el siguiente paso.</p>
+          <h2 id="final-title">¿Qué querés <em>estrenar o regalar?</em></h2>
+          <p className="lead">Empezá tu cotización con el nombre del producto, una descripción o el enlace.</p>
           <Link href={quotePath} className="button">Solicitá una cotización</Link>
         </div>
       </section>

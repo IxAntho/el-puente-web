@@ -172,7 +172,7 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 
 | Chapter | Composition |
 | --- | --- |
-| Introduction | Centered headline, one supporting sentence, two short actions and a Coral collage of real purchases |
+| Introduction | Centered headline, a short service explanation, two actions, and a Coral collage showing style, self-care, and everyday use through real purchase photos |
 | Quick Request | Light Pink panel with one field and a continuation action |
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
 | Immediate delivery | Coral introduction, one large product photograph and a compact beauty edit with native disclosures. Crop campaign art to the products and show the availability status before the selection. |

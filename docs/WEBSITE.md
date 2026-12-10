@@ -203,7 +203,7 @@ Must contain:
 - `See How It Works`;
 - relevant visual.
 
-Do not lead with freight, warehouse, box dimensions, or long logistics copy.
+Lead with what visitors could wear, use, or give. Follow with a plain explanation of finding, quoting, and bringing U.S. purchases to Guatemala.
 
 ### Quick Product Request
 

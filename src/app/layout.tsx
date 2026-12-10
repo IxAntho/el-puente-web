@@ -24,16 +24,18 @@ const cormorant = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+const siteDescription = "Encontrá en Estados Unidos algo para tu estilo, tu rutina o un regalo. El Puente te ayuda a cotizarlo y traerlo a Guatemala.";
+
 export const metadata: Metadata = {
   title: {
     default: "El Puente | Compras de Estados Unidos a Guatemala",
     template: "%s | El Puente",
   },
-  description: "Descubrí qué comprar en Estados Unidos, compará tus opciones y pedí ayuda para cotizar e importar tu compra a Guatemala.",
+  description: siteDescription,
   icons: { icon: "/images/homepage/el-puente-mark.webp" },
   openGraph: {
     title: "El Puente | Compras de Estados Unidos a Guatemala",
-    description: "Descubrí qué conviene comprar y solicitá una cotización para traerlo a Guatemala.",
+    description: siteDescription,
     locale: "es_GT",
     type: "website",
   },
