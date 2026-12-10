@@ -177,8 +177,8 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
 | Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
-| Process and guides | Light Pink chapter with a step rail and a White guide accordion |
-| About and shipping | Overlapping box photographs, service explanation and shipping status |
+| Process and benefits | Light Pink process rail, a White benefits panel with authentic order photography, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
+| About and shipping | Overlapping product and packing photographs, service explanation and shipping status |
 | Closing and footer | Full-bleed Coral quote action followed by a grouped Navy Blue footer |
 
 At narrow widths, keep the chapters in a single reading column. Desktop gives the discovery grid asymmetric proportions and uses a horizontal step rail. Keep typography and focus readable at every breakpoint.
@@ -529,7 +529,7 @@ public/icons/custom/
 | Pattern | Behavior |
 | --- | --- |
 | Links | Draw a low coral arch from left to right in 240 ms on navigation, footer and secondary actions. Keep editorial links underlined at rest. Nudge directional icons toward their destination and use a darker stroke on Peach. Keyboard focus displays the same cue alongside an independent focus outline. |
-| Controls | Give primary buttons 150 ms feedback with a 1 px lift and press. Open the native mobile disclosure over the page in 240 ms and rotate the menu icon into its new state. Guide chevrons turn as the native disclosure opens. |
+| Controls | Give primary buttons 150 ms feedback with a 1 px lift and press. Open the native mobile disclosure over the page in 240 ms and rotate the menu icon into its new state. The referral chevron turns as the native disclosure opens. |
 | Entrances | Settle the italic hero line and photographs over 420 ms. Lead with the center photo and use 50 ms offsets for its neighbors. A shared Intersection Observer starts selected chapter entrances near the viewport edge. Discovery cards and process steps stagger where they share a row. The process rail draws in the reading direction. |
 | Photography | Settle the shipping photos in sequence. Zoom discovery photos to 104% inside their frame on pointer hover or keyboard focus. Give a newly selected seasonal photo a small settle inside its fixed frame. |
 

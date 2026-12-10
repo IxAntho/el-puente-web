@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ChevronDown, Package, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Package, Search, Sparkles } from "lucide-react";
+import { PurchaseBenefits } from "../components/purchase-benefits";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
-import { categories, guides, process, retailers } from "../data/home";
+import { categories, process, retailers } from "../data/home";
 import "./home.css";
 
 const quotePath = "/request-product";
@@ -159,27 +160,14 @@ export default function HomePage() {
             ))}
           </ol>
         </section>
-        <section id="guias" className="container-wide guides-chapter" aria-labelledby="guide-title">
-          <div className="chapter-heading">
-            <p className="eyebrow">Guías</p>
-            <h2 id="guide-title">Comprá con más información.</h2>
-          </div>
-          <div className="guide-list">
-            {guides.map(({ title, detail }) => (
-              <details key={title}>
-                <summary><span className="bridge-label">{title}</span><ChevronDown size={20} aria-hidden="true" /></summary>
-                <p>{detail}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <PurchaseBenefits />
       </div>
 
       <div className="trust section-pad">
         <div className="container-wide trust-grid">
           <figure className="trust-visual" data-scroll-reveal="photos">
-            <Image className="trust-box" src="/images/homepage/packing.webp" alt="Ropa empacada en una caja que El Puente prepara para enviar" width={900} height={650} sizes="(min-width: 960px) 43vw, 85vw" />
-            <Image className="trust-detail" src="/images/homepage/box-story.webp" alt="Detalle de paquetes dentro de otra caja abierta" width={880} height={753} sizes="(min-width: 960px) 22vw, 45vw" />
+            <Image className="trust-product" src="/images/products/IMG-PVSBag.jpg" alt="Bolso de un pedido con su envoltorio original" width={900} height={1600} sizes="(min-width: 1344px) 470px, (min-width: 960px) 35vw, 70vw" />
+            <Image className="trust-detail" src="/images/products/IMG-open-box3.jpg" alt="Caja abierta con artículos y paquetes de tiendas de Estados Unidos" width={2252} height={2673} sizes="(min-width: 1344px) 300px, (min-width: 960px) 23vw, 45vw" />
           </figure>
 
           <div className="trust-copy">

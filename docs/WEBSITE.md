@@ -157,7 +157,7 @@ The chapter order follows Discovery → Education → Transaction. The hero and 
 2. Category and retailer discovery
 3. Why buy in the U.S.
 4. Opportunity guidance and shopping calendar
-5. Purchasing process and guides
+5. Purchasing process, benefits and referrals
 6. About El Puente and shipping information
 7. Final quote action and footer
 
@@ -175,7 +175,7 @@ Existing section anchors remain navigable when their topics share a chapter.
 | Calendar | Anticipate timing | View Calendar | Medium |
 | Shipping Box | Show operational timing | State-dependent | High |
 | How It Works | Reduce uncertainty | Request a Product | Medium–High |
-| Learn | Improve decisions | View Guides | Medium |
+| Benefits | Explain quote review, ordering support, delivery coordination and referral rewards | View referral terms | Medium |
 | About | Reinforce trust | Learn About El Puente | Medium |
 | Final Quote | Close the journey | Request a Quote | High |
 
@@ -291,9 +291,9 @@ Find Something
 → Receive It
 ```
 
-### Learn
+### Benefits
 
-Content supports real purchase decisions; it is not a generic blog.
+Show what customers can review before confirming a purchase and what El Puente coordinates after confirmation. Display both retail referral rewards up front and place qualification and redemption terms in a native disclosure.
 
 ### About
 

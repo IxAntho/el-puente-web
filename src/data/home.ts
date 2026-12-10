@@ -3,7 +3,7 @@ export const navigation = [
   { label: "Oportunidades", id: "oportunidades", group: "market", primary: false },
   { label: "Calendario", id: "calendario", group: "market", primary: false },
   { label: "Cómo funciona", id: "como-funciona", group: "service", primary: true },
-  { label: "Guías", id: "guias", group: "market", primary: true },
+  { label: "Beneficios", id: "beneficios", group: "service", primary: true },
   { label: "Envíos", id: "envios", group: "service", primary: false },
   { label: "Sobre El Puente", id: "nosotros", group: "service", primary: true },
 ] as const;
@@ -43,15 +43,4 @@ export const process = [
   ["Confirmá la compra", "Revisá la cotización y decidí si querés avanzar."],
   ["Lo importamos", "El Puente coordina la compra y la importación a Guatemala."],
   ["Recibí tu pedido", "Coordinamos la entrega según lo acordado."],
-] as const;
-
-export const guides = [
-  {
-    title: "Cómo comparar el costo total",
-    detail: "Compará el precio final en Guatemala con el costo de compra en Estados Unidos más los cargos que apliquen. La moneda, el peso y las dimensiones pueden cambiar la comparación.",
-  },
-  {
-    title: "Qué datos guardar antes de cotizar",
-    detail: "Guardá el enlace o el modelo exacto, la talla o el color y la cantidad. Si estás comparando alternativas, anotá qué detalles son indispensables para vos.",
-  },
 ] as const;
