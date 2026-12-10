@@ -339,9 +339,9 @@ Purpose:
 
 | Group | Fields |
 | --- | --- |
-| Product | description; optional link; optional image; variant when relevant; quantity |
-| Optional Context | budget; preferred retailer; notes |
-| Customer | name; WhatsApp; delivery preference if known; consent |
+| Clientes | Product link or description, quantity, optional variant and referral code |
+| Casillero | Package description, optional estimated dimensions, weight and shipment details |
+| Negocios | Business name, products or supplies, estimated quantities and commercial needs |
 
 Exact fields may be adjusted only to match real operations.
 
@@ -349,12 +349,11 @@ Primary CTA:
 
 > **Request a Quote**
 
-After submission:
+After server validation:
 
-- confirm receipt;
-- explain next step;
-- show operational follow-up context;
-- show official contact when appropriate.
+- show the prepared draft and an edit action;
+- let the customer copy the draft and open the official WhatsApp conversation;
+- confirm receipt only when delivery to El Puente is verifiable.
 
 Do not promise a response time until confirmed by the business.
 

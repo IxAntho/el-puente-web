@@ -168,6 +168,9 @@ main:focus { outline: none; }
 .quote-page { max-width: 47rem; }
 .quote-page h1 { text-wrap: initial; }
 .quote-page .lead { margin-top: .8rem; }
+.quote-service-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.quote-service-links a { display: inline-flex; min-height: 2.75rem; align-items: center; padding-inline: .8rem; border: 1px solid var(--border-strong); border-radius: .8rem; font-weight: var(--weight-semibold); }
+.quote-service-links a[aria-current="page"] { background: var(--brand); color: var(--brand-contrast); border-color: var(--brand); }
 .quote-card { margin-top: 1.75rem; padding: clamp(1.15rem, 4vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .quote-notice { padding: .75rem 1rem; border-left: 3px solid var(--color-burnt-orange); background: var(--surface-muted); color: var(--text); }
 .quote-form { display: grid; gap: 1rem; }
@@ -175,6 +178,8 @@ main:focus { outline: none; }
 .quote-form label span { font-size: var(--font-size-small); color: var(--text-muted); font-weight: var(--weight-medium); }
 .quote-form :is(input, textarea), .quote-review textarea { display: block; width: 100%; min-height: 3rem; margin-top: .3rem; padding: .65rem .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
 .quote-form input[type="number"] { max-width: 8rem; }
+.quote-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: .65rem; }
+.quote-form .button:disabled { cursor: progress; opacity: .8; }
 .quote-form textarea, .quote-review textarea { resize: vertical; }
 .quote-form [aria-invalid="true"] { border-color: var(--danger); }
 .field-error { margin-top: .3rem; color: var(--danger); font-weight: var(--weight-semibold); }

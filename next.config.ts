@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
-import { siteUrl } from "./src/lib/site-url";
+import { isPreview, siteUrl } from "./src/lib/site-url";
 
-const isPreview = process.env.EL_PUENTE_PREVIEW === "1";
 const noIndex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
 
 // Static Next.js pages use inline bootstrap scripts, and responsive images use inline styles.
@@ -10,6 +9,7 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline'",
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
+  "connect-src 'self'",
   "img-src 'self' data:",
   "object-src 'none'",
   "frame-src 'none'",
@@ -21,6 +21,7 @@ const contentSecurityPolicy = [
 const config: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
+  logging: { incomingRequests: false },
   images: {
     localPatterns: [{ pathname: "/images/**", search: "" }],
     deviceSizes: [640, 672, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -46,6 +47,15 @@ const config: NextConfig = {
       {
         source: "/request-product",
         headers: [noIndex, { key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
+        source: "/api/quotes",
+        headers: [
+          noIndex,
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'; base-uri 'none'" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+        ],
       },
       // Keep preview HTML and its asset hashes together when a build is replaced.
       ...(isPreview ? ["/", "/politicas"].map((source) => ({

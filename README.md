@@ -2,7 +2,8 @@
 
 > Digital platform for discovering what to buy in the United States, understanding when and why a purchase may be worthwhile, and turning that interest into qualified requests managed by El Puente.
 
-**Status:** Foundation complete — frontend implementation ready  
+**Status:** Approved frontend and quotation backend foundation
+
 **Current product focus:** Conversion MVP  
 **Public website language:** Spanish  
 **Repository documentation:** English  
@@ -93,7 +94,9 @@ cp .env.example .env.local
 
 Never commit secrets or `.env.local`.
 
-Set `EL_PUENTE_SITE_URL` to the approved HTTPS origin before building and starting an indexable release. Leave it empty for local and staging builds. Set `EL_PUENTE_PREVIEW=1` at build and start for the Cloud preview.
+Set `EL_PUENTE_SITE_URL` to the approved HTTPS origin before building and starting an indexable release. Leave it empty for local and staging builds. For the Cloud preview, use `EL_PUENTE_PREVIEW=1` and set `EL_PUENTE_QUOTE_ORIGIN` to the preview's HTTPS origin.
+
+Run `npm run test:quotes` against the locally running site. The quote flow validates drafts and lets customers share them manually through WhatsApp. See the [quotation backend notes](./docs/QUOTATIONS.md).
 
 ---
 

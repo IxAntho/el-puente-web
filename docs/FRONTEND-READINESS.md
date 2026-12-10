@@ -32,7 +32,9 @@ The frontend is ready for backend development. Public launch still requires the 
 
 ## Historical exposure and containment
 
-Six original media files contain recording location metadata. All six remain at the public `main` tip and are reachable through both branches' history. The current feature branch contains five sanitized replacements and omits the sixth file. One internal referral eligibility rule appeared in historical frontend text reachable through the public feature branch. The current feature branch uses the approved customer-facing terms. Exact paths and affected commit identifiers are recorded in the private audit handoff.
+Six original media files contain recording location metadata. At the time of the frontend audit, all six were present at the public `main` tip. The reviewed feature branch contained five sanitized replacements and omitted the sixth file. One internal referral eligibility rule appeared in historical frontend text. The reviewed frontend uses the approved customer-facing terms. Exact paths and affected commit identifiers are recorded in the private audit handoff.
+
+At the backend branch baseline `719a144`, `main` already included the sanitized frontend. The historical originals and earlier referral copy remain reachable through the public repository history. The owner containment decision is still open.
 
 Keep the sanitized assets and approved terms in future builds. The repository owner should assess the impact of the disclosed data and decide how to limit ongoing public access. Any change to repository visibility or Git history requires separate approval. A containment plan should cover affected branches and retained GitHub references, plus caches, forks, clones and any other copies. A normal merge would bring the feature branch's history into `main` and leave the original objects reachable.
 

@@ -401,7 +401,7 @@ type QuoteRequestDraft = {
 
 Exact business-required fields may be reduced or adjusted before backend activation.
 
-The current frontend keeps service definitions and the stable IDs `clientes`, `casillero`, and `negocios` in `src/data/services.ts`. The shared `/request-product` route accepts the optional `service` parameter. Assisted purchases retain the product fields. Locker and commercial inquiries collect service-specific details and create a draft the customer can copy to the official WhatsApp conversation. Immediate-delivery inquiries retain their own product context.
+The app keeps service definitions and the stable IDs `clientes`, `casillero`, and `negocios` in `src/data/services.ts`. The shared `/request-product` route accepts the optional `service` parameter and prepares validated drafts through the quotation endpoint. Immediate-delivery inquiries retain their product context. See the [quotation backend notes](./QUOTATIONS.md).
 
 ---
 

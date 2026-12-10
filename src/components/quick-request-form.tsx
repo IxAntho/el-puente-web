@@ -3,6 +3,8 @@
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
+import { stageQuoteProduct } from "../lib/quotes/prefill";
+import { quoteFieldLimits } from "../lib/quotes/shared";
 
 export function QuickRequestForm({ quotePath }: { quotePath: string }) {
   const input = useRef<HTMLInputElement>(null);
@@ -15,15 +17,14 @@ export function QuickRequestForm({ quotePath }: { quotePath: string }) {
         className="quick-form"
         onSubmit={(event) => {
           event.preventDefault();
-          const fragment = new URLSearchParams({ producto: input.current?.value.trim() ?? "" });
-          // Fragments stay in the browser and keep product details out of HTTP requests.
-          router.push(`${quotePath}?source=home#${fragment}`, { scroll: false });
+          stageQuoteProduct(input.current?.value.trim() ?? "");
+          router.push(`${quotePath}?source=home`, { scroll: false });
         }}
       >
         <div className="search-field">
           <Search size={20} aria-hidden="true" />
           <label className="sr-only" htmlFor="quick-query">Enlace o nombre del producto</label>
-          <input ref={input} id="quick-query" required pattern={".*\\S.*"} maxLength={1000} aria-describedby="quick-help" placeholder="Ej. Tenis blancos talla 38" />
+          <input ref={input} id="quick-query" required pattern={".*\\S.*"} maxLength={quoteFieldLimits.description} aria-describedby="quick-help" placeholder="Ej. Tenis blancos talla 38" autoComplete="off" />
         </div>
         <button className="button" type="submit">Continuá tu solicitud</button>
       </form>

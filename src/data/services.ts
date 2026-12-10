@@ -1,4 +1,5 @@
-export type ServiceId = "clientes" | "casillero" | "negocios";
+export const serviceIds = ["clientes", "casillero", "negocios"] as const;
+export type ServiceId = (typeof serviceIds)[number];
 
 export type ServiceInquiry = {
   heading: string;
