@@ -84,13 +84,16 @@ Open:
 http://localhost:3000
 ```
 
-When environment variables are introduced:
+For a local production build, run `npm run build` followed by `npm run start`.
+Copy the environment template when configuring an approved public domain:
 
 ```bash
 cp .env.example .env.local
 ```
 
 Never commit secrets or `.env.local`.
+
+Set `EL_PUENTE_SITE_URL` to the approved HTTPS origin before building and starting an indexable release. Leave it empty for local and staging builds. Set `EL_PUENTE_PREVIEW=1` at build and start for the Cloud preview.
 
 ---
 
@@ -134,6 +137,7 @@ Only create additional structure when implementation requires it.
 | `docs/DESIGN.md` | Visual system, responsive composition, components, accessibility |
 | `docs/ARCHITECTURE.md` | Technical architecture and implementation conventions |
 | `docs/ROADMAP.md` | Execution status, build order, priorities, launch dependencies |
+| `docs/FRONTEND-READINESS.md` | Frontend audit results, launch gates and backend handoff |
 
 Documentation rule:
 

@@ -1,16 +1,35 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Heart, Package, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Heart, Package, Sparkles } from "lucide-react";
 import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
+import { QuickRequestForm } from "../components/quick-request-form";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
 import { Services } from "../components/services";
 import { SocialLinks } from "../components/social-links";
 import { categories, process, retailers } from "../data/home";
+import { siteUrl } from "../lib/site-url";
 import "./home.css";
 
 const quotePath = "/request-product";
+const title = "El Puente | Compras de Estados Unidos a Guatemala";
+const description = "Comprá mejor en Estados Unidos con El Puente. Compramos por vos, recibimos tus pedidos con casillero y te ayudamos a abastecer tu negocio en Guatemala.";
+
+export const metadata: Metadata = {
+  description,
+  alternates: siteUrl ? { canonical: "/" } : undefined,
+  openGraph: {
+    title,
+    description,
+    locale: "es_GT",
+    type: "website",
+    siteName: "El Puente",
+    url: siteUrl ? "/" : undefined,
+    images: siteUrl ? [{ url: "/images/homepage/box-story.webp", width: 880, height: 753, alt: "Caja de pedidos preparados por El Puente" }] : undefined,
+  },
+};
 
 export default function HomePage() {
   return (
@@ -50,22 +69,14 @@ export default function HomePage() {
               <h2 id="quick-title">¿Ya tenés algo en mente?</h2>
               <p id="quick-help">Pegá un enlace o escribí el nombre del producto.</p>
             </div>
-            <form action={quotePath} className="quick-form">
-              <input type="hidden" name="source" value="home" />
-              <div className="search-field">
-                <Search size={20} aria-hidden="true" />
-                <label className="sr-only" htmlFor="quick-query">Enlace o nombre del producto</label>
-                <input name="query" id="quick-query" required pattern={".*\\S.*"} maxLength={1000} aria-describedby="quick-help" placeholder="Ej. Tenis blancos talla 38" />
-              </div>
-              <button className="button" type="submit">Continuá tu solicitud</button>
-            </form>
+            <QuickRequestForm quotePath={quotePath} />
           </section>
         </div>
       </section>
 
       <Services quotePath={quotePath} />
 
-      <section id="explorar" className="discovery section-pad" aria-labelledby="explore-title">
+      <section id="explorar" className="discovery section-pad" aria-labelledby="explore-title" tabIndex={-1}>
         <div className="container-wide">
           <div className="chapter-heading discovery-heading" data-scroll-reveal>
             <div>
@@ -139,7 +150,7 @@ export default function HomePage() {
               <h3 id="timing-tech-title">¿Salió un modelo nuevo?</h3>
               <p>Pensá qué funciones usás para estudiar, trabajar o entrenar. A veces la generación anterior baja de precio. Guardá el precio habitual para comparar promos como Black Friday o Cyber Monday.</p>
             </section>
-            <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title">
+            <section id="oportunidades" className="opportunity" aria-labelledby="opportunities-title" tabIndex={-1}>
               <p className="eyebrow">Oportunidades</p>
               <h3 id="opportunities-title">¿Encontraste una oferta?</h3>
               <p>Mandanos el enlace para cotizar cuánto te costaría traerla a Guatemala.</p>
@@ -152,7 +163,7 @@ export default function HomePage() {
       </section>
 
       <div className="learning">
-        <section id="como-funciona" className="container-wide section-pad process-section" aria-labelledby="process-title">
+        <section id="como-funciona" className="container-wide section-pad process-section" aria-labelledby="process-title" tabIndex={-1}>
           <div className="chapter-heading" data-scroll-reveal>
             <p className="eyebrow">Cómo funciona · Compramos por vos</p>
             <h2 id="process-title">De la búsqueda <em>a la entrega.</em></h2>
@@ -172,7 +183,7 @@ export default function HomePage() {
 
       <div className="trust section-pad">
         <div className="container-wide">
-          <section id="nosotros" aria-labelledby="about-title">
+          <section id="nosotros" aria-labelledby="about-title" tabIndex={-1}>
             <div className="trust-grid">
               <div className="trust-copy chapter-heading" data-scroll-reveal>
                 <p className="eyebrow">Sobre El Puente</p>
@@ -197,7 +208,7 @@ export default function HomePage() {
             </nav>
           </section>
 
-          <section id="envios" className="shipping-panel" aria-labelledby="shipping-title">
+          <section id="envios" className="shipping-panel" aria-labelledby="shipping-title" tabIndex={-1}>
             <Package size={26} aria-hidden="true" />
             <div>
               <h3 id="shipping-title">Próximo envío a Guatemala</h3>

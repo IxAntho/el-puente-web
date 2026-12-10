@@ -23,7 +23,7 @@ const benefits = [
 
 export function PurchaseBenefits() {
   return (
-    <section id="beneficios" className="container-wide benefits-chapter" aria-labelledby="benefits-title">
+    <section id="beneficios" className="container-wide benefits-chapter" aria-labelledby="benefits-title" tabIndex={-1}>
       <div id="guias" className="benefits-overview">
         <div className="chapter-heading" data-scroll-reveal>
           <p className="eyebrow">Beneficios</p>

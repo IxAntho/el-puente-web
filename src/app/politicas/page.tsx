@@ -2,11 +2,23 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { whatsAppHref } from "../../data/brand";
 import { policyCategories } from "../../data/policies";
+import { siteUrl } from "../../lib/site-url";
 import "./policies.css";
+
+const description = "Conocé las condiciones de compra, entrega y devolución de El Puente en Guatemala. Consultá también nuestros servicios, el programa de referidos y tus derechos.";
 
 export const metadata: Metadata = {
   title: "Políticas comerciales",
-  description: "Conocé las condiciones de compra, entrega y devolución de El Puente en Guatemala. Consultá también nuestros servicios, el programa de referidos y tus derechos.",
+  description,
+  alternates: siteUrl ? { canonical: "/politicas" } : undefined,
+  openGraph: {
+    title: "Políticas comerciales | El Puente",
+    description,
+    locale: "es_GT",
+    siteName: "El Puente",
+    type: "website",
+    url: siteUrl ? "/politicas" : undefined,
+  },
 };
 
 export default function PoliciesPage() {

@@ -6,7 +6,7 @@ import { services } from "../data/services";
 
 export function Services({ quotePath }: { quotePath: string }) {
   return (
-    <section id="servicios" className="services section-pad" aria-labelledby="services-title">
+    <section id="servicios" className="services section-pad" aria-labelledby="services-title" tabIndex={-1}>
       <div className="container-wide">
         <div className="services-heading chapter-heading" data-scroll-reveal>
           <h2 id="services-title">Tu manera de comprar. <em>Nuestro puente.</em></h2>

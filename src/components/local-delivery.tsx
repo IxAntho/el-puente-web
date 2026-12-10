@@ -4,7 +4,7 @@ import { LocalProductCarousel } from "./local-product-carousel";
 
 export function LocalDelivery({ quotePath }: { quotePath: string }) {
   return (
-    <section id="entrega-inmediata" className="local-delivery section-pad" aria-labelledby="local-delivery-title">
+    <section id="entrega-inmediata" className="local-delivery section-pad" aria-labelledby="local-delivery-title" tabIndex={-1}>
       <div className="container-wide">
         <div className="local-intro chapter-heading" data-scroll-reveal>
           <div>
@@ -19,7 +19,7 @@ export function LocalDelivery({ quotePath }: { quotePath: string }) {
           </div>
         </div>
 
-        <div id="seleccion-local" className="local-selection">
+        <div id="seleccion-local" className="local-selection" tabIndex={-1}>
           <div className="local-status">
             <strong>Disponibilidad por confirmar</strong>
             <p>Estas son recomendaciones. Consultanos si el producto ya está disponible en Guatemala y qué opciones de entrega hay para tu ubicación.</p>

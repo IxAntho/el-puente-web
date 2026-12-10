@@ -8,6 +8,7 @@ import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
   title: "Cotizaciones y consultas",
+  robots: { index: false, follow: false },
   description: "Prepará una cotización de compra asistida, casillero o importación para tu negocio con El Puente.",
 };
 
@@ -40,7 +41,7 @@ export default async function RequestProductPage({
           <style>{"#quote-form { display: none; }"}</style>
           <p className="mt-4">Activá JavaScript para revisar y copiar los datos de tu {localProduct ? "consulta" : "solicitud"}. También podés <a className="underline" href={whatsAppHref}>escribirnos por WhatsApp</a>.</p>
         </noscript>
-        <QuoteForm key={JSON.stringify([initialQuery, categoryName, localProduct?.id, selectedService?.id])} initialQuery={initialQuery} category={categoryName} availability={Boolean(localProduct)} inquiry={inquiry} />
+        <QuoteForm key={JSON.stringify([initialQuery, categoryName, localProduct?.id, selectedService?.id])} initialQuery={initialQuery} fromQuickRequest={source === "home" && !initialQuery} category={categoryName} availability={Boolean(localProduct)} inquiry={inquiry} />
       </div>
     </main>
   );

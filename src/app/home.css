@@ -503,7 +503,7 @@
   .category-photo { transition: scale var(--motion-entrance) var(--motion-arrive); }
   .category-link:focus-visible .category-photo { scale: 1.04; }
   .local-track { scroll-behavior: smooth; }
-  .local-thumbnail, .local-carousel-controls button { transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), translate var(--motion-fast) var(--motion-ease); }
+  .local-thumbnail, .local-carousel-controls button { transition: background-color var(--motion-fast) var(--motion-ease), translate var(--motion-fast) var(--motion-ease); }
   .local-thumbnail:active, .local-carousel-controls button:not([aria-disabled="true"]):active { translate: 0 var(--motion-press); }
   .referral-terms summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
   .referral-terms[open] ul { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
@@ -518,6 +518,10 @@
     transform-origin: left top;
     animation: motion-rail var(--motion-entrance) var(--motion-arrive);
   }
+}
+
+@media (forced-colors: active) {
+  .local-thumbnail[aria-current="true"] { border-color: Highlight; }
 }
 
 @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {

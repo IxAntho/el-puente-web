@@ -13,7 +13,7 @@ export function SiteHeader() {
         </Link>
         <nav className="desktop-nav" aria-label="Menú principal">
           {navigation.filter(({ primary }) => primary).map(({ label, id }) => (
-            <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
+            <a href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></a>
           ))}
           <Link href="/politicas" className="desktop-policies"><span className="bridge-label">Políticas</span></Link>
         </nav>

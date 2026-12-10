@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { siteUrl } from "../lib/site-url";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -22,21 +23,14 @@ const cormorant = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const siteDescription = "Comprá mejor en Estados Unidos con El Puente. Compramos por vos, recibimos tus pedidos con casillero y te ayudamos a abastecer tu negocio en Guatemala.";
-
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
     default: "El Puente | Compras de Estados Unidos a Guatemala",
     template: "%s | El Puente",
   },
-  description: siteDescription,
+  robots: siteUrl ? undefined : { index: false, follow: false },
   icons: { icon: "/images/homepage/el-puente-mark.webp" },
-  openGraph: {
-    title: "El Puente | Compras de Estados Unidos a Guatemala",
-    description: siteDescription,
-    locale: "es_GT",
-    type: "website",
-  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

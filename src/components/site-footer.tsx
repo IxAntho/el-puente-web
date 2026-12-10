@@ -21,13 +21,13 @@ export function SiteFooter() {
             <div>
               <p>Encontrá qué comprar</p>
               {navigation.filter(({ group }) => group === "market").map(({ label, id }) => (
-                <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
+                <a href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></a>
               ))}
             </div>
             <div>
               <p>Comprá con El Puente</p>
               {navigation.filter(({ group }) => group === "service").map(({ label, id }) => (
-                <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
+                <a href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></a>
               ))}
               <Link href="/request-product"><span className="bridge-label">Solicitá un producto</span></Link>
               <Link href="/politicas"><span className="bridge-label">Políticas comerciales</span></Link>

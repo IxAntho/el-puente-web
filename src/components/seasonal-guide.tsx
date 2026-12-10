@@ -29,7 +29,7 @@ const seasons = [
 
 export function SeasonalGuide() {
   return (
-    <section id="calendario" className="seasonal-guide" aria-labelledby="calendar-title">
+    <section id="calendario" className="seasonal-guide" aria-labelledby="calendar-title" tabIndex={-1}>
       <div className="seasonal-header">
         <div>
           <p className="eyebrow">Calendario de compras</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { whatsAppHref } from "../../data/brand";
 import type { ServiceInquiry } from "../../data/services";
 
@@ -13,6 +13,26 @@ type Fields = {
 
 type Errors = Partial<Record<keyof Fields, string>>;
 
+type QuoteFieldsProps = {
+  initialQuery: string;
+  category?: string;
+  availability: boolean;
+  inquiry?: ServiceInquiry;
+};
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function readQuickProduct() {
+  return new URLSearchParams(window.location.hash.slice(1)).get("producto")?.trim().slice(0, 1000) ?? "";
+}
+
+function emptyProduct() {
+  return "";
+}
+
 function isProductLink(value: string) {
   if (!/^https?:\/\//i.test(value)) return false;
   try {
@@ -23,7 +43,19 @@ function isProductLink(value: string) {
   }
 }
 
-export function QuoteForm({ initialQuery, category, availability, inquiry }: { initialQuery: string; category?: string; availability: boolean; inquiry?: ServiceInquiry }) {
+export function QuoteForm({ fromQuickRequest, ...props }: QuoteFieldsProps & { fromQuickRequest: boolean }) {
+  const quickProduct = useSyncExternalStore(subscribeToHash, fromQuickRequest ? readQuickProduct : emptyProduct, emptyProduct);
+  useEffect(() => {
+    if (!quickProduct) return;
+    document.getElementById("contenido")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [quickProduct]);
+
+  const initialQuery = quickProduct || props.initialQuery;
+  return <QuoteFields key={initialQuery} {...props} initialQuery={initialQuery} />;
+}
+
+function QuoteFields({ initialQuery, category, availability, inquiry }: QuoteFieldsProps) {
   const isInquiry = availability || Boolean(inquiry);
   const startsWithLink = !inquiry && isProductLink(initialQuery);
   const [fields, setFields] = useState<Fields>({
