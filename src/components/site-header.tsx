@@ -15,6 +15,7 @@ export function SiteHeader() {
           {navigation.filter(({ primary }) => primary).map(({ label, id }) => (
             <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
           ))}
+          <Link href="/politicas" className="desktop-policies"><span className="bridge-label">Políticas</span></Link>
         </nav>
         <Link href="/request-product" className="button desktop-quote">Cotizá un producto</Link>
         <MobileNav />

@@ -299,6 +299,7 @@
 .benefits-list { display: grid; gap: .9rem; }
 .benefits-list li { display: flex; align-items: flex-start; gap: .7rem; padding-block-start: .9rem; border-block-start: 1px solid var(--border); }
 .benefits-list p { margin-top: .25rem; }
+.benefits-policy-link { margin-top: .8rem; }
 .benefit-icon { display: grid; flex: none; width: 2.5rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--color-cream); }
 .benefits-photo {
   position: relative;

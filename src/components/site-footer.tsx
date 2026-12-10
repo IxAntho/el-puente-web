@@ -30,6 +30,7 @@ export function SiteFooter() {
                 <Link href={`/#${id}`} key={id}><span className="bridge-label">{label}</span></Link>
               ))}
               <Link href="/request-product"><span className="bridge-label">Solicitá un producto</span></Link>
+              <Link href="/politicas"><span className="bridge-label">Políticas comerciales</span></Link>
             </div>
           </nav>
           <nav className="footer-social" aria-labelledby="footer-social-title">

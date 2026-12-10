@@ -58,7 +58,7 @@ export function LocalDelivery({ quotePath }: { quotePath: string }) {
         <div id="seleccion-local" className="local-selection">
           <div className="local-status">
             <strong>Disponibilidad por confirmar</strong>
-            <p>Consultá por el producto que te guste y por las opciones de entrega para tu ubicación.</p>
+            <p>Estas son recomendaciones. Consultanos si el producto ya está disponible en Guatemala y qué opciones de entrega hay para tu ubicación.</p>
           </div>
 
           <div className="local-spread">

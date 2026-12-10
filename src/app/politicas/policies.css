@@ -1,0 +1,155 @@
+.policies-page {
+  background: var(--surface);
+}
+
+.policies-hero {
+  background: var(--color-coral);
+  --focus: var(--text);
+}
+
+.policies-hero-inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+
+.policies-hero h1 {
+  font-size: clamp(2.65rem, 6.3vw, 5.7rem);
+}
+
+.policies-hero h1 em {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.12em;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-editorial);
+}
+
+.policies-hero p {
+  color: var(--text);
+}
+
+.policies-hero .lead {
+  max-width: 48ch;
+  margin-top: 1rem;
+}
+
+.policies-contact, .policies-index {
+  padding: clamp(1rem, 2.65vw, 1.8rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+}
+
+.policies-contact h2, .policies-index h2 {
+  font-size: var(--font-size-compact-heading);
+  text-wrap: initial;
+}
+
+.policies-contact p {
+  margin-block: .4rem .85rem;
+}
+
+.policies-contact .button {
+  gap: .45rem;
+}
+
+.policies-contact .button svg {
+  flex: none;
+}
+
+.policies-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+
+.policies-index ul {
+  margin-top: .5rem;
+}
+
+.policies-index li + li {
+  border-block-start: 1px solid var(--border);
+}
+
+.policies-index .text-link {
+  width: 100%;
+  justify-content: space-between;
+  padding-block: .45rem;
+  font-size: var(--font-size-small);
+}
+
+.policies-categories {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.policies-categories h2 {
+  margin-bottom: .7rem;
+  text-wrap: initial;
+}
+
+.policies-accordion {
+  border-block-end: 1px solid var(--border);
+}
+
+.policy-topic {
+  border-block-start: 1px solid var(--border);
+}
+
+.policy-topic summary {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem .6rem;
+  font-weight: var(--weight-semibold);
+}
+
+.policy-topic[open] {
+  background: var(--surface-muted);
+}
+
+.policy-topic summary svg {
+  flex: none;
+}
+
+.policy-topic[open] summary svg {
+  rotate: 180deg;
+}
+
+.policy-topic-copy {
+  max-width: 66ch;
+  padding: .2rem .85rem 1rem .6rem;
+}
+
+.policy-topic-copy p {
+  color: var(--text);
+}
+
+.policy-topic-copy p + p {
+  margin-top: .75rem;
+}
+
+@media (min-width: 58rem) {
+  .policies-hero-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+  }
+
+  .policies-layout {
+    grid-template-columns: minmax(14.5rem, .52fr) minmax(0, 1.48fr);
+  }
+}
+
+@media (min-width: 58rem) and (min-height: 42rem) {
+  .policies-index {
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.policies-page) { scroll-behavior: smooth; }
+  .policy-topic summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
+  .policy-topic[open] .policy-topic-copy { animation: motion-rise var(--motion-standard) var(--motion-arrive); }
+}

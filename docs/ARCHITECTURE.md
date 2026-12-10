@@ -87,9 +87,7 @@ src/
 │   │   └── page.tsx
 │   ├── faq/
 │   │   └── page.tsx
-│   ├── policies/
-│   │   └── page.tsx
-│   └── privacy/
+│   └── politicas/
 │       └── page.tsx
 │
 ├── components/
@@ -664,7 +662,7 @@ Apply upload restrictions if reference-image uploads become active.
 
 Collect only information needed for the service.
 
-Do not add tracking or integrations without reflecting them in the privacy page where required.
+Reflect tracking or integrations in the privacy section of `/politicas` where required.
 
 Avoid storing customer data before the business has a defined operational need and handling process.
 

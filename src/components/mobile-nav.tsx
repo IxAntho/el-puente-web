@@ -35,6 +35,7 @@ export function MobileNav() {
         {navigation.map(({ label, id }) => (
           <Link href={`/#${id}`} onClick={closeMenu} key={id}><span className="bridge-label">{label}</span></Link>
         ))}
+        <Link href="/politicas" onClick={closeMenu}><span className="bridge-label">Políticas comerciales</span></Link>
         <Link href="/request-product" className="button" onClick={closeMenu}>Cotizá un producto</Link>
       </nav>
     </details>

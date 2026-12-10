@@ -104,8 +104,7 @@ Mobile navigation remains single-level.
 ├── about/
 ├── request-product/
 ├── faq/
-├── policies/
-└── privacy/
+└── politicas/
 ```
 
 Accounts, orders, tracking, favorites, and checkout are future-scope only.
@@ -129,8 +128,8 @@ Accounts, orders, tracking, favorites, and checkout are future-scope only.
 | `/about/` | Positioning and trust | Learn / Request |
 | `/request-product/` | Main conversion form | Request Quote |
 | `/faq/` | Resolve friction | Relevant next action |
-| `/policies/` | Real business rules | Understand conditions |
-| `/privacy/` | Data handling | Understand privacy |
+| `/politicas` | Commercial policies and consumer rights | Understand conditions before confirming a purchase |
+| `/politicas#privacidad-seguridad-y-derechos` | Data handling, support, and consumer rights | Understand privacy and find help |
 
 ---
 
@@ -560,7 +559,10 @@ All timing must reflect real operations.
 Only answer real operational questions.
 
 ### Policies
-Potential areas:
+
+Link to `/politicas` from the homepage confidence section, navigation, and global footer. Group the owner-supplied policies into anchored categories with native accordions. Keep official WhatsApp support and the DIACO resource visible. Quote confirmations, delivery terms, and remedies belong in the policy copy.
+
+The page covers:
 
 - quote validity;
 - payment;
@@ -582,6 +584,8 @@ Explain:
 - how it is used;
 - contact method for privacy questions;
 - relevant third parties.
+
+Before production, verify how the business and its providers use and share personal information, how staff handle corrections and promotional opt-outs, and how official channels safeguard credentials. Confirm current activation and eligibility for the referral program before making any active offer. Show an update date after formal approval.
 
 Technical implementation belongs in `ARCHITECTURE.md`.
 
@@ -660,7 +664,7 @@ Confirm completion, next step, and expected follow-up.
 | Group | Links |
 | --- | --- |
 | Explore | Explore, Immediate Delivery, Opportunities, Shopping Calendar |
-| El Puente | Services, How It Works, Benefits, Shipping, About, Request a Product |
+| El Puente | Services, How It Works, Benefits, Shipping, About, Request a Product, Commercial Policies |
 | Social and contact | Instagram, Facebook, WhatsApp |
 
 Do not turn the footer into a complete sitemap.

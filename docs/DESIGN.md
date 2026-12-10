@@ -179,11 +179,13 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Immediate delivery | Coral introduction, one large product photograph and a compact beauty edit with native disclosures. Crop campaign art to the products and show the availability status before the selection. |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
 | Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
-| Process and benefits | Light Pink process rail, a White benefits panel with authentic order photography, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
+| Process and benefits | Light Pink process rail, a White confidence panel with authentic order photography and a link to the policies, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
 | About and shipping | A brand story beside two full-frame worktable and packing photos, followed by labeled social channels and shipping status. The tablet in `worktable.webp` shows an empty sheet. |
 | Closing and footer | Full-bleed Coral quote action followed by a shared Navy Blue footer with grouped navigation, contact and copyright |
 
 At narrow widths, keep the chapters in a single reading column. Desktop gives the discovery grid asymmetric proportions and uses a horizontal step rail. Keep typography and focus readable at every breakpoint.
+
+On `/politicas`, use a Coral introduction with a visible contact action. Give readers a jump list of categories and native disclosure controls for each policy. On wider screens the category list sits alongside the policy text.
 
 ---
 
