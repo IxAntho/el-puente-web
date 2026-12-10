@@ -5,10 +5,11 @@ type CampaignPhoto = {
   crop: { x: number; y: number; width: number; height: number };
 };
 
-type LocalDeliveryProduct = {
+export type LocalDeliveryProduct = {
   id: string;
   name: string;
   description: string;
+  photoAlt?: string;
   photo: CampaignPhoto;
 };
 
@@ -17,6 +18,7 @@ export const featuredLocalProduct = {
   id: "adidas-terrex",
   name: "Adidas Terrex",
   description: "¿Ya estás pensando en tu próxima caminata? Agregá tu talla al preparar la consulta.",
+  photoAlt: "Tenis Adidas Terrex rosados sobre una roca",
   photo: {
     file: "IMG-terrex.png",
     width: 1122,

@@ -176,7 +176,7 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Quick Request | Light Pink panel with one field and a continuation action |
 | Services | Full-width Coral panel for assisted purchases, with Cream and Navy Blue treatments for independent shopping and commercial sourcing. Let each photograph keep its original proportions and use native disclosures for the steps. |
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
-| Immediate delivery | Coral introduction, one large product photograph and a compact beauty edit with native disclosures. Crop campaign art to the products and show the availability status before the selection. |
+| Immediate delivery | Coral introduction and a product carousel with a Cream editorial panel and warm photo frames. Keep the availability notice above the selection and preserve the product-only crops from campaign art. Use thumbnail links, previous and next buttons, and native swipe and scroll snapping. Smooth adjacent movement follows the reduced-motion preference. |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
 | Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
 | Process and benefits | Light Pink process rail, a White confidence panel with authentic order photography and a link to the policies, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
