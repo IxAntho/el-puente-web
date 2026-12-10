@@ -130,6 +130,48 @@
 .retailer-strip a:is(:hover, :focus-visible) { background: var(--surface); }
 .retailer-strip img { display: block; width: auto; height: auto; max-width: min(100%, 6.5rem); max-height: 1.65rem; object-fit: contain; }
 
+.local-delivery { background: var(--surface); }
+.local-intro {
+  display: grid;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding: clamp(1.35rem, 4.7vw, 4rem);
+  border-radius: var(--chapter-radius);
+  background: var(--color-coral);
+  --focus: var(--text);
+}
+.local-intro p { color: var(--text); }
+.local-intro .lead { max-width: 43ch; margin-top: 0; }
+.local-intro .button { gap: .5rem; margin-top: 1rem; }
+.local-intro .button svg { flex: none; }
+.local-selection { margin-top: clamp(1.4rem, 3.5vw, 2.65rem); }
+.local-status {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
+  padding: .7rem 1rem;
+  border-left: 3px solid var(--color-slate-blue);
+  background: var(--background);
+  font-size: var(--font-size-small);
+}
+.local-status p { color: var(--text); }
+.local-spread { display: grid; align-items: start; gap: clamp(1.15rem, 4vw, 3.4rem); margin-top: 1.15rem; }
+.local-feature { overflow: hidden; border-radius: var(--chapter-radius); background: var(--background); }
+.local-feature-copy { padding: clamp(1.1rem, 3vw, 2.25rem); }
+.local-feature h3 { font-size: var(--font-size-panel-heading); }
+.local-feature p { margin-block: .4rem; }
+.local-photo { position: relative; display: block; overflow: hidden; background: var(--color-peach); }
+.local-photo img { position: absolute; display: block; max-width: none; height: auto; }
+.local-edits h3 { margin-bottom: .7rem; font-size: var(--font-size-compact-heading); }
+.local-entry { --preview-width: clamp(4.4rem, 12vw, 5.7rem); border-block-start: 1px solid var(--border); }
+.local-entry:last-child { border-block-end: 1px solid var(--border); }
+.local-entry summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-height: 3rem; gap: .75rem; padding-block: .5rem; font-weight: var(--weight-semibold); }
+.local-entry summary .bridge-label { justify-self: start; }
+.local-entry .local-photo { width: var(--preview-width); border-radius: var(--radius-md); }
+.local-entry[open] summary svg { rotate: 180deg; }
+.local-entry-detail { margin-left: calc(var(--preview-width) + .75rem); padding-bottom: .4rem; }
+
 .why-chapter { background: var(--color-navy-blue); color: var(--color-white); }
 .why-chapter p, .why-chapter dd { color: var(--color-cream); }
 .why-grid { display: grid; align-items: center; gap: clamp(1.75rem, 6vw, 6rem); }
@@ -283,6 +325,8 @@
 }
 
 @media (min-width: 50rem) {
+  .local-intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .local-spread { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
   .quick-panel { grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); }
   .category-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(14.5rem, auto)); }
   .category-shoes { grid-row: 1 / 3; }
@@ -346,6 +390,8 @@
   .trust-detail { --frame-x: var(--motion-distance); --frame-tilt: 3deg; --frame-delay: var(--motion-stagger); }
   .category-photo { transition: scale var(--motion-entrance) var(--motion-arrive); }
   .category-link:focus-visible .category-photo { scale: 1.04; }
+  .local-entry summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
+  .local-entry[open] .local-entry-detail { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
   .referral-terms summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
   .referral-terms[open] ul { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
   .retailer-strip a { transition: background-color var(--motion-fast) var(--motion-ease); }

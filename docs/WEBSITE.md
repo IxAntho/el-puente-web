@@ -155,11 +155,12 @@ The chapter order follows Discovery → Education → Transaction. The hero and 
 
 1. Hero and Quick Request
 2. Category and retailer discovery
-3. Why buy in the U.S.
-4. Opportunity guidance and shopping calendar
-5. Purchasing process, benefits and referrals
-6. About El Puente and shipping information
-7. Final quote action and footer
+3. Immediate-delivery discovery
+4. Why buy in the U.S.
+5. Opportunity guidance and shopping calendar
+6. Purchasing process, benefits and referrals
+7. About El Puente and shipping information
+8. Final quote action and footer
 
 Existing section anchors remain navigable when their topics share a chapter.
 
@@ -170,6 +171,7 @@ Existing section anchors remain navigable when their topics share a chapter.
 | Hero | Immediate value | Request a Product | High |
 | Quick Request | Capture high intent | Continue Request | High |
 | Explore | Create discovery | Explore Products | High |
+| Immediate Delivery | Introduce products that visitors can ask about for delivery in Guatemala | Prepare an availability inquiry | Medium–High |
 | Why U.S. | Explain value | No dominant CTA | Medium |
 | Opportunities | Convert timely relevance | Request a Quote | High |
 | Calendar | Anticipate timing | View Calendar | Medium |
@@ -255,6 +257,10 @@ When relevant show:
 - quote action.
 
 Expired information must not look active.
+
+### Immediate Delivery
+
+Use the campaign photos as product references. Omit historic pricing, quantities and deadlines from the selection. Label availability as pending until the team confirms local stock and delivery options. Use the shared request route to prepare a draft with the selected product and an availability question.
 
 ### Shopping Calendar
 

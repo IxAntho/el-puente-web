@@ -175,6 +175,7 @@ The editorial homepage pairs a centered, white introduction with an overlapping 
 | Introduction | Centered headline, one supporting sentence, two short actions and a Coral collage of real purchases |
 | Quick Request | Light Pink panel with one field and a continuation action |
 | Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
+| Immediate delivery | Coral introduction, one large product photograph and a compact beauty edit with native disclosures. Crop campaign art to the products and show the availability status before the selection. |
 | Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
 | Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
 | Process and benefits | Light Pink process rail, a White benefits panel with authentic order photography, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
@@ -232,7 +233,7 @@ Menu:
 Logo + navigation + Request a Product
 ```
 
-The desktop header keeps the four main waypoints visible. Additional landing anchors are available in the single-level mobile menu and the grouped footer.
+The desktop header keeps the five main waypoints visible. Additional landing anchors are available in the single-level mobile menu and the grouped footer.
 
 ---
 

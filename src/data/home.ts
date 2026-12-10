@@ -1,5 +1,6 @@
 export const navigation = [
   { label: "Explorá", id: "explorar", group: "market", primary: true },
+  { label: "Entrega inmediata", id: "entrega-inmediata", group: "market", primary: true },
   { label: "Oportunidades", id: "oportunidades", group: "market", primary: false },
   { label: "Calendario", id: "calendario", group: "market", primary: false },
   { label: "Cómo funciona", id: "como-funciona", group: "service", primary: true },

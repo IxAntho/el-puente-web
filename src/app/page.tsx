@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Package, Search, Sparkles } from "lucide-react";
+import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
@@ -103,6 +104,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <LocalDelivery quotePath={quotePath} />
 
       <section className="why-chapter section-pad" aria-labelledby="why-title">
         <div className="container-wide why-grid">

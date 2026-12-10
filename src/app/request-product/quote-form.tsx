@@ -21,7 +21,7 @@ function isProductLink(value: string) {
   }
 }
 
-export function QuoteForm({ initialQuery, category }: { initialQuery: string; category?: string }) {
+export function QuoteForm({ initialQuery, category, availability }: { initialQuery: string; category?: string; availability: boolean }) {
   const [fields, setFields] = useState<Fields>({
     description: isProductLink(initialQuery) ? "" : initialQuery,
     link: isProductLink(initialQuery) ? initialQuery : "",
@@ -69,7 +69,9 @@ export function QuoteForm({ initialQuery, category }: { initialQuery: string; ca
     if (nextErrors.link) return link.current?.focus();
     if (nextErrors.quantity) return quantity.current?.focus();
 
-    const lines = ["Hola, El Puente. Quiero solicitar una cotización.", ""];
+    const lines = [availability
+      ? "Hola, El Puente. Quisiera confirmar si este producto está disponible y conocer las opciones de entrega en Guatemala."
+      : "Hola, El Puente. Quiero solicitar una cotización.", ""];
     if (product) lines.push("Producto: " + product);
     if (website) lines.push("Enlace: " + website);
     if (category) lines.push("Categoría: " + category);
@@ -150,15 +152,15 @@ export function QuoteForm({ initialQuery, category }: { initialQuery: string; ca
           />
           {errors.quantity && <p className="field-error" id="quantity-error" role="alert">{errors.quantity}</p>}
         </div>
-        <button className="button" type="submit">Revisá tu solicitud</button>
+        <button className="button" type="submit">{availability ? "Revisá tu consulta" : "Revisá tu solicitud"}</button>
       </form>
 
       {draft && (
         <div className="quote-review">
           <h2 ref={reviewHeading} tabIndex={-1}>Tu borrador está listo</h2>
-          <p>Podés guardarlo para cuando esté habilitado el envío.</p>
+          <p>{availability ? "Copiá el texto para tener lista tu consulta." : "Podés guardarlo para cuando esté habilitado el envío."}</p>
           <div>
-            <label htmlFor="quote-text">Texto de la solicitud</label>
+            <label htmlFor="quote-text">{availability ? "Texto de la consulta" : "Texto de la solicitud"}</label>
             <textarea ref={draftText} id="quote-text" value={draft} rows={7} readOnly />
           </div>
           <div className="quote-actions">
