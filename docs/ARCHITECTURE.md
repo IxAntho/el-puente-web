@@ -87,9 +87,7 @@ src/
 │   │   └── page.tsx
 │   ├── faq/
 │   │   └── page.tsx
-│   ├── policies/
-│   │   └── page.tsx
-│   └── privacy/
+│   └── politicas/
 │       └── page.tsx
 │
 ├── components/
@@ -225,9 +223,7 @@ motion
 z-index
 ```
 
-Brand colors remain semantic tokens until official values are supplied.
-
-Development may use a neutral monochrome fallback. Do not present fallback values as official brand colors.
+Define the official palette from `DESIGN.md` in `src/app/globals.css` and use semantic tokens for recurring color roles.
 
 Avoid arbitrary values when an existing token/utility communicates the same design intent.
 
@@ -262,22 +258,7 @@ Rules:
 
 ## 9. Fonts
 
-Use Montserrat via Next.js font handling.
-
-Approved weights:
-
-```text
-400
-500
-600
-700
-```
-
-Avoid loading unused weights.
-
-Use `display: swap` behavior through the framework font system.
-
-Self-host only if a documented reason emerges.
+Use `next/font/local` to serve the WOFF2 subsets specified in [DESIGN.md](./DESIGN.md#3-typography) with `display: swap`. Preload the Montserrat variable font for the shared site shell and load the single Cormorant Garamond italic weight where the homepage uses it.
 
 ---
 
@@ -419,6 +400,8 @@ type QuoteRequestDraft = {
 ```
 
 Exact business-required fields may be reduced or adjusted before backend activation.
+
+The current frontend keeps service definitions and the stable IDs `clientes`, `casillero`, and `negocios` in `src/data/services.ts`. The shared `/request-product` route accepts the optional `service` parameter. Assisted purchases retain the product fields. Locker and commercial inquiries collect service-specific details and create a draft the customer can copy to the official WhatsApp conversation. Immediate-delivery inquiries retain their own product context.
 
 ---
 
@@ -679,7 +662,7 @@ Apply upload restrictions if reference-image uploads become active.
 
 Collect only information needed for the service.
 
-Do not add tracking or integrations without reflecting them in the privacy page where required.
+Reflect tracking or integrations in the privacy section of `/politicas` where required.
 
 Avoid storing customer data before the business has a defined operational need and handling process.
 

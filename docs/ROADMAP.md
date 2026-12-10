@@ -131,12 +131,12 @@ Locked:
 - premium;
 - editorial;
 - Montserrat;
-- neutral-first;
+- official palette with Coral as a prominent editorial surface;
 - purposeful imagery;
 - restrained motion;
 - no marketplace/SaaS visual language.
 
-Official brand colors/logo imagery remain launch inputs.
+The official palette is defined in `DESIGN.md`. Final logo variants and homepage imagery remain launch inputs.
 
 ### 2.7 Core Component Patterns
 ✅ Complete
@@ -417,7 +417,6 @@ view_box
 These are still needed but should **not** stop Stage 3:
 
 ### Brand
-- official brand color values;
 - final web logo variants;
 - final homepage imagery.
 

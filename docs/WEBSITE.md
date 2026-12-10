@@ -104,8 +104,7 @@ Mobile navigation remains single-level.
 ├── about/
 ├── request-product/
 ├── faq/
-├── policies/
-└── privacy/
+└── politicas/
 ```
 
 Accounts, orders, tracking, favorites, and checkout are future-scope only.
@@ -129,8 +128,8 @@ Accounts, orders, tracking, favorites, and checkout are future-scope only.
 | `/about/` | Positioning and trust | Learn / Request |
 | `/request-product/` | Main conversion form | Request Quote |
 | `/faq/` | Resolve friction | Relevant next action |
-| `/policies/` | Real business rules | Understand conditions |
-| `/privacy/` | Data handling | Understand privacy |
+| `/politicas` | Commercial policies and consumer rights | Understand conditions before confirming a purchase |
+| `/politicas#privacidad-seguridad-y-derechos` | Data handling, support, and consumer rights | Understand privacy and find help |
 
 ---
 
@@ -149,31 +148,21 @@ Accounts, orders, tracking, favorites, and checkout are future-scope only.
 
 The homepage is an orientation and conversion surface, not a full archive.
 
-### Approved Order
+### Homepage Sequence
 
-```text
-Hero
-↓
-Quick Product Request
-↓
-Explore the U.S. Market
-↓
-Why Buy in the United States
-↓
-Current Opportunities
-↓
-Shopping Calendar
-↓
-Current / Next Shipping Box
-↓
-How It Works
-↓
-Learn to Buy Better
-↓
-About El Puente
-↓
-Final Quote Request
-```
+The chapter order follows Discovery → Education → Transaction. The hero and Quick Request give ready-to-buy visitors a direct path.
+
+1. Hero and Quick Request
+2. Service selection
+3. Category and retailer discovery
+4. Immediate-delivery discovery
+5. Why buy in the U.S.
+6. Opportunity guidance and shopping calendar
+7. Assisted purchasing process, benefits and referrals
+8. About El Puente and shipping information
+9. Final quote action and footer
+
+Existing section anchors remain navigable when their topics share a chapter.
 
 ### Architecture
 
@@ -181,13 +170,15 @@ Final Quote Request
 | --- | --- | --- | --- |
 | Hero | Immediate value | Request a Product | High |
 | Quick Request | Capture high intent | Continue Request | High |
+| Services | Help visitors choose who makes the purchase and what El Puente handles | Start a product quote or a service inquiry | High |
 | Explore | Create discovery | Explore Products | High |
+| Immediate Delivery | Introduce products that visitors can ask about for delivery in Guatemala | Prepare an availability inquiry | Medium–High |
 | Why U.S. | Explain value | No dominant CTA | Medium |
 | Opportunities | Convert timely relevance | Request a Quote | High |
 | Calendar | Anticipate timing | View Calendar | Medium |
 | Shipping Box | Show operational timing | State-dependent | High |
 | How It Works | Reduce uncertainty | Request a Product | Medium–High |
-| Learn | Improve decisions | View Guides | Medium |
+| Benefits | Explain quote review, ordering support, delivery coordination and referral rewards | View referral terms | Medium |
 | About | Reinforce trust | Learn About El Puente | Medium |
 | Final Quote | Close the journey | Request a Quote | High |
 
@@ -213,7 +204,11 @@ Must contain:
 - `See How It Works`;
 - relevant visual.
 
-Do not lead with freight, warehouse, box dimensions, or long logistics copy.
+Lead with what visitors could wear, use, or give. Follow with a plain explanation of finding, quoting, and bringing U.S. purchases to Guatemala.
+
+### Services
+
+Keep assisted purchasing as the primary action. Explain each service with four short steps and label which party places the order. Link locker and commercial inquiries to the official WhatsApp conversation. Offer a service-specific draft for shipping and commercial quotes through `/request-product`.
 
 ### Quick Product Request
 
@@ -268,6 +263,10 @@ When relevant show:
 
 Expired information must not look active.
 
+### Immediate Delivery
+
+Use the campaign photos as product references. Omit historic pricing, quantities and deadlines from the selection. Label availability as pending until the team confirms local stock and delivery options. Use the shared request route to prepare a draft with the selected product and an availability question.
+
 ### Shopping Calendar
 
 ```text
@@ -303,18 +302,13 @@ Find Something
 → Receive It
 ```
 
-### Learn
+### Benefits
 
-Content supports real purchase decisions; it is not a generic blog.
+Show what customers can review before confirming a purchase and what El Puente coordinates after confirmation. Display both retail referral rewards up front and place qualification and redemption terms in a native disclosure.
 
 ### About
 
-Answer:
-
-- What is El Puente?
-- What problem does it solve?
-- How is it different from a simple reseller?
-- Why trust the process?
+Explain why a team in Guatemala helps visitors explore the U.S. market and make purchase decisions with confidence. Show the work behind the service and give visitors a way to discover more or get in touch.
 
 ### Final Quote
 
@@ -565,7 +559,10 @@ All timing must reflect real operations.
 Only answer real operational questions.
 
 ### Policies
-Potential areas:
+
+Link to `/politicas` from the homepage confidence section, navigation, and global footer. Group the owner-supplied policies into anchored categories with native accordions. Keep official WhatsApp support and the DIACO resource visible. Quote confirmations, delivery terms, and remedies belong in the policy copy.
+
+The page covers:
 
 - quote validity;
 - payment;
@@ -587,6 +584,8 @@ Explain:
 - how it is used;
 - contact method for privacy questions;
 - relevant third parties.
+
+Before production, verify how the business and its providers use and share personal information, how staff handle corrections and promotional opt-outs, and how official channels safeguard credentials. Confirm current activation and eligibility for the referral program before making any active offer. Show an update date after formal approval.
 
 Technical implementation belongs in `ARCHITECTURE.md`.
 
@@ -664,10 +663,9 @@ Confirm completion, next step, and expected follow-up.
 
 | Group | Links |
 | --- | --- |
-| Explore | Explore, Opportunities, Shopping Calendar, Guides |
-| El Puente | How It Works, Shipping Boxes, About, FAQ |
-| Support / Legal | Policies, Privacy, Contact |
-| Primary | Request a Product |
+| Explore | Explore, Immediate Delivery, Opportunities, Shopping Calendar |
+| El Puente | Services, How It Works, Benefits, Shipping, About, Request a Product, Commercial Policies |
+| Social and contact | Instagram, Facebook, WhatsApp |
 
 Do not turn the footer into a complete sitemap.
 
@@ -696,6 +694,8 @@ Social Post
 ```
 
 WhatsApp remains an important follow-up channel but should not be the only structured intake path.
+
+Show Instagram for discoveries, Facebook for brand updates, and WhatsApp for direct questions and quotes. The About section and global footer use the official destinations in `src/data/brand.ts`.
 
 ```text
 Website Request
@@ -789,7 +789,7 @@ No requirement for:
 | Discovery → Education → Transaction | Approved |
 | Mobile is UX baseline | Approved |
 | Curated content replaces catalog mirroring | Approved |
-| Homepage order is fixed | Approved |
+| Homepage groups related topics into editorial chapters with existing anchors | Approved |
 | Quick Request is one lightweight input | Approved |
 | Quick Request uses `Continue Request` | Approved |
 | Known context persists into request | Approved |

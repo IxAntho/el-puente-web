@@ -13,10 +13,10 @@
 
 El Puente Web should feel:
 
-- minimalist;
-- premium;
+- youthful and expressive;
+- premium and approachable;
 - editorial;
-- professional;
+- clear and purposeful;
 - clear;
 - trustworthy;
 - approachable.
@@ -55,85 +55,49 @@ Do not use a card simply because content needs a container.
 
 ## 3. Typography
 
-Primary family:
+**Montserrat** is the brand foundation. Use Regular (400) for reading, Medium (500) for supporting labels, Semibold (600) for section and card headings, links, and form labels, and Bold (700) for page titles and primary actions.
 
-> **Montserrat**
-
-Approved weights:
-
-```text
-400 Regular
-500 Medium
-600 SemiBold
-700 Bold
-```
-
-Use thin weights only for large decorative/display text when readability remains strong.
+**Cormorant Garamond Semibold Italic** gives the homepage a conversational, editorial voice. Pair it with Montserrat in short highlights within the hero and chapter headlines. Keep body copy, controls, and the rest of the interface in Montserrat.
 
 ### Type Scale
 
-| Role | Mobile | Desktop |
+| Role | Approximate size at the default root size | Line height |
 | --- | ---: | ---: |
-| Display XL | 42–48 | 64–72 |
-| Display L | 36–42 | 48–56 |
-| H1 | 32–38 | 40–48 |
-| H2 | 26–30 | 32–36 |
-| H3 | 22–24 | 24–28 |
-| H4 | 18–20 | 20–22 |
-| Body Large | 18–20 | 18–20 |
-| Body | 16–18 | 16–18 |
-| Small | 14 | 14 |
-| Label | 12–14 | 12–14 |
+| Homepage display | 39–89 px | 0.98 |
+| Homepage chapter heading | 39–76 px | 1 |
+| Homepage editorial emphasis | 1.09–1.13× its heading size | Inherits the heading rhythm |
+| Page title | 36–60 px | 1.04 |
+| Section heading | 29–38 px | 1.16 |
+| Panel and compact heading | 21–30 px | 1.16 |
+| Subheading | 19 px | 1.3 |
+| Body and lead | 16 px and 17–19 px | 1.65 |
+| Supporting labels and captions | 13–14 px | 1.45–1.65 |
 
-Line-height guidance:
+Define shared type tokens in `src/app/globals.css` and the homepage display scale in `src/app/home.css`. Give display text and headings modest negative tracking. Set introductory labels in sentence case with light positive tracking, and let headings wrap naturally across screen sizes.
 
-```text
-Display 1.0–1.1
-Headings 1.1–1.25
-Body 1.5–1.7
-```
-
-Long-form reading width: approximately 55–75 characters per line.
+Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. Preload Montserrat for the shared site shell. Cormorant loads where the homepage uses it. Keep precomposed and combining Spanish accents, ñ, ü, and opening question and exclamation marks in both subsets.
 
 ---
 
 ## 4. Color
 
-Official El Puente brand colors remain a **brand input**.
+| Official color | Hex | CSS token | Website use |
+| --- | --- | --- | --- |
+| Cream | `#FCF1E5` | `--color-cream` | Discovery, calendar, form surfaces and supporting text on Navy Blue |
+| Navy Blue | `#1D2E48` | `--color-navy-blue` | Primary text, primary buttons, buying advice chapter and footer |
+| Peach | `#EE9879` | `--color-peach` | Lead discovery card, opportunity panel and shipping photo frame |
+| Slate Blue | `#4C6A92` | `--color-slate-blue` | Secondary text, interactive borders, focus rings on light surfaces and primary button hover |
+| White | `#FFFFFF` | `--color-white` | Navigation, cards, form surfaces and primary text on Navy Blue |
+| Coral | `#E87966` | `--color-coral` | Hero photo stage, full-bleed closing and the base for the darker validation tone |
+| Light Pink | `#F2C9D7` | `--color-light-pink` | Quick Request, beauty card and purchase process chapter |
+| Dusty Pink | `#E8A6B8` | `--color-dusty-pink` | Optional warm accent for future supporting surfaces |
+| Burnt Orange | `#D2691E` | `--color-burnt-orange` | Quote form notice border |
 
-Do not invent permanent brand hex values.
+Define palette values in `src/app/globals.css`. Map them to semantic tokens for recurring roles such as backgrounds, text, borders, buttons, focus and validation. Tints and interaction states can blend official colors.
 
-Until official values are supplied, implementation should use a development-safe monochrome/neutral baseline and semantic tokens.
+Let White and Cream provide breathing room between colored chapters. Use large Coral surfaces for the photographic introduction and closing action, with Navy Blue and Light Pink defining the education chapters. Limit each component to a small set of accents. Pair Navy Blue text with Peach, Coral and the pinks. Use Burnt Orange for accents such as the notice border. Pair Slate Blue text with Cream or White.
 
-Required semantic roles:
-
-```text
-background
-surface
-surface-muted
-text
-text-muted
-text-inverse
-border
-border-strong
-brand
-brand-hover
-brand-active
-brand-contrast
-success
-warning
-danger
-info
-focus
-```
-
-Rules:
-
-- neutral surfaces carry most of the interface;
-- brand color is used intentionally;
-- warning/danger colors carry real semantic meaning;
-- status must never depend on color alone;
-- official palette must pass WCAG 2.2 AA before launch.
+Target WCAG 2.2 AA. Use at least 4.5:1 for normal text and 3:1 for large text and essential control boundaries. Use White focus indicators on Navy Blue surfaces. Give success, warning, danger and info states semantic roles and pair status colors with visible labels or messages.
 
 ---
 
@@ -204,57 +168,24 @@ Do not use oversized rounded containers everywhere.
 
 ## 7. Responsive Homepage Composition
 
-### Mobile
+The editorial homepage pairs a centered, white introduction with an overlapping photographic stage and a direct quote action. The published Outcrowd reference still informed the headline proportions, whitespace and use of layered color panels. The remaining chapter compositions are specific to El Puente.
 
-Approved order:
-
-```text
-Header
-Hero
-Quick Product Request
-Explore
-Why Buy in the U.S.
-Current Opportunities
-Shopping Calendar
-Shipping Box
-How It Works
-Learn
-About
-Final Quote
-Footer
-```
-
-Rules:
-
-- one primary content column;
-- no essential horizontal swipe;
-- CTA hierarchy remains visible;
-- forms remain single-column;
-- no hover dependency.
-
-### Desktop
-
-Preserve the same information order.
-
-Use width to improve composition, not add more content.
-
-Recommended patterns:
-
-| Section | Desktop Composition |
+| Chapter | Composition |
 | --- | --- |
-| Hero | 5/7 or 6/6 text + visual |
-| Quick Request | Compact horizontal input + CTA |
-| Explore | 3–4 curated entries |
-| Why U.S. | Narrative + structured list |
-| Opportunities | Featured 2/3 + secondary 1/3 |
-| Calendar | Context + vertical/event timeline |
-| Shipping Box | Wide contained operational surface |
-| How It Works | 5-step horizontal sequence when readable |
-| Guides | Featured + secondary |
-| About | Image + text split |
-| Final Quote | Centered focused closing |
+| Introduction | Centered headline, a short service explanation, two actions, and a Coral collage showing style, self-care, and everyday use through real purchase photos |
+| Quick Request | Light Pink panel with one field and a continuation action |
+| Services | Full-width Coral panel for assisted purchases, with Cream and Navy Blue treatments for independent shopping and commercial sourcing. Let each photograph keep its original proportions and use native disclosures for the steps. |
+| Discovery | One lead photo card, two supporting cards and a strip of retailer links for browsing |
+| Immediate delivery | Coral introduction and a product carousel with a Cream editorial panel and warm photo frames. Keep the availability notice above the selection and preserve the product-only crops from campaign art. Use thumbnail links, previous and next buttons, and native swipe and scroll snapping. Smooth adjacent movement follows the reduced-motion preference. |
+| Buying advice | Full-width Navy Blue chapter with a headline and a ruled list |
+| Opportunities and calendar | One asymmetric seasonal spread with a selectable local photograph and a buying tip. Technology guidance and the quote action follow the spread. |
+| Process and benefits | Light Pink process rail, a White confidence panel with authentic order photography and a link to the policies, and a Coral referral panel with both rewards visible. Native disclosure keeps the qualifying terms within reach. |
+| About and shipping | A brand story beside two full-frame worktable and packing photos, followed by labeled social channels and shipping status. The tablet in `worktable.webp` shows an empty sheet. |
+| Closing and footer | Full-bleed Coral quote action followed by a shared Navy Blue footer with grouped navigation, contact and copyright |
 
-Desktop must not simply stretch mobile cards.
+At narrow widths, keep the chapters in a single reading column. Desktop gives the discovery grid asymmetric proportions and uses a horizontal step rail. Keep typography and focus readable at every breakpoint.
+
+On `/politicas`, use a Coral introduction with a visible contact action. Give readers a jump list of categories and native disclosure controls for each policy. On wider screens the category list sits alongside the policy text.
 
 ---
 
@@ -305,7 +236,7 @@ Menu:
 Logo + navigation + Request a Product
 ```
 
-Avoid mega menus for the MVP.
+The desktop header includes Services and the main discovery and trust waypoints. Additional landing anchors are available in the single-level mobile menu and the grouped footer.
 
 ---
 
@@ -514,6 +445,8 @@ Use consistent crops within repeated content.
 
 Do not apply misleading product edits.
 
+The landing uses the supplied open box, full box and personal care photos as editorial evidence. Reuse local product and seasonal images, publish sized WebP derivatives, and keep their originals in the asset library. Keep captions outside the photos so the products and text stay legible.
+
 ### Text Over Images
 
 Avoid placing essential text over busy imagery.
@@ -597,29 +530,16 @@ public/icons/custom/
 
 ## 20. Motion
 
-Motion should communicate:
+| Pattern | Behavior |
+| --- | --- |
+| Links | Draw a low coral arch from left to right in 240 ms on navigation, footer and secondary actions. Keep editorial links underlined at rest. Nudge directional icons toward their destination and use a darker stroke on Peach. Keyboard focus displays the same cue alongside an independent focus outline. |
+| Controls | Give primary buttons 150 ms feedback with a 1 px lift and press. Open the native mobile disclosure over the page in 240 ms and rotate the menu icon into its new state. The referral chevron turns as the native disclosure opens. |
+| Entrances | Settle the italic hero line and photographs over 420 ms. Lead with the center photo and use 50 ms offsets for its neighbors. A shared Intersection Observer starts selected chapter entrances near the viewport edge. Discovery cards and process steps stagger where they share a row. The process rail draws in the reading direction. |
+| Photography | Settle the shipping photos in sequence. Zoom discovery photos to 104% inside their frame on pointer hover or keyboard focus. Give a newly selected seasonal photo a small settle inside its fixed frame. |
 
-- state;
-- feedback;
-- navigation;
-- continuity.
+Define durations, distances and easing in `src/app/globals.css`. Use a quick settling curve for arrivals and a softer curve for state changes. Keep text legible throughout and move frames, icons and strokes within their existing layout. Animations play once per scroll target. Touch users can access all controls and content directly.
 
-Suggested durations:
-
-```text
-fast: 120–180ms
-normal: 180–280ms
-slow: 280–400ms
-```
-
-Avoid:
-
-- continuous decorative motion;
-- excessive parallax;
-- auto-playing distractions;
-- animation required to understand content.
-
-Respect `prefers-reduced-motion`.
+Honor `prefers-reduced-motion` with instant section navigation and state changes. Keep focus indicators, link decoration and selected states visible. If JavaScript or Intersection Observer is unavailable, keep all homepage content in its normal position. Native links, season selection and disclosures remain usable.
 
 ---
 
@@ -711,7 +631,7 @@ public/
     └── el-puente/
 ```
 
-Fonts should not be stored locally unless the project explicitly chooses self-hosting.
+Source fonts and their OFL licenses live in `public/brand/fonts/`. The optimized subsets served by Next.js live in `src/app/fonts/`.
 
 ---
 
@@ -719,11 +639,8 @@ Fonts should not be stored locally unless the project explicitly chooses self-ho
 
 These do **not** block frontend structure:
 
-- official color values;
 - final logo files/variants;
 - final homepage imagery.
-
-Implementation should use neutral development fallbacks until supplied.
 
 They **must** be resolved before final visual QA/launch.
 
@@ -808,11 +725,12 @@ Avoid:
 | Decision | Status |
 | --- | --- |
 | Montserrat primary typeface | Approved |
-| Weights 400/500/600/700 | Approved |
+| Montserrat weights 400/500/600/700 | Approved |
+| Cormorant Garamond Semibold Italic for homepage display emphasis | Approved |
 | Minimalist premium editorial direction | Approved |
 | Mobile-first | Approved |
 | WCAG 2.2 AA target | Approved |
-| Neutral development palette until official colors | Approved |
+| Official El Puente palette in section 4 | Approved |
 | 1280px max container | Approved |
 | Spacing scale defined above | Approved |
 | Button/control sizing defined above | Approved |
@@ -823,7 +741,7 @@ Avoid:
 | Core component patterns | Approved |
 | Form-state requirements | Approved |
 | Code-first design refinement; Stitch optional | Approved |
-| Official brand colors/logo imagery | Required before final launch QA |
+| Final logo variants and homepage imagery | Required before final launch QA |
 
 ---
 

@@ -24,7 +24,17 @@ Its value extends beyond transportation. El Puente helps customers:
 
 Positioning:
 
-> **El Puente is the interface between the Guatemalan consumer and the U.S. market.**
+> **Comprá mejor. Comprá en Estados Unidos.**
+
+El Puente connects consumers, independent shoppers, and businesses in Guatemala with the U.S. market through three complementary services.
+
+| Service | Customer outcome |
+| --- | --- |
+| Clientes · Compramos por vos | Choose a product and review a personalized quote. El Puente handles the purchase and import after confirmation. |
+| Casillero · Tu casillero | Shop independently at U.S. retailers. El Puente provides instructions and handles receipt, consolidation, and import. |
+| Negocios · El Puente para Negocios | Explore U.S. sourcing with a proposal tailored to the products and import needs of the business. |
+
+Assisted purchasing remains the primary consumer conversion path. Immediate delivery is a purchasing opportunity, and referrals are a customer benefit.
 
 El Puente is not a traditional reseller with a limited owned catalog.
 
