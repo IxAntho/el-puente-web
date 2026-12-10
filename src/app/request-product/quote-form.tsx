@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { whatsAppHref } from "../../data/brand";
+import type { ServiceInquiry } from "../../data/services";
 
 type Fields = {
   description: string;
@@ -21,10 +23,12 @@ function isProductLink(value: string) {
   }
 }
 
-export function QuoteForm({ initialQuery, category, availability }: { initialQuery: string; category?: string; availability: boolean }) {
+export function QuoteForm({ initialQuery, category, availability, inquiry }: { initialQuery: string; category?: string; availability: boolean; inquiry?: ServiceInquiry }) {
+  const isInquiry = availability || Boolean(inquiry);
+  const startsWithLink = !inquiry && isProductLink(initialQuery);
   const [fields, setFields] = useState<Fields>({
-    description: isProductLink(initialQuery) ? "" : initialQuery,
-    link: isProductLink(initialQuery) ? initialQuery : "",
+    description: startsWithLink ? "" : initialQuery,
+    link: startsWithLink ? initialQuery : "",
     variant: "",
     quantity: "1",
   });
@@ -60,23 +64,24 @@ export function QuoteForm({ initialQuery, category, availability }: { initialQue
     const units = Number(fields.quantity);
     const nextErrors: Errors = {};
 
-    if (!product && !website) nextErrors.description = "Escribí el nombre del producto o agregá su enlace.";
+    if (!product && !website) nextErrors.description = inquiry ? "Escribí qué necesitás para que podamos revisar tu consulta." : "Escribí el nombre del producto o agregá su enlace.";
     if (website && !isProductLink(website)) nextErrors.link = "Ingresá un enlace válido que empiece con https:// o http://.";
-    if (!Number.isInteger(units) || units < 1 || units > 999) nextErrors.quantity = "Ingresá una cantidad entera entre 1 y 999.";
+    if (!inquiry && (!Number.isInteger(units) || units < 1 || units > 999)) nextErrors.quantity = "Ingresá una cantidad entera entre 1 y 999.";
     setErrors(nextErrors);
 
     if (nextErrors.description) return description.current?.focus();
     if (nextErrors.link) return link.current?.focus();
     if (nextErrors.quantity) return quantity.current?.focus();
 
-    const lines = [availability
+    const intro = inquiry?.draftIntro ?? (availability
       ? "Hola, El Puente. Quisiera confirmar si este producto está disponible y conocer las opciones de entrega en Guatemala."
-      : "Hola, El Puente. Quiero solicitar una cotización.", ""];
-    if (product) lines.push("Producto: " + product);
+      : "Hola, El Puente. Quiero solicitar una cotización.");
+    const lines = [intro, ""];
+    if (product) lines.push((inquiry ? "Detalles: " : "Producto: ") + product);
     if (website) lines.push("Enlace: " + website);
     if (category) lines.push("Categoría: " + category);
     if (variant) lines.push("Variante: " + variant);
-    lines.push("Cantidad: " + units);
+    if (!inquiry) lines.push("Cantidad: " + units);
     setStatus("");
     setDraft(lines.join("\n"));
   }
@@ -104,7 +109,7 @@ export function QuoteForm({ initialQuery, category, availability }: { initialQue
         aria-describedby="quote-note"
       >
         <div>
-          <label htmlFor="product-description">Nombre o descripción</label>
+          <label htmlFor="product-description">{inquiry?.fieldLabel ?? "Nombre o descripción"}</label>
           <textarea
             ref={description}
             id="product-description"
@@ -117,54 +122,61 @@ export function QuoteForm({ initialQuery, category, availability }: { initialQue
           />
           {errors.description && <p className="field-error" id="description-error" role="alert">{errors.description}</p>}
         </div>
-        <div>
-          <label htmlFor="product-link">Enlace del producto <span>(si lo tenés)</span></label>
-          <input
-            ref={link}
-            id="product-link"
-            type="url"
-            maxLength={1000}
-            value={fields.link}
-            onChange={(event) => updateField("link", event.target.value)}
-            aria-invalid={Boolean(errors.link)}
-            aria-describedby={errors.link ? "link-error" : undefined}
-          />
-          {errors.link && <p className="field-error" id="link-error" role="alert">{errors.link}</p>}
-        </div>
-        <div>
-          <label htmlFor="variant">Talla, color o modelo <span>(opcional)</span></label>
-          <input id="variant" maxLength={160} value={fields.variant} onChange={(event) => updateField("variant", event.target.value)} />
-        </div>
-        <div>
-          <label htmlFor="quantity">Cantidad</label>
-          <input
-            ref={quantity}
-            id="quantity"
-            type="number"
-            min={1}
-            max={999}
-            inputMode="numeric"
-            required
-            value={fields.quantity}
-            onChange={(event) => updateField("quantity", event.target.value)}
-            aria-invalid={Boolean(errors.quantity)}
-            aria-describedby={errors.quantity ? "quantity-error" : undefined}
-          />
-          {errors.quantity && <p className="field-error" id="quantity-error" role="alert">{errors.quantity}</p>}
-        </div>
-        <button className="button" type="submit">{availability ? "Revisá tu consulta" : "Revisá tu solicitud"}</button>
+        {!inquiry && (
+          <>
+            <div>
+              <label htmlFor="product-link">Enlace del producto <span>(si lo tenés)</span></label>
+              <input
+                ref={link}
+                id="product-link"
+                type="url"
+                maxLength={1000}
+                value={fields.link}
+                onChange={(event) => updateField("link", event.target.value)}
+                aria-invalid={Boolean(errors.link)}
+                aria-describedby={errors.link ? "link-error" : undefined}
+              />
+              {errors.link && <p className="field-error" id="link-error" role="alert">{errors.link}</p>}
+            </div>
+            <div>
+              <label htmlFor="variant">Talla, color o modelo <span>(opcional)</span></label>
+              <input id="variant" maxLength={160} value={fields.variant} onChange={(event) => updateField("variant", event.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="quantity">Cantidad</label>
+              <input
+                ref={quantity}
+                id="quantity"
+                type="number"
+                min={1}
+                max={999}
+                inputMode="numeric"
+                required
+                value={fields.quantity}
+                onChange={(event) => updateField("quantity", event.target.value)}
+                aria-invalid={Boolean(errors.quantity)}
+                aria-describedby={errors.quantity ? "quantity-error" : undefined}
+              />
+              {errors.quantity && <p className="field-error" id="quantity-error" role="alert">{errors.quantity}</p>}
+            </div>
+          </>
+        )}
+        <button className="button" type="submit">{isInquiry ? "Revisá tu consulta" : "Revisá tu solicitud"}</button>
       </form>
 
       {draft && (
         <div className="quote-review">
           <h2 ref={reviewHeading} tabIndex={-1}>Tu borrador está listo</h2>
-          <p>{availability ? "Copiá el texto para tener lista tu consulta." : "Podés guardarlo para cuando esté habilitado el envío."}</p>
+          <p>Copiá el borrador y pegalo en WhatsApp para enviarlo a El Puente.</p>
           <div>
-            <label htmlFor="quote-text">{availability ? "Texto de la consulta" : "Texto de la solicitud"}</label>
+            <label htmlFor="quote-text">{isInquiry ? "Texto de la consulta" : "Texto de la solicitud"}</label>
             <textarea ref={draftText} id="quote-text" value={draft} rows={7} readOnly />
           </div>
           <div className="quote-actions">
             <button className="button" type="button" onClick={copyDraft}>Copiá el borrador</button>
+            <a className="text-link" href={whatsAppHref} target="_blank" rel="noopener noreferrer">
+              <span className="bridge-label">Abrí WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
+            </a>
             <button className="text-link" type="button" onClick={() => {
               editing.current = true;
               setDraft("");

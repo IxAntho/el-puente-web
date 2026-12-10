@@ -15,7 +15,7 @@ export function SiteFooter() {
               <Image src="/images/homepage/el-puente-mark.webp" alt="" width={48} height={48} />
               <span>El Puente</span>
             </Link>
-            <p>Desde Guate, te acercamos a lo que te gusta de Estados Unidos.</p>
+            <p>Desde Guate, te acercamos al mercado de Estados Unidos con compras asistidas, casillero y soluciones para tu negocio.</p>
           </div>
           <nav className="footer-nav" aria-label="Enlaces de pie de página">
             <div>

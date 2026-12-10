@@ -154,13 +154,14 @@ The homepage is an orientation and conversion surface, not a full archive.
 The chapter order follows Discovery → Education → Transaction. The hero and Quick Request give ready-to-buy visitors a direct path.
 
 1. Hero and Quick Request
-2. Category and retailer discovery
-3. Immediate-delivery discovery
-4. Why buy in the U.S.
-5. Opportunity guidance and shopping calendar
-6. Purchasing process, benefits and referrals
-7. About El Puente and shipping information
-8. Final quote action and footer
+2. Service selection
+3. Category and retailer discovery
+4. Immediate-delivery discovery
+5. Why buy in the U.S.
+6. Opportunity guidance and shopping calendar
+7. Assisted purchasing process, benefits and referrals
+8. About El Puente and shipping information
+9. Final quote action and footer
 
 Existing section anchors remain navigable when their topics share a chapter.
 
@@ -170,6 +171,7 @@ Existing section anchors remain navigable when their topics share a chapter.
 | --- | --- | --- | --- |
 | Hero | Immediate value | Request a Product | High |
 | Quick Request | Capture high intent | Continue Request | High |
+| Services | Help visitors choose who makes the purchase and what El Puente handles | Start a product quote or a service inquiry | High |
 | Explore | Create discovery | Explore Products | High |
 | Immediate Delivery | Introduce products that visitors can ask about for delivery in Guatemala | Prepare an availability inquiry | Medium–High |
 | Why U.S. | Explain value | No dominant CTA | Medium |
@@ -204,6 +206,10 @@ Must contain:
 - relevant visual.
 
 Lead with what visitors could wear, use, or give. Follow with a plain explanation of finding, quoting, and bringing U.S. purchases to Guatemala.
+
+### Services
+
+Keep assisted purchasing as the primary action. Explain each service with four short steps and label which party places the order. Link locker and commercial inquiries to the official WhatsApp conversation. Offer a service-specific draft for shipping and commercial quotes through `/request-product`.
 
 ### Quick Product Request
 
@@ -654,7 +660,7 @@ Confirm completion, next step, and expected follow-up.
 | Group | Links |
 | --- | --- |
 | Explore | Explore, Immediate Delivery, Opportunities, Shopping Calendar |
-| El Puente | How It Works, Benefits, Shipping, About, Request a Product |
+| El Puente | Services, How It Works, Benefits, Shipping, About, Request a Product |
 | Social and contact | Instagram, Facebook, WhatsApp |
 
 Do not turn the footer into a complete sitemap.

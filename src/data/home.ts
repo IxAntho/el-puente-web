@@ -1,4 +1,5 @@
 export const navigation = [
+  { label: "Servicios", id: "servicios", group: "service", primary: true },
   { label: "Explorá", id: "explorar", group: "market", primary: true },
   { label: "Entrega inmediata", id: "entrega-inmediata", group: "market", primary: true },
   { label: "Oportunidades", id: "oportunidades", group: "market", primary: false },
@@ -6,7 +7,7 @@ export const navigation = [
   { label: "Cómo funciona", id: "como-funciona", group: "service", primary: true },
   { label: "Beneficios", id: "beneficios", group: "service", primary: true },
   { label: "Envíos", id: "envios", group: "service", primary: false },
-  { label: "Sobre El Puente", id: "nosotros", group: "service", primary: true },
+  { label: "Sobre El Puente", id: "nosotros", group: "service", primary: false },
 ] as const;
 
 export const categories = [

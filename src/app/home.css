@@ -105,6 +105,35 @@
 .search-field input { width: 100%; min-height: 3rem; outline: none; color: var(--text); }
 .search-field input::placeholder { color: var(--text-muted); opacity: 1; }
 
+.services { background: var(--surface); }
+.services-heading { display: grid; align-items: end; gap: .9rem 2rem; }
+.services-heading .lead { max-width: 38ch; margin: 0; }
+.service-waypoints { display: flex; flex-wrap: wrap; gap: .15rem 1.4rem; margin-block: 1.1rem 1.25rem; }
+.service-spread { display: grid; align-items: start; gap: clamp(1rem, 2.4vw, 1.6rem); }
+.service-card { display: grid; min-width: 0; overflow: hidden; border-radius: var(--chapter-radius); background: var(--background); }
+.service-card-copy { padding: clamp(1.15rem, 3.55vw, 3rem); }
+.service-card h3 { font-size: clamp(2rem, 3.6vw, 3.55rem); line-height: 1.05; letter-spacing: var(--tracking-heading); }
+.service-card h3 em { display: block; font-size: 1.13em; }
+.service-card .eyebrow { margin-bottom: .6rem; color: inherit; }
+.service-description { max-width: 49ch; margin-top: .85rem; color: inherit; }
+.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-top: 1rem; }
+.service-actions .button { gap: .45rem; }
+.service-actions .button svg { flex: none; }
+.service-photo { position: relative; overflow: hidden; aspect-ratio: 1.75; }
+.service-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.service-steps { margin-top: .7rem; border-top: 1px solid var(--service-line, var(--border)); }
+.service-steps summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; gap: .6rem; font-size: var(--font-size-small); font-weight: var(--weight-semibold); }
+.service-steps summary svg { flex: none; }
+.service-steps[open] summary svg { rotate: 180deg; }
+.service-steps ol { display: grid; gap: .35rem; padding: .3rem 0 .15rem 1.3rem; list-style: decimal; }
+.service-clientes { background: var(--color-coral); --focus: var(--text); --bridge-color: var(--text); --service-line: color-mix(in srgb, var(--text) 42%, transparent); }
+.service-clientes .service-photo img { object-position: center 53%; }
+.service-casillero .service-photo { margin: 0 clamp(1.15rem, 3.55vw, 3rem) clamp(1.15rem, 3.55vw, 3rem); border-radius: var(--photo-radius); }
+.service-negocios { background: var(--color-navy-blue); color: var(--color-white); --focus: var(--color-white); --service-line: color-mix(in srgb, var(--color-cream) 48%, transparent); }
+.service-negocios .service-photo { aspect-ratio: 2.18; }
+.service-negocios .text-link { color: inherit; }
+.service-negocios .button { --brand: var(--color-peach); --brand-hover: var(--color-coral); --brand-active: var(--color-dusty-pink); --brand-contrast: var(--text); }
+
 .discovery { background: var(--color-cream); }
 .discovery-heading { display: grid; align-items: end; gap: .95rem 2rem; }
 .discovery-heading .lead { max-width: 39ch; margin: 0; }
@@ -325,11 +354,16 @@
 
 @media (min-width: 43rem) {
   .quick-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .services-heading { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
   .discovery-heading, .why-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
   .retailer-strip { grid-template-columns: minmax(0, .55fr) 1.45fr; align-items: center; }
 }
 
 @media (min-width: 50rem) {
+  .service-spread { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .service-clientes { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  .service-clientes .service-photo { aspect-ratio: auto; min-height: 100%; }
+  .service-negocios .service-photo { grid-row: 1; }
   .about-social .social-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .local-intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
   .local-spread { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
@@ -400,6 +434,8 @@
   .local-entry[open] .local-entry-detail { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
   .referral-terms summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
   .referral-terms[open] ul { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
+  .service-steps summary svg { transition: rotate var(--motion-standard) var(--motion-arrive); }
+  .service-steps[open] ol { animation: motion-detail var(--motion-standard) var(--motion-arrive); }
   .retailer-strip a { transition: background-color var(--motion-fast) var(--motion-ease); }
   .season-choice span { transition: translate var(--motion-fast) var(--motion-ease); }
   .season-choice:active span { translate: 0 var(--motion-press); }

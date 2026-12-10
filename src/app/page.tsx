@@ -5,6 +5,7 @@ import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
+import { Services } from "../components/services";
 import { SocialLinks } from "../components/social-links";
 import { categories, process, retailers } from "../data/home";
 import "./home.css";
@@ -17,13 +18,13 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container-wide">
           <div className="hero-copy">
-            <p className="eyebrow">Compras asistidas desde Guatemala</p>
-            <h1 id="hero-title">Eso que te encanta, <em>más cerca.</em></h1>
-            <p className="lead">Algo para estrenar, un regalo o un gusto de todos los días. Te ayudamos a encontrarlo en Estados Unidos, cotizarlo y traerlo a Guatemala.</p>
+            <p className="eyebrow">El Puente · Desde Guate</p>
+            <h1 id="hero-title">Comprá mejor. <em>Comprá en Estados Unidos.</em></h1>
+            <p className="lead">Algo para estrenar, un regalo o nuevas ideas para tu negocio. Compramos por vos, recibimos tus compras con casillero o te ayudamos a abastecerte en Estados Unidos.</p>
             <div className="hero-actions">
               <Link href={quotePath} className="button">Cotizá un producto</Link>
-              <a href="#como-funciona" className="text-link">
-                <span className="bridge-label">Mirá cómo funciona</span><ArrowDown size={16} className="link-arrow link-arrow-down" aria-hidden="true" />
+              <a href="#servicios" className="text-link">
+                <span className="bridge-label">Conocé los servicios</span><ArrowDown size={16} className="link-arrow link-arrow-down" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -61,6 +62,8 @@ export default function HomePage() {
           </section>
         </div>
       </section>
+
+      <Services quotePath={quotePath} />
 
       <section id="explorar" className="discovery section-pad" aria-labelledby="explore-title">
         <div className="container-wide">
@@ -151,7 +154,7 @@ export default function HomePage() {
       <div className="learning">
         <section id="como-funciona" className="container-wide section-pad process-section" aria-labelledby="process-title">
           <div className="chapter-heading" data-scroll-reveal>
-            <p className="eyebrow">Cómo funciona</p>
+            <p className="eyebrow">Cómo funciona · Compramos por vos</p>
             <h2 id="process-title">De la búsqueda <em>a la entrega.</em></h2>
           </div>
           <ol className="process-list" role="list">
@@ -175,12 +178,12 @@ export default function HomePage() {
                 <p className="eyebrow">Sobre El Puente</p>
                 <h2 id="about-title">Tu curiosidad <em>nos conecta.</em></h2>
                 <p className="lead">El Puente nació para acercarte lo que podés descubrir en Estados Unidos. Desde un regalo muy pensado hasta algo para ese pasatiempo que querés probar.</p>
-                <p>Somos un equipo de Guate. Te ayudamos a comparar opciones y entender el costo para que decidás con confianza. Si querés avanzar, coordinamos la compra y la importación.</p>
+                <p>Somos un equipo de Guate. Podés contar con nosotros para que compremos por vos, recibamos tus pedidos con casillero o exploremos cómo abastecer tu negocio.</p>
               </div>
 
               <figure className="trust-visual" data-scroll-reveal="photos">
                 <Image className="trust-work" src="/images/homepage/working-full.webp" alt="Mesa de trabajo de El Puente con una tableta, etiquetas y artículos listos para empacar" width={1672} height={941} sizes="(min-width: 1344px) 560px, (min-width: 960px) 42vw, 85vw" />
-                <Image className="trust-detail" src="/images/products/IMG-open-box3.jpg" alt="Caja abierta con artículos y paquetes de tiendas de Estados Unidos" width={2252} height={2673} sizes="(min-width: 1344px) 165px, (min-width: 960px) 13vw, 26vw" />
+                <Image className="trust-detail" src="/images/homepage/open-box-detail.webp" alt="Detalle de artículos protegidos dentro de una caja" width={720} height={423} sizes="(min-width: 1344px) 165px, (min-width: 960px) 13vw, 26vw" />
                 <figcaption>Así se ve la mesa de El Puente cuando preparamos pedidos.</figcaption>
               </figure>
             </div>

@@ -10,7 +10,7 @@ const benefits = [
   {
     icon: PackageCheck,
     title: "Tené a alguien de tu lado",
-    detail: "Cuando confirmás, coordinamos la compra y la importación. Si tenés dudas sobre tu pedido, podés consultarnos.",
+    detail: "Si compramos por vos, coordinamos el pedido y la importación. Si comprás por tu cuenta, te orientamos para recibir tu compra con casillero.",
   },
   {
     icon: MapPin,
@@ -52,21 +52,21 @@ export function PurchaseBenefits() {
         <div className="referral-intro" data-scroll-reveal>
           <p className="eyebrow">Programa de referidos</p>
           <h3 id="referral-title">Compartí <em>El Puente.</em></h3>
-          <p>Recomendale El Puente a un amigo. Si su primera compra cumple las condiciones, los dos reciben un beneficio.</p>
+          <p>Recomendale El Puente a un amigo. Consultá si el programa está activo y qué condiciones aplican para usar los beneficios.</p>
         </div>
 
         <div>
           <dl className="referral-rewards">
-            <div><dt>Tu amigo recibe</dt><dd><strong>Q10</strong> de descuento en su primera compra</dd></div>
+            <div><dt>Para tu amigo</dt><dd><strong>Q10</strong> de descuento en su primera compra si califica</dd></div>
             <div><dt>Vos recibís</dt><dd><strong>Q15</strong> de crédito por cada referido que califique</dd></div>
           </dl>
           <details className="referral-terms">
             <summary><span className="bridge-label">Mirá las condiciones del programa</span><ChevronDown size={20} aria-hidden="true" /></summary>
             <ul>
               <li>El programa es solo para clientes que compran al detalle.</li>
-              <li>Tu amigo debe ser cliente nuevo. Su primer pedido debe incluir un aporte de al menos Q50 a El Puente y quedar pagado y entregado.</li>
+              <li>Tu amigo debe ser cliente nuevo. Su primer pedido debe quedar pagado y entregado.</li>
               <li>Podés usar tu crédito desde la siguiente caja de compras. Tiene una vigencia de 12 meses.</li>
-              <li>Tu crédito puede cubrir hasta el 50 % del aporte a El Puente que corresponda a la compra en la que lo usés.</li>
+              <li>Consultá con El Puente si tu compra califica y cómo podés aplicar el crédito.</li>
             </ul>
           </details>
         </div>

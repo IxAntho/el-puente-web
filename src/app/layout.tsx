@@ -22,7 +22,7 @@ const cormorant = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const siteDescription = "Encontrá en Estados Unidos algo para tu estilo, tu rutina o un regalo. El Puente te ayuda a cotizarlo y traerlo a Guatemala.";
+const siteDescription = "Comprá mejor en Estados Unidos con El Puente. Compramos por vos, recibimos tus pedidos con casillero y te ayudamos a abastecer tu negocio en Guatemala.";
 
 export const metadata: Metadata = {
   title: {
