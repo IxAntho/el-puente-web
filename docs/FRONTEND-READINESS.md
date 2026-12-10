@@ -2,6 +2,8 @@
 
 **Reviewed** December 10, 2026 · `feature/homepage-mvp` · baseline `dc6f73a`
 
+**Follow-up** December 10, 2026 · synchronized revision `4fd5d8b`
+
 The frontend is ready for backend development. Public launch still requires the high-priority decisions below. The current conversion flow prepares a draft on the customer’s device for manual sharing through the official WhatsApp channel.
 
 ## Changes delivered
@@ -23,12 +25,31 @@ The frontend is ready for backend development. Public launch still requires the 
 | Search and security | Verified response headers, mobile and desktop document metadata, crawler directives and both sitemap modes. npm audit reported zero known vulnerabilities. Gitleaks flagged zero credential patterns in reachable Git history, current frontend source and compiled client assets. |
 | Commercial content | Reviewed the 19 policy topics, three services, quotation validity, referral terms and conditional immediate availability. Current product imagery, frontend text and metadata were sampled alongside the targeted history and media checks. |
 
+## Follow-up verification
+
+- The reported Next.js Image `srcSet` hydration mismatch did not reproduce with Next.js 16.5.0 and React 19.3.1. Fresh Chromium profiles with extensions disabled checked desktop, tablet and mobile in a clean production build, the guarded Cloud preview and development mode. Across the homepage, policies and two quote URLs, the server-rendered `src`, `srcset` and `sizes` values matched the hydrated DOM and React's expected props. The browser selected valid responsive candidates, and carousel selection and client navigation passed. The origin of the earlier warning remains unverified.
+- No confidential financial information, internal pricing formula, margin or operational strategy was found in the current feature branch source and tracked documentation, compiled client assets or six sampled HTML responses. Media checks covered metadata and OCR for 76 public raster images and three frames from each of the six current videos. The video sample covers visual content and metadata. Audio and external copies require separate review. Gitleaks found zero credential patterns in the compiled client assets and the 40 reachable commits reviewed.
+
+## Historical exposure and containment
+
+Six original media files contain recording location metadata. All six remain at the public `main` tip and are reachable through both branches' history. The current feature branch contains five sanitized replacements and omits the sixth file. One internal referral eligibility rule appeared in historical frontend text reachable through the public feature branch. The current feature branch uses the approved customer-facing terms. Exact paths and affected commit identifiers are recorded in the private audit handoff.
+
+Keep the sanitized assets and approved terms in future builds. The repository owner should assess the impact of the disclosed data and decide how to limit ongoing public access. Any change to repository visibility or Git history requires separate approval. A containment plan should cover affected branches and retained GitHub references, plus caches, forks, clones and any other copies. A normal merge would bring the feature branch's history into `main` and leave the original objects reachable.
+
+## Decision gates
+
+| Transition | Assessment |
+| --- | --- |
+| Merge into `main` | Frontend checks pass. Hold the public merge pending explicit approval and the owner's decision on historical exposure. |
+| Backend development | The frontend can support backend work now. Define the intake fields, operational owner, delivery channel and data retention before accepting live requests. Keep confidential calculations server-side. |
+| Public deployment | Hold pending explicit approval, a containment decision, commercial and privacy sign-off, and validation of the approved origin, HTTPS, HSTS and response headers at the target host. Verify the intended live request handoff before launch. |
+
 ## Outstanding work
 
 | Priority | Issue | Owner or next decision |
 | --- | --- | --- |
 | Critical | No findings in the audited scope. | |
-| High | Historical repository exposure requires owner review. | Coordinate containment and any separately approved history or visibility changes. Review historical objects and external copies. |
+| High | Historical repository exposure remains public. | Review containment with the owner before a public merge or deployment. |
 | High | Commercial and privacy commitments require operational sign-off before publication. | Confirm who handles corrections, promotional opt-outs, retention and sharing with service providers. Verify payment channels, referral eligibility and activation, claims handling, and the process used to honor the stated terms. |
 | High | The public HTTPS origin and hosting security settings are pending. | Set the approved origin for the public build. Verify HTTPS redirects, HSTS and the app’s security headers at the host, then check the published sitemap and canonicals. |
 | Medium | Quote intake and operational confirmation are manual. | Approve the intake destination, fields, owner and customer confirmation flow, then implement the backend services below. |
