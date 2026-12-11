@@ -1,0 +1,120 @@
+.admin-shell {
+  width: min(100% - 2 * var(--gutter), 68rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.admin-heading, .admin-toolbar, .admin-publication {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.admin-heading .brand { margin-bottom: var(--space-md); }
+.admin-heading h1, .admin-card h2 { font-family: var(--font-editorial); }
+.admin-heading h1 { text-wrap: initial; }
+.admin-heading .eyebrow { color: var(--text-muted); }
+.admin-publication { align-items: flex-start; justify-content: flex-start; }
+.admin-publication .admin-form { max-width: 20rem; }
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-sm);
+}
+
+.admin-nav > * {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .45rem;
+  padding: .45rem .7rem;
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-small);
+  line-height: var(--leading-control);
+}
+
+.admin-nav a { font-weight: var(--weight-semibold); }
+.admin-nav a:hover { background: var(--surface); text-decoration: underline; }
+.admin-nav [aria-current="page"] { background: var(--brand); color: var(--brand-contrast); }
+.admin-nav [aria-current="page"]:hover { background: var(--brand-hover); }
+.admin-nav span { color: var(--text-muted); }
+.admin-nav small { padding: .15rem .4rem; background: var(--surface); border-radius: var(--radius-sm); }
+
+.admin-card {
+  display: grid;
+  gap: var(--space-md);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.admin-card > .button { justify-self: start; }
+.admin-narrow { width: min(100%, 45rem); }
+.admin-form { display: grid; gap: var(--space-md); }
+.admin-form label { min-width: 0; font-weight: var(--weight-medium); }
+.admin-form .eyebrow { margin: 0; }
+.admin-form .button { justify-self: start; }
+.admin-form button:disabled { opacity: .8; cursor: progress; }
+
+.admin-form :is(input:not([type="hidden"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin-top: .3rem;
+  padding: .6rem .7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: var(--weight-regular);
+}
+
+.admin-form textarea { resize: vertical; }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-sm); }
+
+.admin-secondary, .admin-secondary:is(:focus-visible, :hover, :active) {
+  border-color: var(--brand);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.admin-secondary:is(:hover, :active) { background: var(--background); }
+
+.admin-list { margin: 0; padding: 0; }
+.admin-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem var(--space-md);
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--border);
+}
+.admin-list > li:last-child { border-bottom: 0; }
+.admin-list .text-link { text-decoration: underline; text-underline-offset: .22em; }
+.admin-meta, .admin-badge { font-size: var(--font-size-small); }
+.admin-badge { width: fit-content; padding: .2rem .6rem; border-radius: var(--radius-sm); background: var(--background); color: var(--text); }
+
+.admin-error, .admin-notice, .admin-mfa-key {
+  padding: .65rem var(--space-md);
+  border-inline-start: .25rem solid var(--accent);
+  background: var(--background);
+  color: var(--text);
+}
+.admin-error { border-inline-start-color: var(--danger); }
+.admin-mfa-key code { color: var(--text); overflow-wrap: anywhere; }
+.admin-artwork { width: min(100%, 30rem); overflow: hidden; border-radius: var(--photo-radius); }
+.admin-artwork img { display: block; width: 100%; height: auto; }
+.admin-artwork .local-photo { position: relative; display: block; overflow: hidden; }
+.admin-artwork .local-photo img { position: absolute; max-width: none; }

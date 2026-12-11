@@ -164,11 +164,11 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
       });
       const result: QuoteResponse = await response.json();
       if (response.ok && result.ok && typeof result.draft === "string") {
-        trackAnalytics("quote_validated", { ...analyticsContext, placement: "quote-form" });
+        trackAnalytics("quote_validated", { ...analyticsContext, placement: "quote-form" }, analyticsContext);
         setDraft(result.draft);
       } else {
         if (response.status === 400 && !result.ok && result.fields) {
-          trackAnalytics("quote_validation_failed", { ...analyticsContext, placement: "quote-form", outcome: "invalid" });
+          trackAnalytics("quote_validation_failed", { ...analyticsContext, placement: "quote-form", outcome: "invalid" }, analyticsContext);
         }
         if (response.status === 409) requestId.current = null;
         setFeedback(!result.ok && typeof result.message === "string" ? result : connectionError);
@@ -185,7 +185,7 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
   function recordStart() {
     if (started.current) return;
     started.current = true;
-    trackAnalytics("quote_started", { ...analyticsContext, placement: "quote-form" });
+    trackAnalytics("quote_started", { ...analyticsContext, placement: "quote-form" }, analyticsContext);
   }
 
   function renderField(field: Field) {
@@ -254,7 +254,7 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
           context={whatsappContext}
           analyticsContext={analyticsContext}
           onEdit={() => {
-            trackAnalytics("quote_edited", { ...analyticsContext, placement: "quote-review" });
+            trackAnalytics("quote_edited", { ...analyticsContext, placement: "quote-review" }, analyticsContext);
             editing.current = true;
             setDraft("");
           }}

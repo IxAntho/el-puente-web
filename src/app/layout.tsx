@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Analytics } from "../components/analytics";
+import { PublicOnly } from "../components/public-only";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { getAnalyticsConfig } from "../lib/analytics/config";
@@ -44,10 +45,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="es-GT" data-scroll-behavior="smooth" className={`${montserrat.variable} ${lora.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">Ir al contenido</a>
-        <SiteHeader />
+        <PublicOnly><SiteHeader /></PublicOnly>
         {children}
-        <SiteFooter />
-        {analytics && <Analytics config={analytics} />}
+        <PublicOnly>
+          <SiteFooter />
+          {analytics && <Analytics config={analytics} />}
+        </PublicOnly>
       </body>
     </html>
   );

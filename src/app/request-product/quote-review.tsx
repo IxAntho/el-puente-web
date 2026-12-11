@@ -31,7 +31,7 @@ export function QuoteReview({ draft, isInquiry, number, context, analyticsContex
   useEffect(() => heading.current?.focus(), []);
 
   function recordHandoff(handoff: "draft" | "manual") {
-    trackAnalytics("whatsapp_opened", { ...analyticsContext, placement: "quote-review", handoff });
+    trackAnalytics("whatsapp_opened", { ...analyticsContext, placement: "quote-review", handoff }, analyticsContext);
   }
 
   function continueInWhatsApp() {

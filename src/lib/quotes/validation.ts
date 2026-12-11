@@ -1,9 +1,8 @@
 import "server-only";
 
 import { z } from "zod";
-import { categories } from "../../data/home";
-import { localDeliveryProducts } from "../../data/local-delivery";
 import { services } from "../../data/services";
+import type { PublicCatalog } from "../cms/assets";
 import { isProductLink, quoteFieldLimits, type QuoteField, type QuoteValues } from "./shared";
 
 const invalidFields = "Revisá los datos de tu solicitud.";
@@ -38,8 +37,8 @@ const personal = z.strictObject({
     .refine((text) => /^\d{1,3}$/.test(text) && Number(text) > 0, "Ingresá una cantidad entera entre 1 y 999.")
     .transform((text) => String(Number(text))),
   referral: quoteText("referral").optional(),
-  category: z.enum(categories.map(({ image }) => image)).optional(),
-  product: z.string().max(80).refine((id) => localDeliveryProducts.some((item) => item.id === id)).optional(),
+  category: z.string().max(80).optional(),
+  product: z.string().max(80).optional(),
 });
 
 const locker = z.strictObject({
@@ -68,11 +67,21 @@ const quoteSchema = z.discriminatedUnion("service", [personal, locker, business]
 
 const envelope = z.strictObject({ quote: z.unknown(), contactWebsite: z.literal("").optional() });
 
-export function validateQuote(payload: unknown) {
+export function validateQuote(payload: unknown, catalog?: PublicCatalog) {
   const parsed = envelope.safeParse(payload);
   if (!parsed.success) return { ok: false, message: invalidFields } as const;
   const validated = quoteSchema.safeParse(parsed.data.quote);
-  if (validated.success) return { ok: true, quote: validated.data } as const;
+  if (validated.success) {
+    const quote = validated.data;
+    if (quote.service === "clientes") {
+      const staleCategory = quote.category !== undefined && !catalog?.categories.some(({ id }) => id === quote.category);
+      const staleProduct = quote.product !== undefined && !catalog?.recommendations.some(({ id }) => id === quote.product);
+      if (staleCategory || staleProduct) {
+        return { ok: false, message: "Volvé a abrir el formulario para actualizar la selección." } as const;
+      }
+    }
+    return { ok: true, quote } as const;
+  }
 
   const fields: QuoteValues = {};
   for (const issue of validated.error.issues) {
@@ -88,9 +97,9 @@ function measure(text: string | undefined, unit: string) {
   return text ? `${text.replace(".", ",")} ${unit}` : undefined;
 }
 
-export function prepareQuoteMessage(quote: z.infer<typeof quoteSchema>) {
+export function prepareQuoteMessage(quote: z.infer<typeof quoteSchema>, catalog?: PublicCatalog) {
   const service = services.find(({ id }) => id === quote.service)!;
-  const selectedProduct = quote.service === "clientes" ? localDeliveryProducts.find(({ id }) => id === quote.product) : undefined;
+  const selectedProduct = quote.service === "clientes" ? catalog?.recommendations.find(({ id }) => id === quote.product) : undefined;
   const intro = service.inquiry?.draftIntro ?? (selectedProduct
     ? "Hola, El Puente. Quisiera confirmar si este producto está disponible y conocer las opciones de entrega en Guatemala."
     : "Hola, El Puente. Quiero solicitar una cotización.");
@@ -106,7 +115,7 @@ export function prepareQuoteMessage(quote: z.infer<typeof quoteSchema>) {
       if (selectedProduct?.name !== quote.description) add("Producto de la selección", selectedProduct?.name);
       add("Producto", quote.description);
       add("Enlace", quote.link);
-      add("Categoría", categories.find(({ image }) => image === quote.category)?.name);
+      add("Categoría", catalog?.categories.find(({ id }) => id === quote.category)?.name);
       add("Variante", quote.variant);
       add("Cantidad", quote.quantity);
       add("Código de referido", quote.referral);

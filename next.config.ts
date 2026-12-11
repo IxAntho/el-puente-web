@@ -45,6 +45,10 @@ const config: NextConfig = {
         ],
       },
       {
+        source: "/admin/:path*",
+        headers: [noIndex, { key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
         source: "/request-product",
         headers: [noIndex, { key: "Cache-Control", value: "private, no-store" }],
       },

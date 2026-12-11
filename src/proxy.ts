@@ -1,9 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { bundledCatalog } from "./lib/cms/assets";
+import { getPublicCatalog } from "./lib/cms/public";
 import { resolveQuoteContext } from "./lib/quotes/context";
+import { refreshAdminSession } from "./lib/supabase/admin-client";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
+    return refreshAdminSession(request);
+  }
+
+  const params = Object.fromEntries(request.nextUrl.searchParams);
+  const needsCatalog = params.source === "category" || params.source === "local-delivery";
   const { localProduct, selectedService, selectedCategory } = resolveQuoteContext(
-    Object.fromEntries(request.nextUrl.searchParams),
+    params, needsCatalog ? await getPublicCatalog() : bundledCatalog,
   );
   const context = new URLSearchParams();
   if (localProduct) {
@@ -11,7 +20,7 @@ export function proxy(request: NextRequest) {
     context.set("product", localProduct.id);
   } else if (selectedCategory) {
     context.set("source", "category");
-    context.set("category", selectedCategory.image);
+    context.set("category", selectedCategory.id);
   } else if (selectedService) {
     context.set("service", selectedService.id);
   }
@@ -29,5 +38,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [{ source: "/request-product", has: [{ type: "query", key: "query" }] }],
+  matcher: ["/admin/:path*", { source: "/request-product", has: [{ type: "query", key: "query" }] }],
 };

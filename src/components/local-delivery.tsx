@@ -1,9 +1,9 @@
 import { ArrowDown } from "lucide-react";
-import { localDeliveryProducts } from "../data/local-delivery";
+import type { LocalDeliveryProduct } from "../data/local-delivery";
 import { whatsappContact } from "../lib/whatsapp-config";
 import { LocalProductCarousel } from "./local-product-carousel";
 
-export function LocalDelivery({ quotePath }: { quotePath: string }) {
+export function LocalDelivery({ quotePath, products }: { quotePath: string; products: LocalDeliveryProduct[] }) {
   return (
     <section id="entrega-inmediata" className="local-delivery section-pad" aria-labelledby="local-delivery-title" tabIndex={-1}>
       <div className="container-wide">
@@ -29,7 +29,7 @@ export function LocalDelivery({ quotePath }: { quotePath: string }) {
             </a>
           </div>
 
-          <LocalProductCarousel products={localDeliveryProducts} quotePath={quotePath} />
+          {products.length > 0 && <LocalProductCarousel key={products.map(({ id }) => id).join(",")} products={products} quotePath={quotePath} />}
         </div>
       </div>
     </section>

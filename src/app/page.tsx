@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowDown, ArrowRight, Heart, Package, Sparkles } from "lucide-react";
 import { LocalDelivery } from "../components/local-delivery";
 import { PurchaseBenefits } from "../components/purchase-benefits";
@@ -9,8 +10,10 @@ import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
 import { Services } from "../components/services";
 import { SocialLinks } from "../components/social-links";
-import { categories, process, retailers } from "../data/home";
+import { process, retailers } from "../data/home";
 import { analyticsAction } from "../lib/analytics/contract";
+import { getPublicCatalog } from "../lib/cms/public";
+import { usesManagedContent } from "../lib/supabase/config";
 import { siteUrl } from "../lib/site-url";
 import "./home.css";
 
@@ -32,7 +35,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  if (usesManagedContent()) await connection();
+  const { categories, recommendations, seasons } = await getPublicCatalog();
+
   return (
     <main className="home" id="contenido" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-title">
@@ -87,11 +93,12 @@ export default function HomePage() {
             <p className="lead">Pensá en algo que usarías un montón, en ese regalo que tenés en mente o en lo que te hace falta para tu próximo plan.</p>
           </div>
 
-          <div className="category-grid">
-            {categories.map(({ name, image, photo, description }) => (
-              <article className={`category category-${image}`} data-scroll-reveal key={image}>
-                <Link className="category-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}
-                  {...analyticsAction("product_interest", { category: image, placement: "discovery" })}>
+          {categories.length === 0 && <p className="lead">¿Ya tenés algo en mente? <Link className="text-link" href={quotePath}>Pedí una cotización.</Link></p>}
+          {categories.length > 0 && <div className="category-grid">
+            {categories.map(({ id, name, theme, photo, description }, index) => (
+              <article className={`category category-${theme}${index === 0 && categories.length >= 3 ? " category-featured" : ""}`} data-scroll-reveal key={id}>
+                <Link className="category-link" href={{ pathname: quotePath, query: { category: id, source: "category" } }}
+                  {...analyticsAction("product_interest", { category: id, placement: "discovery" }, { category: id })}>
                   <div className="category-media">
                     <Image className="category-photo" src={photo.src} alt="" width={photo.width} height={photo.height} sizes={photo.sizes} />
                   </div>
@@ -105,7 +112,7 @@ export default function HomePage() {
                 </Link>
               </article>
             ))}
-          </div>
+          </div>}
 
           <div className="retailer-strip">
             <p id="retailer-heading">Tiendas de EE. UU. para empezar a buscar</p>
@@ -122,7 +129,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LocalDelivery quotePath={quotePath} />
+      <LocalDelivery quotePath={quotePath} products={recommendations} />
 
       <section className="why-chapter section-pad" aria-labelledby="why-title">
         <div className="container-wide why-grid">
@@ -145,7 +152,7 @@ export default function HomePage() {
             <h2 id="timing-title">El momento <em>también importa.</em></h2>
             <p className="lead">Comprar mejor también significa saber cuándo comprar. En Estados Unidos, el inventario cambia con las temporadas, los lanzamientos y las promos. Te ayudamos a comparar antes de decidir.</p>
           </div>
-          <SeasonalGuide />
+          <SeasonalGuide seasons={seasons} />
           <div className="timing-notes">
             <section className="timing-tech" aria-labelledby="timing-tech-title">
               <p className="eyebrow">Tecnología</p>

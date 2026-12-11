@@ -10,7 +10,10 @@ function trackAction(element: HTMLElement) {
   if (!element.dataset.analyticsEvent) return;
   try {
     const properties: unknown = JSON.parse(element.dataset.analyticsProperties ?? "{}");
-    trackAnalytics(element.dataset.analyticsEvent, properties);
+    trackAnalytics(element.dataset.analyticsEvent, properties, {
+      category: element.dataset.analyticsCategory,
+      product: element.dataset.analyticsProduct,
+    });
   } catch {
     // Ignore invalid analytics metadata without affecting the action.
   }

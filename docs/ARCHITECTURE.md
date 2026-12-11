@@ -296,7 +296,7 @@ Reason:
 - no CMS/database dependency;
 - sufficient for early curated content.
 
-Move to a CMS/database only when update frequency or operational ownership justifies it.
+The content management iteration adds an owner-managed Supabase catalog behind an authenticated panel. Discovery cards, recommendations and seasonal guidance read published snapshots when the project is configured. The bundled collection remains available during unconfigured local development. See [Content management](./CONTENT-MANAGEMENT.md).
 
 ### Content Types
 
@@ -697,18 +697,7 @@ Before production:
 
 ## 29. Content Management Evolution
 
-### MVP
-Typed local content.
-
-### Later, if justified
-Introduce a CMS or database when:
-
-- non-developers must update content frequently;
-- volume becomes difficult to maintain in code;
-- operational data needs persistence;
-- automated workflows require structured storage.
-
-Do not introduce a CMS merely because content exists.
+The administrative content module separates drafts from public snapshots and records publication changes in PostgreSQL. Supabase Auth and database policies enforce authorized administrator access with TOTP. The authenticated editing session and anonymous public reader use different clients and permissions. Importation cycles and inventory remain future modules.
 
 ---
 
@@ -725,7 +714,7 @@ Do not introduce a CMS merely because content exists.
 | Lucide React | Approved |
 | Typed local content first | Approved |
 | No global state library initially | Approved |
-| No database/CMS initially | Approved |
+| Supabase content management with an optional development connection | Implemented |
 | Quote delivery abstracted behind submission contract | Approved |
 | Zod planned for server validation | Approved |
 | Vercel Web Analytics adapter available after production verification | Prepared |

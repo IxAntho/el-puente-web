@@ -1,6 +1,6 @@
 "use client";
 
-import { analyticsPath, normalizeEvent, type AnalyticsEvent, type AnalyticsPath } from "./contract";
+import { analyticsPath, normalizeEvent, type AnalyticsEvent, type AnalyticsPath, type PublicAnalyticsContext } from "./contract";
 
 export type AnalyticsProvider = {
   view: (path: AnalyticsPath) => void;
@@ -39,10 +39,10 @@ export function trackPage() {
   if (path === "/politicas") trackAnalytics("policies_viewed");
 }
 
-export function trackAnalytics(name: string, input: unknown = {}) {
+export function trackAnalytics(name: string, input: unknown = {}, catalog?: PublicAnalyticsContext) {
   if (!provider) return;
   const path = activePath();
-  const entry = normalizeEvent(name, input);
+  const entry = normalizeEvent(name, input, catalog);
   if (!path || !entry) return;
 
   // A fallback click after a quoted handoff is the same conversion intent.

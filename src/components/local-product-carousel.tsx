@@ -1,52 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useRef, useState, type KeyboardEvent } from "react";
+import { CampaignCrop } from "./campaign-crop";
 import type { LocalDeliveryProduct } from "../data/local-delivery";
 import { trackAnalytics } from "../lib/analytics/client";
 import { analyticsAction } from "../lib/analytics/contract";
-
-function CampaignCrop({
-  photo: { file, width, height, crop },
-  alt = "",
-  thumbnail = false,
-}: {
-  photo: LocalDeliveryProduct["photo"];
-  alt?: string;
-  thumbnail?: boolean;
-}) {
-  const scale = width / crop.width;
-  const maxSourceWidth = Math.min(width, Math.ceil(328 * width / crop.height));
-  const sizes = thumbnail
-    ? `${Math.ceil(100 * scale)}px`
-    : `(min-width: 50rem) min(${Math.ceil(57 * scale)}vw, ${maxSourceWidth}px), min(${Math.ceil(93 * scale)}vw, ${maxSourceWidth}px)`;
-
-  return (
-    <span
-      className="local-photo"
-      style={{
-        "--crop-ratio": crop.width / crop.height,
-        "--crop-width": `${crop.width}px`,
-        aspectRatio: `${crop.width} / ${crop.height}`,
-      } as CSSProperties}
-    >
-      <Image
-        src={`/images/opportunities/${file}`}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        style={{
-          width: `${scale * 100}%`,
-          insetInlineStart: `${-crop.x / crop.width * 100}%`,
-          insetBlockStart: `${-crop.y / crop.height * 100}%`,
-        }}
-      />
-    </span>
-  );
-}
 
 export function LocalProductCarousel({ products, quotePath }: { products: LocalDeliveryProduct[]; quotePath: string }) {
   const trackRef = useRef<HTMLOListElement | null>(null);
@@ -62,7 +22,8 @@ export function LocalProductCarousel({ products, quotePath }: { products: LocalD
   function showProduct(index: number) {
     const track = trackRef.current;
     if (!track || index < 0 || index > last) return;
-    trackAnalytics("immediate_delivery_interest", { product: products[index].id, placement: "immediate-delivery" });
+    const product = products[index].id;
+    trackAnalytics("immediate_delivery_interest", { product, placement: "immediate-delivery" }, { product });
     track.scrollTo({
       left: track.clientWidth * index,
       // Jump directly across distant picks so the intermediate products do not flash by.
@@ -133,7 +94,7 @@ export function LocalProductCarousel({ products, quotePath }: { products: LocalD
                 className="text-link"
                 href={{ pathname: quotePath, query: { source: "local-delivery", product: id } }}
                 aria-label={`Prepará tu consulta por ${name}`}
-                {...analyticsAction("immediate_delivery_interest", { product: id, placement: "immediate-delivery" })}
+                {...analyticsAction("immediate_delivery_interest", { product: id, placement: "immediate-delivery" }, { product: id })}
               >
                 <span className="bridge-label">Prepará tu consulta</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
               </Link>

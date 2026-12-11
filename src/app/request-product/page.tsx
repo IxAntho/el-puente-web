@@ -4,6 +4,8 @@ import { services } from "../../data/services";
 import { resolveQuoteContext, type QuoteSearchParams } from "../../lib/quotes/context";
 import { whatsappContact, whatsappNumber } from "../../lib/whatsapp-config";
 import { analyticsAction } from "../../lib/analytics/contract";
+import { bundledCatalog } from "../../lib/cms/assets";
+import { getPublicCatalog } from "../../lib/cms/public";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
@@ -18,7 +20,8 @@ export default async function RequestProductPage({
   searchParams: Promise<QuoteSearchParams>;
 }) {
   const params = await searchParams;
-  const { localProduct, selectedService, activeService, selectedCategory } = resolveQuoteContext(params);
+  const needsCatalog = params.source === "category" || params.source === "local-delivery";
+  const { localProduct, selectedService, activeService, selectedCategory } = resolveQuoteContext(params, needsCatalog ? await getPublicCatalog() : bundledCatalog);
   const inquiry = selectedService?.inquiry;
   const fromQuickRequest = params.source === "home" && activeService === "clientes";
   const whatsappContext = localProduct ? "entrega-inmediata" : activeService;
@@ -50,11 +53,11 @@ export default async function RequestProductPage({
           <p className="mt-4">Activá JavaScript para preparar tu {localProduct ? "consulta" : "solicitud"}. También podés <a className="underline" {...contact}>escribirnos por WhatsApp<span className="sr-only"> (se abre en otra pestaña)</span></a>.</p>
         </noscript>
         <QuoteForm
-          key={JSON.stringify([fromQuickRequest, activeService, selectedCategory?.image, localProduct?.id])}
+          key={JSON.stringify([fromQuickRequest, activeService, selectedCategory?.id, localProduct?.id])}
           service={activeService}
           productName={localProduct?.name}
           product={localProduct?.id}
-          category={selectedCategory?.image}
+          category={selectedCategory?.id}
           fromQuickRequest={fromQuickRequest}
           inquiry={inquiry}
           whatsappHref={contact.href}

@@ -2,6 +2,7 @@ import { QuoteBodyError, readQuoteBody } from "../../../lib/quotes/request-body"
 import { checkQuoteDuplicate, checkQuoteRate, isSameOriginQuote } from "../../../lib/quotes/security";
 import type { QuoteResponse } from "../../../lib/quotes/shared";
 import { prepareQuoteMessage, validateQuote } from "../../../lib/quotes/validation";
+import { getPublicCatalog } from "../../../lib/cms/public";
 
 export const runtime = "nodejs";
 
@@ -29,7 +30,12 @@ export async function POST(request: Request) {
       return reply({ ok: false, message: "Volvé a abrir el formulario para preparar tu solicitud." }, 400);
     }
 
-    const result = validateQuote(await readQuoteBody(request));
+    const payload = await readQuoteBody(request);
+    const quote = payload && typeof payload === "object" && "quote" in payload ? payload.quote : undefined;
+    const hasCatalogContext = quote && typeof quote === "object" && "service" in quote && quote.service === "clientes"
+      && ("product" in quote || "category" in quote);
+    const catalog = hasCatalogContext ? await getPublicCatalog() : undefined;
+    const result = validateQuote(payload, catalog);
     if (!result.ok) return reply(result, 400);
 
     const duplicate = checkQuoteDuplicate(requestId.toLowerCase(), JSON.stringify(result.quote));
@@ -38,7 +44,7 @@ export async function POST(request: Request) {
       return reply({ ok: false, message: "Revisá los datos y volvé a preparar tu solicitud." }, 409);
     }
 
-    return reply({ ok: true, draft: prepareQuoteMessage(result.quote) });
+    return reply({ ok: true, draft: prepareQuoteMessage(result.quote, catalog) });
   } catch (error) {
     if (error instanceof QuoteBodyError) return reply({ ok: false, message: error.message }, error.status);
     console.error("[quote] draft_preparation_failed");

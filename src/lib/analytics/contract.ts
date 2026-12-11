@@ -42,28 +42,37 @@ type Input<Event extends AnalyticsEvent> = Partial<
   Record<(typeof eventProperties)[Event][number], string | undefined>
 >;
 
+// Renderers may authorize a generated identity from the current published catalog.
+// Customer text and unverified search parameters never become catalog context.
+export type PublicAnalyticsContext = { category?: string; product?: string };
+const managedId = /^cms-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 export function analyticsPath(path: string): AnalyticsPath | undefined {
   if (path === "/" || path === "/politicas" || path === "/request-product") return path;
 }
 
-export function normalizeEvent(name: string, input: unknown) {
+export function normalizeEvent(name: string, input: unknown, catalog?: PublicAnalyticsContext) {
   if (!Object.hasOwn(eventProperties, name) || !input || typeof input !== "object") return;
   const event = name as AnalyticsEvent;
   const properties: Record<string, string> = {};
   for (const key of eventProperties[event]) {
     const value = Object.hasOwn(input, key) ? (input as Record<string, unknown>)[key] : undefined;
     if (value === undefined) continue;
-    if (typeof value !== "string" || !(allowedValues[key] as readonly string[]).includes(value)) return;
+    if (typeof value !== "string") return;
+    if (!(allowedValues[key] as readonly string[]).includes(value)
+      && !((key === "category" || key === "product") && catalog?.[key] === value && managedId.test(value))) return;
     properties[key] = value;
   }
   return { event, properties };
 }
 
-export function analyticsAction<Event extends AnalyticsEvent>(name: Event, input: Input<Event>) {
-  const normalized = normalizeEvent(name, input);
+export function analyticsAction<Event extends AnalyticsEvent>(name: Event, input: Input<Event>, catalog?: PublicAnalyticsContext) {
+  const normalized = normalizeEvent(name, input, catalog);
   if (!normalized) return {};
   return {
     "data-analytics-event": normalized.event,
     "data-analytics-properties": JSON.stringify(normalized.properties),
+    "data-analytics-category": catalog?.category && managedId.test(catalog.category) ? catalog.category : undefined,
+    "data-analytics-product": catalog?.product && managedId.test(catalog.product) ? catalog.product : undefined,
   };
 }
