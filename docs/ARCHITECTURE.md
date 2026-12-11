@@ -258,7 +258,7 @@ Rules:
 
 ## 9. Fonts
 
-Use `next/font/local` to serve the WOFF2 subsets specified in [DESIGN.md](./DESIGN.md#3-typography) with `display: swap`. Preload the Montserrat variable font for the shared site shell and load the single Cormorant Garamond italic weight where the homepage uses it.
+Use `next/font/local` to serve the WOFF2 subsets with `display: swap`. Preload Montserrat for the shared site shell. Load Lora upright and italic where the corresponding text styles are used. [Typography system](./DESIGN.md#3-typography)
 
 ---
 
