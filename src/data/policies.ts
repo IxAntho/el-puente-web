@@ -1,4 +1,4 @@
-export const referralRewards = { firstPurchase: "Q10", credit: "Q15" } as const;
+export const referralRewards = { firstPurchase: "Q20", credit: "Q15" } as const;
 
 type PolicyCategory = {
   id: string;

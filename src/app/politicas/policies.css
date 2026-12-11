@@ -3,8 +3,8 @@
 }
 
 .policies-hero {
-  background: var(--color-coral);
-  --focus: var(--text);
+  background: var(--accent);
+  --focus: var(--text-on-accent);
 }
 
 .policies-hero-inner {
@@ -14,19 +14,19 @@
 }
 
 .policies-hero h1 {
-  font-size: clamp(2.65rem, 6.3vw, 5.7rem);
+  font-size: var(--font-size-policy-title);
 }
 
 .policies-hero h1 em {
   display: block;
   font-family: var(--font-editorial);
-  font-size: 1.12em;
-  font-weight: var(--weight-semibold);
+  font-size: 1.04em;
+  font-weight: var(--weight-regular);
   letter-spacing: var(--tracking-editorial);
 }
 
 .policies-hero p {
-  color: var(--text);
+  color: var(--text-on-accent);
 }
 
 .policies-hero .lead {
@@ -42,6 +42,7 @@
 
 .policies-contact h2, .policies-index h2 {
   font-size: var(--font-size-compact-heading);
+  font-weight: var(--weight-medium);
   text-wrap: initial;
 }
 
@@ -103,7 +104,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: .75rem .6rem;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
 }
 
 .policy-topic[open] {

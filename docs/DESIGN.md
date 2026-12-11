@@ -55,27 +55,30 @@ Do not use a card simply because content needs a container.
 
 ## 3. Typography
 
-**Montserrat** is the brand foundation. Use Regular (400) for reading, Medium (500) for supporting labels, Semibold (600) for section and card headings, links, and form labels, and Bold (700) for page titles and primary actions.
+**Montserrat** carries the interface and most headings. Use ExtraLight (200) for the large desktop hero on a high-contrast surface, Light (300) for display headings, Regular (400) for reading, and Medium (500) for controls, navigation, and labels. Use Semibold (600) for amounts and important feedback. Reserve Bold (700) for strong brand and footer labels.
 
-**Cormorant Garamond Semibold Italic** gives the homepage a conversational, editorial voice. Pair it with Montserrat in short highlights within the hero and chapter headlines. Keep body copy, controls, and the rest of the interface in Montserrat.
+**Lora** adds a warmer editorial voice. Use Regular Italic (400) in selected hero, chapter, service, and policy phrases. Use upright Medium (500) for the seasonal guidance headlines. Body copy and controls use Montserrat.
 
 ### Type Scale
 
 | Role | Approximate size at the default root size | Line height |
 | --- | ---: | ---: |
-| Homepage display | 39–89 px | 0.98 |
-| Homepage chapter heading | 39–76 px | 1 |
-| Homepage editorial emphasis | 1.09–1.13× its heading size | Inherits the heading rhythm |
-| Page title | 36–60 px | 1.04 |
-| Section heading | 29–38 px | 1.16 |
-| Panel and compact heading | 21–30 px | 1.16 |
+| Homepage display | 38–86 px | 1.08 |
+| Homepage chapter heading | 38–74 px | 1.08 |
+| Homepage editorial emphasis | 1.02–1.05× its heading size | Inherits the heading rhythm |
+| Page title | 36–60 px | 1.08 |
+| Section heading | 29–38 px | 1.18 |
+| Panel and compact heading | 21–30 px | 1.18 |
+| Editorial panel heading | 29–54 px | 1.08–1.18 |
 | Subheading | 19 px | 1.3 |
 | Body and lead | 16 px and 17–19 px | 1.65 |
 | Supporting labels and captions | 13–14 px | 1.45–1.65 |
 
-Define shared type tokens in `src/app/globals.css` and the homepage display scale in `src/app/home.css`. Give display text and headings modest negative tracking. Set introductory labels in sentence case with light positive tracking, and let headings wrap naturally across screen sizes.
+Define type families, weights, fluid sizes, line heights, and tracking in `src/app/globals.css`. Keep display tracking at approximately `-.03em` and give editorial text more space at `-.012em`. Let headings wrap naturally across screen sizes.
 
-Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. Preload Montserrat for the shared site shell. Cormorant loads where the homepage uses it. Keep precomposed and combining Spanish accents, ñ, ü, and opening question and exclamation marks in both subsets.
+Serve local Latin WOFF2 files with `next/font/local` and `display: swap`, using metric-adjusted fallbacks. Preload the Montserrat variable file for the shared shell. Lora upright and italic load where the corresponding style is used. All three files include precomposed and combining Spanish accents, ñ, ü, and opening question and exclamation marks.
+
+The Montserrat subset comes from the supplied variable source in `public/brand/fonts/Montserrat` and is limited to weights 200–700. Lora uses the publisher's v37 Latin WOFF2 files for variable upright weights 400–500 and static italic 400. Both families use their bundled SIL Open Font Licenses. [Lora publisher files](https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..500;1,400&display=swap)
 
 ---
 
@@ -95,7 +98,7 @@ Serve two local Latin WOFF2 subsets with `next/font/local` and `display: swap`. 
 
 Define palette values in `src/app/globals.css`. Map them to semantic tokens for recurring roles such as backgrounds, text, borders, buttons, focus and validation. Tints and interaction states can blend official colors.
 
-Let White and Cream provide breathing room between colored chapters. Use large Coral surfaces for the photographic introduction and closing action, with Navy Blue and Light Pink defining the education chapters. Limit each component to a small set of accents. Pair Navy Blue text with Peach, Coral and the pinks. Use Burnt Orange for accents such as the notice border. Pair Slate Blue text with Cream or White.
+Let Cream and White provide breathing room between colored chapters. Use roughly 60% Cream, 30% Navy Blue, and 10% Coral as a guide for future section compositions. The shared accent, on-accent ink, inverse text, and notice border tokens use the approved palette. Pair Navy Blue text and focus indicators with Coral. Use Slate Blue for supporting text on Cream or White.
 
 Target WCAG 2.2 AA. Use at least 4.5:1 for normal text and 3:1 for large text and essential control boundaries. Use White focus indicators on Navy Blue surfaces. Give success, warning, danger and info states semantic roles and pair status colors with visible labels or messages.
 
@@ -126,8 +129,9 @@ desktop: 32px
 Section spacing:
 
 ```text
-mobile: 48–80px
-desktop: 80–128px
+below 40rem: 64px
+from 40rem: 80px
+from 60rem: 96px
 ```
 
 ### Grid
@@ -726,7 +730,7 @@ Avoid:
 | --- | --- |
 | Montserrat primary typeface | Approved |
 | Montserrat weights 400/500/600/700 | Approved |
-| Cormorant Garamond Semibold Italic for homepage display emphasis | Approved |
+| Montserrat for the interface and Lora for editorial typography | Approved |
 | Minimalist premium editorial direction | Approved |
 | Mobile-first | Approved |
 | WCAG 2.2 AA target | Approved |

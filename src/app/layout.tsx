@@ -8,16 +8,17 @@ import "./globals.css";
 
 const montserrat = localFont({
   src: "./fonts/montserrat-latin.woff2",
-  weight: "400 700",
+  weight: "200 700",
   variable: "--font-montserrat",
   display: "swap",
 });
 
-const cormorant = localFont({
-  src: "./fonts/cormorant-garamond-semibold-italic-latin.woff2",
-  weight: "600",
-  style: "italic",
-  variable: "--font-cormorant",
+const lora = localFont({
+  src: [
+    { path: "./fonts/lora-latin.woff2", weight: "400 500", style: "normal" },
+    { path: "./fonts/lora-italic-latin.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-lora",
   display: "swap",
   preload: false,
   adjustFontFallback: "Times New Roman",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-GT" data-scroll-behavior="smooth" className={`${montserrat.variable} ${cormorant.variable}`}>
+    <html lang="es-GT" data-scroll-behavior="smooth" className={`${montserrat.variable} ${lora.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">Ir al contenido</a>
         <SiteHeader />
