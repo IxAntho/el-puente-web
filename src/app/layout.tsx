@@ -5,6 +5,7 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { siteUrl } from "../lib/site-url";
 import "./globals.css";
+import "./site-header.css";
 
 const montserrat = localFont({
   src: "./fonts/montserrat-latin.woff2",

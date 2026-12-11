@@ -221,6 +221,8 @@ Sticky header is optional; do not make it a dependency.
 
 ## 9. Header & Navigation
 
+Use a centered floating island in translucent Cream and White, with a thin border, shallow shadow, and blur where supported. Preserve the original mark, Montserrat labels, and Navy Blue quotation action. The island retains its place in the page flow while its surface retracts on sustained downward scrolling and returns on upward scrolling. Keyboard focus and an open mobile disclosure keep the island visible. Reserve clearance above anchor and focus targets, and apply scroll state changes instantly for reduced motion.
+
 ### Mobile
 
 ```text
@@ -233,6 +235,8 @@ Menu:
 - easy to dismiss;
 - keyboard accessible;
 - primary request action visually distinct.
+
+At tablet widths, show the quotation action alongside the menu. Highlight the current section or page with a Cream pill and the bridge underline.
 
 ### Desktop
 

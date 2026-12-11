@@ -133,22 +133,8 @@ summary::-webkit-details-marker { display: none; }
 .skip-link:focus { transform: none; }
 main:focus { outline: none; }
 
-.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
-.header-row { position: relative; display: flex; min-height: 4.75rem; align-items: center; justify-content: space-between; gap: .75rem; }
 .brand { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .6rem; font-weight: var(--weight-bold); font-size: var(--font-size-subheading); letter-spacing: var(--tracking-heading); white-space: nowrap; }
 .brand img { flex-shrink: 0; width: 2.65rem; height: 2.65rem; border-radius: 50%; }
-.desktop-nav, .desktop-quote { display: none; }
-.desktop-nav .desktop-policies { display: none; }
-.menu-trigger { display: flex; align-items: center; min-height: 2.75rem; gap: .4rem; padding-inline: var(--space-sm); border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-size: var(--font-size-small); font-weight: var(--weight-medium); }
-.menu-trigger:active, .mobile-menu[open] .menu-trigger { background: var(--background); }
-.menu-icon { display: grid; }
-.menu-icon svg { grid-area: 1 / 1; }
-.menu-close-icon, .mobile-menu[open] .menu-open-icon { opacity: 0; }
-.mobile-menu[open] .menu-close-icon { opacity: 1; }
-.menu-panel { position: absolute; top: calc(100% + .35rem); right: 0; left: 0; z-index: 5; display: grid; max-height: 70svh; overflow: auto; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-lg); padding: .75rem; box-shadow: 0 .75rem 1.5rem color-mix(in srgb, var(--brand) 12%, transparent); }
-.menu-panel > a:not(.button) { display: flex; min-height: 2.75rem; align-items: center; padding-inline: .6rem; font-weight: var(--weight-medium); }
-.menu-panel > a:not(.button):is(:focus-visible, :active) { background: var(--background); border-radius: var(--radius-sm); }
-.menu-panel .button { margin-top: .35rem; }
 
 .social-links { display: grid; gap: .55rem; }
 .social-link {
@@ -231,26 +217,13 @@ main:focus { outline: none; }
 
 @media (min-width: 64rem) {
   :root { --weight-hero: var(--weight-extralight); }
-  .header-row { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .desktop-nav { display: flex; align-items: center; gap: clamp(.35rem, 1.2vw, 1rem); padding: .15rem .65rem; background: var(--surface-muted); border-radius: 2rem; }
-  .desktop-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; padding-inline: .4rem; font-size: var(--font-size-small); font-weight: var(--weight-medium); white-space: nowrap; }
-  .desktop-quote { display: inline-flex; font-size: var(--font-size-small); justify-self: end; white-space: nowrap; }
-  .mobile-menu { display: none; }
   .footer-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1.05fr); }
   .footer-social { grid-column: auto; }
   .footer-social .social-links { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (min-width: 75rem) {
-  .desktop-nav .desktop-policies { display: inline-flex; }
-}
-
 @keyframes motion-rise {
   from { translate: 0 var(--motion-distance); }
-}
-
-@keyframes motion-menu {
-  from { translate: 0 calc(-1 * var(--motion-nudge)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -258,10 +231,6 @@ main:focus { outline: none; }
     animation: motion-rise var(--motion-entrance) var(--motion-arrive) var(--motion-delay, 0ms) backwards;
   }
   [data-scroll-revealed]:is(:focus-within, :target) { animation-duration: 0ms; animation-delay: 0ms; }
-  .mobile-menu[open] .menu-panel { animation: motion-menu var(--motion-standard) var(--motion-arrive); }
-  .menu-icon svg { transition: rotate var(--motion-standard) var(--motion-arrive), opacity var(--motion-fast) var(--motion-ease); }
-  .menu-close-icon, .mobile-menu[open] .menu-open-icon { rotate: -25deg; }
-  .mobile-menu[open] .menu-close-icon { rotate: 0deg; }
   .brand img { transition: rotate var(--motion-standard) var(--motion-arrive); }
   .brand:focus-visible img { rotate: -7deg; }
   .bridge-label::after { transition: clip-path var(--motion-standard) var(--motion-arrive); }
@@ -278,7 +247,6 @@ main:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) {
   :is(a, button, summary):hover .bridge-label { --bridge-reveal: 0%; --bridge-underline: transparent; }
   .button:hover:not(:active) { background: var(--brand-hover); }
-  .menu-panel > a:not(.button):hover { background: var(--background); border-radius: var(--radius-sm); }
   .social-link:hover .social-icon { background: var(--color-peach); }
 }
 

@@ -1,0 +1,183 @@
+:root {
+  --island-inset: max(.625rem, env(safe-area-inset-top));
+  --island-height: 3.5rem;
+  --island-clearance: calc(var(--island-inset) + var(--island-height) + .625rem);
+  scroll-padding-block-start: var(--island-clearance);
+}
+
+body:has(> .home) { --island-page-surface: var(--surface); }
+body:has(> .policies-page) { --island-page-surface: var(--accent); }
+
+body:has(> :is(.home, .policies-page)) {
+  background-image: linear-gradient(var(--island-page-surface), var(--island-page-surface));
+  background-size: 100% var(--island-clearance);
+  background-repeat: no-repeat;
+}
+
+.site-header {
+  --island-radius: 1.75rem;
+  --island-surface: color-mix(in srgb, var(--color-cream) 36%, var(--color-white));
+  --island-border: color-mix(in srgb, var(--color-navy-blue) 16%, var(--color-cream));
+  --island-shadow: 0 .35rem 1.25rem color-mix(in srgb, var(--color-navy-blue) 7%, transparent);
+  position: relative;
+  z-index: 8;
+  padding-block: var(--island-inset) .625rem;
+  pointer-events: none;
+}
+
+.site-header[data-scroll-ready] { position: sticky; top: 0; }
+
+.header-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: min(100% - 1.5rem, 74rem);
+  min-height: var(--island-height);
+  margin-inline: auto;
+  padding-inline: clamp(.55rem, 1.4vw, 1rem);
+  border: 1px solid var(--island-border);
+  border-radius: var(--island-radius);
+  background: var(--island-surface);
+  box-shadow: var(--island-shadow);
+  transform-origin: center top;
+  pointer-events: auto;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .header-row {
+    background: color-mix(in srgb, var(--island-surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
+.site-header[data-retracted] .header-row {
+  --island-lift: calc(-100% - var(--island-inset));
+  --island-scale: .965;
+  --island-opacity: 0;
+  --island-pointer: none;
+  --island-duration: 260ms;
+  transform: translateY(var(--island-lift)) scale(var(--island-scale));
+  opacity: var(--island-opacity);
+  pointer-events: var(--island-pointer);
+}
+
+.site-header:has(:focus-visible) .header-row {
+  --island-lift: 0px;
+  --island-scale: 1;
+  --island-opacity: 1;
+  --island-pointer: auto;
+}
+
+.site-header .brand {
+  gap: .5rem;
+  font-size: clamp(1rem, 1.7vw, 1.1875rem);
+}
+
+.site-header .brand img { width: 2.25rem; height: 2.25rem; }
+.desktop-nav, .site-header .header-quote { display: none; }
+.mobile-menu { margin-inline-start: auto; }
+
+.menu-trigger, .site-header .button {
+  min-height: 2.75rem;
+  border-radius: var(--island-radius);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding-inline: .7rem;
+  border: 1px solid var(--border-strong);
+  font-weight: var(--weight-medium);
+}
+
+.menu-trigger:is(:focus-visible, :active), .mobile-menu[open] .menu-trigger { background: var(--background); }
+.menu-icon { display: grid; }
+.menu-icon svg { grid-area: 1 / 1; }
+.menu-close-icon, .mobile-menu[open] .menu-open-icon { opacity: 0; }
+.mobile-menu[open] .menu-close-icon { opacity: 1; }
+
+.menu-panel {
+  position: absolute;
+  inset: 100% -1px auto;
+  display: grid;
+  max-height: calc(100dvh - var(--island-clearance) - .75rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .2rem .75rem .75rem;
+  border: 1px solid var(--island-border);
+  border-top: 0;
+  border-radius: 0 0 var(--island-radius) var(--island-radius);
+  background: var(--island-surface);
+  box-shadow: var(--island-shadow);
+}
+
+.menu-panel > a:not(.button), .desktop-nav a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: .65rem;
+  border-radius: var(--island-radius);
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-medium);
+}
+
+.site-header nav a:not(.button):is([aria-current], :focus-visible, :active) { background: var(--background); }
+.site-header nav [aria-current] .bridge-label { --bridge-reveal: 0%; }
+.site-header .button[aria-current="page"] { box-shadow: 0 0 0 2px var(--island-surface), 0 0 0 3px var(--brand); }
+.menu-panel .button { margin-top: .35rem; }
+
+@media (width < 64rem) {
+  .site-header:has(.mobile-menu[open]) .header-row {
+    --island-lift: 0px;
+    --island-scale: 1;
+    --island-opacity: 1;
+    --island-pointer: auto;
+    border-bottom-color: transparent;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    background: var(--island-surface);
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .header-row { width: min(100% - 3rem, 74rem); }
+  .site-header .header-quote { display: inline-flex; margin-inline-start: auto; }
+  .mobile-menu { margin-inline-start: 0; }
+}
+
+@media (min-width: 64rem) {
+  :root { --island-height: 3.625rem; --island-inset: max(.75rem, env(safe-area-inset-top)); }
+  .header-row { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .desktop-nav { display: flex; align-items: center; gap: clamp(.15rem, .65vw, .55rem); }
+  .desktop-nav a { padding-inline: .55rem; white-space: nowrap; }
+  .mobile-menu { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-row {
+    transition:
+      transform var(--island-duration, 400ms) var(--motion-arrive),
+      opacity var(--island-duration, 400ms) var(--motion-arrive),
+      border-radius var(--motion-standard) var(--motion-ease);
+  }
+  .site-header:has(:focus-visible) .header-row { transition: none; }
+  .menu-icon svg { transition: rotate var(--motion-standard) var(--motion-arrive), opacity var(--motion-fast) var(--motion-ease); }
+  .menu-close-icon, .mobile-menu[open] .menu-open-icon { rotate: -25deg; }
+  .mobile-menu[open] .menu-close-icon { rotate: 0deg; }
+  .menu-trigger, .site-header nav a:not(.button) { transition: background-color var(--motion-standard) var(--motion-ease); }
+  .mobile-menu[open] .menu-panel { animation: island-menu var(--motion-standard) var(--motion-arrive); }
+}
+
+@keyframes island-menu {
+  from { opacity: .96; transform: translateY(calc(-1 * var(--motion-nudge))); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-trigger:hover, .site-header nav a:not(.button):hover { background: var(--background); }
+}
