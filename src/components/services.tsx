@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { services } from "../data/services";
+import { analyticsAction } from "../lib/analytics/contract";
 import { whatsappContact } from "../lib/whatsapp-config";
 
 export function Services({ quotePath }: { quotePath: string }) {
@@ -15,7 +16,8 @@ export function Services({ quotePath }: { quotePath: string }) {
 
         <nav className="service-waypoints" aria-label="Elegí tu forma de comprar">
           {services.map(({ id, name }) => (
-            <a key={id} className="text-link" href={`#servicio-${id}`}>
+            <a key={id} className="text-link" href={`#servicio-${id}`}
+              {...analyticsAction("service_selected", { service: id, placement: "services" })}>
               <span className="bridge-label">{name}</span><ArrowDown className="link-arrow link-arrow-down" size={15} aria-hidden="true" />
             </a>
           ))}
@@ -25,6 +27,7 @@ export function Services({ quotePath }: { quotePath: string }) {
           {services.map(({ id, label, name, headline, emphasis, description, steps, primary, secondary, image }) => {
             const isPersonal = id === "clientes";
             const quoteHref = { pathname: quotePath, query: { service: id } };
+            const analytics = analyticsAction("service_selected", { service: id, placement: "services" });
             const { alt, ...imageProps } = image;
 
             return (
@@ -35,14 +38,14 @@ export function Services({ quotePath }: { quotePath: string }) {
                   <p className="service-description">{description}</p>
                   <div className="service-actions">
                     {isPersonal ? (
-                      <Link href={quoteHref} className="button">{primary}</Link>
+                      <Link href={quoteHref} className="button" {...analytics}>{primary}</Link>
                     ) : (
-                      <a {...whatsappContact(id)} className="button">
+                      <a {...whatsappContact(id)} className="button" {...analytics} data-analytics-placement="services">
                         {primary}<ArrowUpRight size={17} aria-hidden="true" />
                         <span className="sr-only"> por WhatsApp (se abre en otra pestaña)</span>
                       </a>
                     )}
-                    <Link href={isPersonal ? "#explorar" : quoteHref} className="text-link">
+                    <Link href={isPersonal ? "#explorar" : quoteHref} className="text-link" {...analytics}>
                       <span className="bridge-label">{secondary}</span><ArrowRight className="link-arrow" size={16} aria-hidden="true" />
                     </Link>
                   </div>

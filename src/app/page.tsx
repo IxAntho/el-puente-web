@@ -10,6 +10,7 @@ import { SeasonalGuide } from "../components/seasonal-guide";
 import { Services } from "../components/services";
 import { SocialLinks } from "../components/social-links";
 import { categories, process, retailers } from "../data/home";
+import { analyticsAction } from "../lib/analytics/contract";
 import { siteUrl } from "../lib/site-url";
 import "./home.css";
 
@@ -89,7 +90,8 @@ export default function HomePage() {
           <div className="category-grid">
             {categories.map(({ name, image, photo, description }) => (
               <article className={`category category-${image}`} data-scroll-reveal key={image}>
-                <Link className="category-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}>
+                <Link className="category-link" href={{ pathname: quotePath, query: { category: image, source: "category" } }}
+                  {...analyticsAction("product_interest", { category: image, placement: "discovery" })}>
                   <div className="category-media">
                     <Image className="category-photo" src={photo.src} alt="" width={photo.width} height={photo.height} sizes={photo.sizes} />
                   </div>
@@ -204,7 +206,7 @@ export default function HomePage() {
                 <h3 id="about-social-title">Sigamos en contacto.</h3>
                 <p>Encontrá ideas nuevas o escribinos si ya tenés algo en mente.</p>
               </div>
-              <SocialLinks />
+              <SocialLinks placement="about" />
             </nav>
           </section>
 

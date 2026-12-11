@@ -34,7 +34,7 @@ export default function PoliciesPage() {
           <div className="policies-contact">
             <h2>¿Tenés una consulta?</h2>
             <p>Usá nuestro canal oficial para resolver dudas o hacer una reclamación.</p>
-            <a {...whatsappContact("soporte")} className="button">
+            <a {...whatsappContact("soporte")} className="button" data-analytics-placement="policies">
               <MessageCircle size={18} aria-hidden="true" /> Escribinos por WhatsApp
               <span className="sr-only"> (se abre en otra pestaña)</span>
             </a>

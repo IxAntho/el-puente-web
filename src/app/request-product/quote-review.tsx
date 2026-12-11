@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ServiceId } from "../../data/services";
+import { trackAnalytics } from "../../lib/analytics/client";
 import { hasSensitiveQuoteText } from "../../lib/quotes/whatsapp-privacy";
 import { buildWhatsAppLink, whatsappContactHref, whatsappExternalLink, type WhatsAppContext } from "../../lib/whatsapp";
 
@@ -11,11 +13,12 @@ function openWhatsApp(href: string) {
   link.click();
 }
 
-export function QuoteReview({ draft, isInquiry, number, context, onEdit }: {
+export function QuoteReview({ draft, isInquiry, number, context, analyticsContext, onEdit }: {
   draft: string;
   isInquiry: boolean;
   number?: string;
   context: WhatsAppContext;
+  analyticsContext: { service: ServiceId; product?: string; category?: string };
   onEdit: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -27,9 +30,14 @@ export function QuoteReview({ draft, isInquiry, number, context, onEdit }: {
 
   useEffect(() => heading.current?.focus(), []);
 
+  function recordHandoff(handoff: "draft" | "manual") {
+    trackAnalytics("whatsapp_opened", { ...analyticsContext, placement: "quote-review", handoff });
+  }
+
   function continueInWhatsApp() {
     if (manual || sensitive) {
       openWhatsApp(whatsappContactHref);
+      recordHandoff("manual");
       return;
     }
 
@@ -40,6 +48,7 @@ export function QuoteReview({ draft, isInquiry, number, context, onEdit }: {
     }
 
     openWhatsApp(href);
+    recordHandoff("draft");
     setHandoff("attempted");
   }
 
@@ -92,7 +101,8 @@ export function QuoteReview({ draft, isInquiry, number, context, onEdit }: {
           <p>Podés copiar el borrador, abrir el chat y pegarlo ahí.</p>
           <div className="quote-actions">
             <button className="text-link" type="button" onClick={copyDraft}><span className="bridge-label">Copiá el borrador</span></button>
-            <a className="text-link" href={whatsappContactHref} {...whatsappExternalLink} data-whatsapp-intent="contact_open" data-whatsapp-context={context}>
+            <a className="text-link" href={whatsappContactHref} {...whatsappExternalLink}
+              data-whatsapp-intent="contact_open" data-whatsapp-context={context} onClick={() => recordHandoff("manual")}>
               <span className="bridge-label">Abrí el chat</span><span className="sr-only"> (se abre en otra pestaña)</span>
             </a>
           </div>

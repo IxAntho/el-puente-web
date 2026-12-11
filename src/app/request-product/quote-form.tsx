@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ServiceId, ServiceInquiry } from "../../data/services";
+import { trackAnalytics } from "../../lib/analytics/client";
 import { clearQuoteProduct, readQuoteProduct } from "../../lib/quotes/prefill";
 import { isProductLink, quoteFieldLimits, type QuoteFailure, type QuoteField, type QuoteResponse, type QuoteValues } from "../../lib/quotes/shared";
 import { whatsappExternalLink, type WhatsAppContext } from "../../lib/whatsapp";
@@ -99,7 +100,9 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
   const honeypot = useRef<HTMLInputElement>(null);
   const editing = useRef(false);
   const submitting = useRef(false);
+  const started = useRef(false);
   const requestId = useRef<string | null>(null);
+  const analyticsContext = { service, product, category };
 
   const isInquiry = service !== "clientes" || Boolean(product);
   const lockerDescription: Field = { name: "description", label: inquiry?.fieldLabel ?? "¿Qué querés enviar?", required: true, rows: 3 };
@@ -139,6 +142,7 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
   async function review(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
+    recordStart();
     submitting.current = true;
     setPending(true);
     setFeedback(null);
@@ -160,8 +164,12 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
       });
       const result: QuoteResponse = await response.json();
       if (response.ok && result.ok && typeof result.draft === "string") {
+        trackAnalytics("quote_validated", { ...analyticsContext, placement: "quote-form" });
         setDraft(result.draft);
       } else {
+        if (response.status === 400 && !result.ok && result.fields) {
+          trackAnalytics("quote_validation_failed", { ...analyticsContext, placement: "quote-form", outcome: "invalid" });
+        }
         if (response.status === 409) requestId.current = null;
         setFeedback(!result.ok && typeof result.message === "string" ? result : connectionError);
       }
@@ -174,10 +182,17 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
     }
   }
 
+  function recordStart() {
+    if (started.current) return;
+    started.current = true;
+    trackAnalytics("quote_started", { ...analyticsContext, placement: "quote-form" });
+  }
+
   function renderField(field: Field) {
     return (
       <FieldControl key={field.name} field={field} value={fields[field.name] ?? ""} error={feedback?.fields?.[field.name]}
         onChange={(value) => {
+          recordStart();
           requestId.current = null;
           setFields((current) => ({ ...current, [field.name]: value }));
           setFeedback(null);
@@ -203,7 +218,8 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
         {feedback && (
           <div>
             <p ref={formError} className="field-error" role="alert" tabIndex={-1}>{feedback.message}</p>
-            <a className="text-link" href={whatsappHref} {...whatsappExternalLink} data-whatsapp-intent="contact_open" data-whatsapp-context={whatsappContext}>
+            <a className="text-link" href={whatsappHref} {...whatsappExternalLink} data-whatsapp-intent="contact_open"
+              data-whatsapp-context={whatsappContext} data-analytics-placement="quote-form">
               <span className="bridge-label">Escribinos por WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
             </a>
           </div>
@@ -236,7 +252,9 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
           isInquiry={isInquiry}
           number={whatsappNumber}
           context={whatsappContext}
+          analyticsContext={analyticsContext}
           onEdit={() => {
+            trackAnalytics("quote_edited", { ...analyticsContext, placement: "quote-review" });
             editing.current = true;
             setDraft("");
           }}

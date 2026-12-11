@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ClipboardList, PackageCheck, ShieldCheck } from "lucide-react";
 import { referralRewards } from "../data/policies";
+import { analyticsAction } from "../lib/analytics/contract";
 import { whatsappContact } from "../lib/whatsapp-config";
 
 const benefits = [
@@ -23,6 +24,8 @@ const benefits = [
 ] as const;
 
 export function PurchaseBenefits() {
+  const referralAnalytics = analyticsAction("referral_interest", { placement: "referrals" });
+
   return (
     <section id="beneficios" className="container-wide benefits-chapter" aria-labelledby="benefits-title" tabIndex={-1}>
       <div id="guias" className="benefits-overview">
@@ -69,18 +72,18 @@ export function PurchaseBenefits() {
             <div><dt>Para vos</dt><dd><strong>{referralRewards.credit}</strong> de crédito por cada referido que califique</dd></div>
           </dl>
           <details className="referral-terms">
-            <summary><span className="bridge-label">Mirá las condiciones del programa</span><ChevronDown size={20} aria-hidden="true" /></summary>
+            <summary {...referralAnalytics}><span className="bridge-label">Mirá las condiciones del programa</span><ChevronDown size={20} aria-hidden="true" /></summary>
             <ul>
               <li>El programa es solo para clientes que compran al detalle.</li>
               <li>Tu amigo debe ser cliente nuevo. Su primer pedido debe quedar pagado y entregado.</li>
               <li>Podés usar tu crédito desde la siguiente caja de compras. Tiene una vigencia de 12 meses.</li>
               <li>Consultá con El Puente si tu compra califica y cómo podés aplicar el crédito.</li>
             </ul>
-            <Link href="/politicas#lealtad-y-referidos" className="text-link">
+            <Link href="/politicas#lealtad-y-referidos" className="text-link" {...referralAnalytics}>
               <span className="bridge-label">Leé la política de referidos</span><ArrowRight className="link-arrow" size={16} aria-hidden="true" />
             </Link>
           </details>
-          <a {...whatsappContact("lealtad")} className="text-link">
+          <a {...whatsappContact("lealtad")} className="text-link" {...referralAnalytics} data-analytics-placement="referrals">
             <span className="bridge-label">Consultá por referidos en WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
           </a>
         </div>

@@ -24,7 +24,7 @@ export function LocalDelivery({ quotePath }: { quotePath: string }) {
           <div className="local-status">
             <strong>Disponibilidad por confirmar</strong>
             <p>Estas son recomendaciones. Consultanos si el producto ya está disponible en Guatemala y qué opciones de entrega hay para tu ubicación.</p>
-            <a {...whatsappContact("entrega-inmediata")} className="text-link">
+            <a {...whatsappContact("entrega-inmediata")} className="text-link" data-analytics-placement="immediate-delivery">
               <span className="bridge-label">Consultá por WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
             </a>
           </div>

@@ -606,25 +606,7 @@ Use route-level error boundaries only where they improve recovery.
 
 ## 24. Analytics Contract
 
-Provider is deferred until deployment stage.
-
-Minimum event vocabulary:
-
-```text
-view_home
-click_primary_cta
-start_quote_request
-submit_quote_request
-click_whatsapp
-view_store
-view_product
-view_opportunity
-view_guide
-view_calendar_event
-view_box
-```
-
-Create a small analytics adapter rather than scattering provider-specific calls throughout components.
+Components use a provider-independent catalog of public events. The implementation prepares a Vercel Web Analytics adapter with collection off by default. See [Analytics](./ANALYTICS.md) for event coverage, privacy, and production activation.
 
 ---
 
@@ -746,7 +728,7 @@ Do not introduce a CMS merely because content exists.
 | No database/CMS initially | Approved |
 | Quote delivery abstracted behind submission contract | Approved |
 | Zod planned for server validation | Approved |
-| Analytics provider deferred | Approved |
+| Vercel Web Analytics adapter available after production verification | Prepared |
 | Hosting provider deferred to deploy stage | Approved |
 | Mobile-first responsive baseline | Approved |
 

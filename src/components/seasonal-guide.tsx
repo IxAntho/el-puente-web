@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { analyticsAction } from "../lib/analytics/contract";
 
 const seasons = [
   {
@@ -46,6 +47,7 @@ export function SeasonalGuide() {
                 name="shopping-season"
                 defaultChecked={index === 0}
                 aria-controls="season-notes"
+                {...analyticsAction("seasonal_interest", { season: id, placement: "seasonal-guide" })}
               />
               <span>{name}</span>
             </label>

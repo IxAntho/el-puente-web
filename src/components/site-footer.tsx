@@ -35,7 +35,7 @@ export function SiteFooter() {
           </nav>
           <nav className="footer-social" aria-labelledby="footer-social-title">
             <p id="footer-social-title">Redes y contacto</p>
-            <SocialLinks />
+            <SocialLinks placement="footer" />
           </nav>
         </div>
         <p className="footer-copyright">© <CopyrightYear initialYear={getCopyrightYear()} /> El Puente. Todos los derechos reservados.</p>

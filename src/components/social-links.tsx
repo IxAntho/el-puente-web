@@ -1,5 +1,6 @@
 import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 import { socialChannels } from "../data/brand";
+import { analyticsAction } from "../lib/analytics/contract";
 import { whatsappContact } from "../lib/whatsapp-config";
 
 function WhatsApp({ size = 20 }: { size?: number }) {
@@ -13,7 +14,7 @@ function WhatsApp({ size = 20 }: { size?: number }) {
 
 const icons = { instagram: Instagram, facebook: Facebook, whatsapp: WhatsApp };
 
-export function SocialLinks() {
+export function SocialLinks({ placement }: { placement: "about" | "footer" }) {
   return (
     <ul className="social-links" role="list">
       {socialChannels.map((channel) => {
@@ -23,7 +24,8 @@ export function SocialLinks() {
           : { href: channel.href, target: "_blank", rel: "noopener noreferrer" };
         return (
           <li key={id}>
-            <a className="social-link" {...link}>
+            <a className="social-link" {...link} data-analytics-placement={placement}
+              {...analyticsAction("social_link_clicked", { platform: id, placement })}>
               <span className="social-icon" aria-hidden="true"><Icon size={20} /></span>
               <span>
                 <span className="bridge-label">{name}</span>

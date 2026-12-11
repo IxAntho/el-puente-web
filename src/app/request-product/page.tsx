@@ -3,6 +3,7 @@ import Link from "next/link";
 import { services } from "../../data/services";
 import { resolveQuoteContext, type QuoteSearchParams } from "../../lib/quotes/context";
 import { whatsappContact, whatsappNumber } from "../../lib/whatsapp-config";
+import { analyticsAction } from "../../lib/analytics/contract";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
@@ -32,7 +33,8 @@ export default async function RequestProductPage({
       {selectedCategory && <p className="mt-3">Categoría: <strong>{selectedCategory.name}</strong></p>}
       <nav className="quote-service-links" aria-label="Elegí el servicio">
         {services.map(({ id, label }) => (
-          <Link key={id} href={{ pathname: "/request-product", query: { service: id } }} aria-current={id === activeService ? "page" : undefined}>
+          <Link key={id} href={{ pathname: "/request-product", query: { service: id } }} aria-current={id === activeService ? "page" : undefined}
+            {...analyticsAction("service_selected", { service: id, placement: "quote-form" })}>
             {label}
           </Link>
         ))}

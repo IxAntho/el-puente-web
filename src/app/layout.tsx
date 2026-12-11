@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Analytics } from "../components/analytics";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { getAnalyticsConfig } from "../lib/analytics/config";
 import { siteUrl } from "../lib/site-url";
 import "./globals.css";
 import "./site-header.css";
@@ -36,6 +38,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const analytics = getAnalyticsConfig();
+
   return (
     <html lang="es-GT" data-scroll-behavior="smooth" className={`${montserrat.variable} ${lora.variable}`}>
       <body>
@@ -43,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        {analytics && <Analytics config={analytics} />}
       </body>
     </html>
   );

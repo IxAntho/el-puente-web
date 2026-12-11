@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { LocalDeliveryProduct } from "../data/local-delivery";
+import { trackAnalytics } from "../lib/analytics/client";
+import { analyticsAction } from "../lib/analytics/contract";
 
 function CampaignCrop({
   photo: { file, width, height, crop },
@@ -60,6 +62,7 @@ export function LocalProductCarousel({ products, quotePath }: { products: LocalD
   function showProduct(index: number) {
     const track = trackRef.current;
     if (!track || index < 0 || index > last) return;
+    trackAnalytics("immediate_delivery_interest", { product: products[index].id, placement: "immediate-delivery" });
     track.scrollTo({
       left: track.clientWidth * index,
       // Jump directly across distant picks so the intermediate products do not flash by.
@@ -130,6 +133,7 @@ export function LocalProductCarousel({ products, quotePath }: { products: LocalD
                 className="text-link"
                 href={{ pathname: quotePath, query: { source: "local-delivery", product: id } }}
                 aria-label={`Prepará tu consulta por ${name}`}
+                {...analyticsAction("immediate_delivery_interest", { product: id, placement: "immediate-delivery" })}
               >
                 <span className="bridge-label">Prepará tu consulta</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
               </Link>
