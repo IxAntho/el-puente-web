@@ -42,6 +42,7 @@ test("Clientes prepares a private, structured WhatsApp draft", async () => {
   assert.equal(response.headers.get("access-control-allow-origin"), null);
   assert.deepEqual(Object.keys(result).sort(), ["draft", "ok"]);
   assert.match(result.draft, /confirmar si este producto está disponible/);
+  assert.match(result.draft, /Producto de la selección: Starface/);
   assert.match(result.draft, /Tenis color crema[\s\S]*Variante: 38[\s\S]*Cantidad: 2[\s\S]*Código de referido: AMIGO-123/);
 });
 

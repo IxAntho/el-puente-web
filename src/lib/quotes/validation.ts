@@ -90,7 +90,8 @@ function measure(text: string | undefined, unit: string) {
 
 export function prepareQuoteMessage(quote: z.infer<typeof quoteSchema>) {
   const service = services.find(({ id }) => id === quote.service)!;
-  const intro = service.inquiry?.draftIntro ?? (quote.service === "clientes" && quote.product
+  const selectedProduct = quote.service === "clientes" ? localDeliveryProducts.find(({ id }) => id === quote.product) : undefined;
+  const intro = service.inquiry?.draftIntro ?? (selectedProduct
     ? "Hola, El Puente. Quisiera confirmar si este producto está disponible y conocer las opciones de entrega en Guatemala."
     : "Hola, El Puente. Quiero solicitar una cotización.");
   const lines = [intro, ""];
@@ -102,6 +103,7 @@ export function prepareQuoteMessage(quote: z.infer<typeof quoteSchema>) {
   add("Servicio", service.label);
   switch (quote.service) {
     case "clientes":
+      if (selectedProduct?.name !== quote.description) add("Producto de la selección", selectedProduct?.name);
       add("Producto", quote.description);
       add("Enlace", quote.link);
       add("Categoría", categories.find(({ image }) => image === quote.category)?.name);

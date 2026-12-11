@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
-import { whatsAppHref } from "../data/brand";
 import { services } from "../data/services";
+import { whatsappContact } from "../lib/whatsapp-config";
 
 export function Services({ quotePath }: { quotePath: string }) {
   return (
@@ -37,7 +37,7 @@ export function Services({ quotePath }: { quotePath: string }) {
                     {isPersonal ? (
                       <Link href={quoteHref} className="button">{primary}</Link>
                     ) : (
-                      <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" className="button">
+                      <a {...whatsappContact(id)} className="button">
                         {primary}<ArrowUpRight size={17} aria-hidden="true" />
                         <span className="sr-only"> por WhatsApp (se abre en otra pestaña)</span>
                       </a>

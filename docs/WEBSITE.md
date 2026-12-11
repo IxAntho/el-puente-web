@@ -352,7 +352,7 @@ Primary CTA:
 After server validation:
 
 - show the prepared draft and an edit action;
-- let the customer copy the draft and open the official WhatsApp conversation;
+- open the official WhatsApp conversation with the reviewed draft on explicit customer action, with manual copying available as a fallback;
 - confirm receipt only when delivery to El Puente is verifiable.
 
 Do not promise a response time until confirmed by the business.

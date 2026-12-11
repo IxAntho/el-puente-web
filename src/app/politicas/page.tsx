@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
-import { whatsAppHref } from "../../data/brand";
 import { policyCategories } from "../../data/policies";
 import { siteUrl } from "../../lib/site-url";
+import { whatsappContact } from "../../lib/whatsapp-config";
 import "./policies.css";
 
 const description = "Conocé las condiciones de compra, entrega y devolución de El Puente en Guatemala. Consultá también nuestros servicios, el programa de referidos y tus derechos.";
@@ -34,7 +34,7 @@ export default function PoliciesPage() {
           <div className="policies-contact">
             <h2>¿Tenés una consulta?</h2>
             <p>Usá nuestro canal oficial para resolver dudas o hacer una reclamación.</p>
-            <a href={whatsAppHref} className="button" target="_blank" rel="noopener noreferrer">
+            <a {...whatsappContact("soporte")} className="button">
               <MessageCircle size={18} aria-hidden="true" /> Escribinos por WhatsApp
               <span className="sr-only"> (se abre en otra pestaña)</span>
             </a>

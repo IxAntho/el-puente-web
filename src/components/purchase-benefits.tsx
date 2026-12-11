@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ClipboardList, PackageCheck, ShieldCheck } from "lucide-react";
 import { referralRewards } from "../data/policies";
+import { whatsappContact } from "../lib/whatsapp-config";
 
 const benefits = [
   {
@@ -79,6 +80,9 @@ export function PurchaseBenefits() {
               <span className="bridge-label">Leé la política de referidos</span><ArrowRight className="link-arrow" size={16} aria-hidden="true" />
             </Link>
           </details>
+          <a {...whatsappContact("lealtad")} className="text-link">
+            <span className="bridge-label">Consultá por referidos en WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
+          </a>
         </div>
       </section>
     </section>

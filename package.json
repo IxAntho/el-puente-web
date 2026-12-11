@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:quotes": "node --test tests/quotes.test.mjs"
+    "test:quotes": "node --test tests/quotes.test.mjs",
+    "test:whatsapp": "node --experimental-strip-types --test tests/whatsapp.test.mjs"
   },
   "engines": {
     "node": ">=22"

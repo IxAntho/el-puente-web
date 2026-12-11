@@ -187,7 +187,10 @@ main:focus { outline: none; }
 .quote-review { display: grid; gap: .8rem; }
 .quote-review h2 { font-size: var(--font-size-compact-heading); text-wrap: initial; }
 .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
-.quote-status { min-block-size: 1lh; font-weight: var(--weight-semibold); }
+.quote-fallback { border-top: 1px solid var(--border); padding-top: .5rem; }
+.quote-fallback summary { display: flex; align-items: center; min-height: 2.75rem; font-weight: var(--weight-semibold); }
+.quote-fallback summary::after { content: "+"; margin-inline-start: .5rem; }
+.quote-fallback[open] summary::after { content: "−"; }
 
 @media (min-width: 40rem) {
   :root { --gutter: 1.5rem; --section: 4.5rem; }
@@ -231,7 +234,6 @@ main:focus { outline: none; }
     animation: motion-rise var(--motion-entrance) var(--motion-arrive) var(--motion-delay, 0ms) backwards;
   }
   [data-scroll-revealed]:is(:focus-within, :target) { animation-duration: 0ms; animation-delay: 0ms; }
-  .quote-status:not(:empty) { animation: motion-rise var(--motion-standard) var(--motion-ease); }
   .mobile-menu[open] .menu-panel { animation: motion-menu var(--motion-standard) var(--motion-arrive); }
   .menu-icon svg { transition: rotate var(--motion-standard) var(--motion-arrive), opacity var(--motion-fast) var(--motion-ease); }
   .menu-close-icon, .mobile-menu[open] .menu-open-icon { rotate: -25deg; }

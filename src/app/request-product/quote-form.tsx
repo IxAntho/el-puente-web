@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { whatsAppHref } from "../../data/brand";
 import type { ServiceId, ServiceInquiry } from "../../data/services";
 import { clearQuoteProduct, readQuoteProduct } from "../../lib/quotes/prefill";
 import { isProductLink, quoteFieldLimits, type QuoteFailure, type QuoteField, type QuoteResponse, type QuoteValues } from "../../lib/quotes/shared";
+import { whatsappExternalLink, type WhatsAppContext } from "../../lib/whatsapp";
+import { QuoteReview } from "./quote-review";
 
 type Field = {
   name: QuoteField;
@@ -42,6 +43,9 @@ type QuoteFormProps = {
   category?: string;
   fromQuickRequest: boolean;
   inquiry?: ServiceInquiry;
+  whatsappHref: string;
+  whatsappNumber?: string;
+  whatsappContext: WhatsAppContext;
 };
 
 const connectionError: QuoteFailure = {
@@ -81,7 +85,7 @@ function FieldControl({ field, value, error, onChange }: {
   );
 }
 
-export function QuoteForm({ service, productName, product, category, fromQuickRequest, inquiry }: QuoteFormProps) {
+export function QuoteForm({ service, productName, product, category, fromQuickRequest, inquiry, whatsappHref, whatsappNumber, whatsappContext }: QuoteFormProps) {
   const [quickProduct] = useState(() => fromQuickRequest ? readQuoteProduct() : "");
   const [fields, setFields] = useState<QuoteValues>(() => {
     const initial = productName ?? quickProduct;
@@ -90,11 +94,8 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<QuoteFailure | null>(null);
   const [draft, setDraft] = useState("");
-  const [status, setStatus] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const formError = useRef<HTMLParagraphElement>(null);
-  const reviewHeading = useRef<HTMLHeadingElement>(null);
-  const draftText = useRef<HTMLTextAreaElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   const editing = useRef(false);
   const submitting = useRef(false);
@@ -123,8 +124,7 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
   }, [fromQuickRequest]);
 
   useEffect(() => {
-    if (draft) reviewHeading.current?.focus();
-    else if (editing.current) {
+    if (!draft && editing.current) {
       form.current?.querySelector<HTMLElement>("#quote-description")?.focus();
       editing.current = false;
     }
@@ -160,7 +160,6 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
       });
       const result: QuoteResponse = await response.json();
       if (response.ok && result.ok && typeof result.draft === "string") {
-        setStatus("");
         setDraft(result.draft);
       } else {
         if (response.status === 409) requestId.current = null;
@@ -172,17 +171,6 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
       window.clearTimeout(timeout);
       submitting.current = false;
       setPending(false);
-    }
-  }
-
-  async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(draft);
-      setStatus("Copiaste el borrador.");
-    } catch {
-      draftText.current?.focus();
-      draftText.current?.select();
-      setStatus("Seleccionamos el texto para que podás copiarlo.");
     }
   }
 
@@ -211,11 +199,11 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
         aria-busy={pending}
         aria-describedby="quote-note quote-privacy"
       >
-        <p id="quote-privacy">Compartí solo los datos de la compra o del envío. Guardá los datos de pago y las direcciones para cuando coordinemos por WhatsApp.</p>
+        <p id="quote-privacy">Compartí solo los datos de la compra o del envío. Guardá las direcciones y los datos de pago para coordinarlos por el canal oficial.</p>
         {feedback && (
           <div>
             <p ref={formError} className="field-error" role="alert" tabIndex={-1}>{feedback.message}</p>
-            <a className="text-link" href={whatsAppHref} target="_blank" rel="noopener noreferrer">
+            <a className="text-link" href={whatsappHref} {...whatsappExternalLink} data-whatsapp-intent="contact_open" data-whatsapp-context={whatsappContext}>
               <span className="bridge-label">Escribinos por WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
             </a>
           </div>
@@ -243,25 +231,16 @@ export function QuoteForm({ service, productName, product, category, fromQuickRe
       <p className="sr-only" role="status">{pending ? "Preparando tu borrador…" : ""}</p>
 
       {draft && (
-        <div className="quote-review">
-          <h2 ref={reviewHeading} tabIndex={-1}>Tu borrador está listo</h2>
-          <p>Copiá el borrador y pegalo en WhatsApp para enviarlo a El Puente.</p>
-          <div>
-            <label htmlFor="quote-text">{isInquiry ? "Texto de la consulta" : "Texto de la solicitud"}</label>
-            <textarea ref={draftText} id="quote-text" value={draft} rows={7} readOnly />
-          </div>
-          <div className="quote-actions">
-            <button className="button" type="button" onClick={copyDraft}>Copiá el borrador</button>
-            <a className="text-link" href={whatsAppHref} target="_blank" rel="noopener noreferrer">
-              <span className="bridge-label">Abrí WhatsApp</span><span className="sr-only"> (se abre en otra pestaña)</span>
-            </a>
-            <button className="text-link" type="button" onClick={() => {
-              editing.current = true;
-              setDraft("");
-            }}><span className="bridge-label">Editá los datos</span></button>
-          </div>
-          <p className="quote-status" role="status">{status}</p>
-        </div>
+        <QuoteReview
+          draft={draft}
+          isInquiry={isInquiry}
+          number={whatsappNumber}
+          context={whatsappContext}
+          onEdit={() => {
+            editing.current = true;
+            setDraft("");
+          }}
+        />
       )}
     </div>
   );

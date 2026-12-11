@@ -1,5 +1,6 @@
 import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 import { socialChannels } from "../data/brand";
+import { whatsappContact } from "../lib/whatsapp-config";
 
 function WhatsApp({ size = 20 }: { size?: number }) {
   return (
@@ -15,11 +16,14 @@ const icons = { instagram: Instagram, facebook: Facebook, whatsapp: WhatsApp };
 export function SocialLinks() {
   return (
     <ul className="social-links" role="list">
-      {socialChannels.map(({ id, name, href, purpose }) => {
+      {socialChannels.map((channel) => {
+        const { id, name, purpose } = channel;
         const Icon = icons[id];
+        const link = id === "whatsapp" ? whatsappContact("contacto")
+          : { href: channel.href, target: "_blank", rel: "noopener noreferrer" };
         return (
           <li key={id}>
-            <a className="social-link" href={href} target="_blank" rel="noopener noreferrer">
+            <a className="social-link" {...link}>
               <span className="social-icon" aria-hidden="true"><Icon size={20} /></span>
               <span>
                 <span className="bridge-label">{name}</span>

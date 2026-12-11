@@ -1,4 +1,4 @@
-export const whatsAppHref = "https://api.whatsapp.com/message/33JQMVWFQLIGH1?app_absent=0&autoload=1";
+export const whatsappBusinessNumber = "50245064076";
 
 export const socialChannels = [
   {
@@ -17,7 +17,6 @@ export const socialChannels = [
     id: "whatsapp",
     name: "WhatsApp",
     purpose: "Consultas directas y cotizaciones",
-    href: whatsAppHref,
   },
 ] as const;
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { whatsAppHref } from "../../data/brand";
 import { services } from "../../data/services";
 import { resolveQuoteContext, type QuoteSearchParams } from "../../lib/quotes/context";
+import { whatsappContact, whatsappNumber } from "../../lib/whatsapp-config";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
@@ -20,6 +20,8 @@ export default async function RequestProductPage({
   const { localProduct, selectedService, activeService, selectedCategory } = resolveQuoteContext(params);
   const inquiry = selectedService?.inquiry;
   const fromQuickRequest = params.source === "home" && activeService === "clientes";
+  const whatsappContext = localProduct ? "entrega-inmediata" : activeService;
+  const contact = whatsappContact(whatsappContext, localProduct?.name);
 
   return (
     <main className="container-wide section-pad quote-page" id="contenido" tabIndex={-1}>
@@ -43,7 +45,7 @@ export default async function RequestProductPage({
         </p>
         <noscript>
           <style>{"#quote-form { display: none; }"}</style>
-          <p className="mt-4">Activá JavaScript para revisar y copiar los datos de tu {localProduct ? "consulta" : "solicitud"}. También podés <a className="underline" href={whatsAppHref}>escribirnos por WhatsApp</a>.</p>
+          <p className="mt-4">Activá JavaScript para preparar tu {localProduct ? "consulta" : "solicitud"}. También podés <a className="underline" {...contact}>escribirnos por WhatsApp<span className="sr-only"> (se abre en otra pestaña)</span></a>.</p>
         </noscript>
         <QuoteForm
           key={JSON.stringify([fromQuickRequest, activeService, selectedCategory?.image, localProduct?.id])}
@@ -53,6 +55,9 @@ export default async function RequestProductPage({
           category={selectedCategory?.image}
           fromQuickRequest={fromQuickRequest}
           inquiry={inquiry}
+          whatsappHref={contact.href}
+          whatsappNumber={whatsappNumber}
+          whatsappContext={whatsappContext}
         />
       </div>
     </main>
