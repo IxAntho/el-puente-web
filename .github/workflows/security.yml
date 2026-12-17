@@ -1,0 +1,56 @@
+name: Security checks
+
+on:
+  pull_request:
+    branches: [main, feature/backend-foundation]
+  push:
+    branches: [main, feature/backend-foundation]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      EL_PUENTE_PREVIEW: 1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Scan repository history for secrets
+        shell: bash
+        run: |
+          scanner_dir=$(mktemp -d)
+          curl --proto '=https' --fail --silent --show-error --location \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output "$scanner_dir/gitleaks.tar.gz"
+          printf '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  %s\n' "$scanner_dir/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$scanner_dir/gitleaks.tar.gz" -C "$scanner_dir" gitleaks
+          "$scanner_dir/gitleaks" git --redact --log-opts=--all .
+          printf '%s\n' "$scanner_dir" >> "$GITHUB_PATH"
+      - name: Install and audit locked dependencies
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Check source and production build
+        run: |
+          npm run lint
+          npm run build
+          npm run typecheck
+          gitleaks dir --redact .next/static
+      - name: Check quote and WhatsApp regressions
+        shell: bash
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 &
+          quote_server=$!
+          trap 'kill "$quote_server" 2>/dev/null || true' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ --output /dev/null
+          npm run test:quotes
+          npm run test:whatsapp

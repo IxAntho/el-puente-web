@@ -106,14 +106,13 @@
 .admin-meta, .admin-badge { font-size: var(--font-size-small); }
 .admin-badge { width: fit-content; padding: .2rem .6rem; border-radius: var(--radius-sm); background: var(--background); color: var(--text); }
 
-.admin-error, .admin-notice, .admin-mfa-key {
+.admin-error, .admin-notice {
   padding: .65rem var(--space-md);
   border-inline-start: .25rem solid var(--accent);
   background: var(--background);
   color: var(--text);
 }
 .admin-error { border-inline-start-color: var(--danger); }
-.admin-mfa-key code { color: var(--text); overflow-wrap: anywhere; }
 .admin-artwork { width: min(100%, 30rem); overflow: hidden; border-radius: var(--photo-radius); }
 .admin-artwork img { display: block; width: 100%; height: auto; }
 .admin-artwork .local-photo { position: relative; display: block; overflow: hidden; }

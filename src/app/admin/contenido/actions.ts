@@ -6,6 +6,7 @@ import { z } from "zod";
 import { contentInput, contentRevision, guatemalaDate, publicationOperation } from "../../../lib/cms/contracts";
 import { isAdminActionOrigin, requireAdministrator } from "../../../lib/admin/session";
 import type { AdminActionState } from "../../../lib/admin/state";
+import { securityEvent } from "../../../lib/security/events";
 
 const denied = { error: "Abrí el panel desde el sitio autorizado de El Puente." };
 const conflict = { error: "El contenido cambió en otra sesión. Recargá la página antes de continuar." };
@@ -15,6 +16,8 @@ function writeError(code?: string): AdminActionState {
   if (code === "23505") return { error: "Ya hay otra publicación para esa temporada. Archivala antes de publicar esta." };
   if (code === "22023") return { error: "Revisá la fecha de verificación y la vigencia antes de publicar." };
   if (code === "42501") return { error: "Verificá tu sesión de administrador e intentá de nuevo." };
+  if (code === "P0001") return { error: "Verificá tu autenticador de nuevo antes de publicar o archivar." };
+  securityEvent("admin_write_failed");
   return { error: "No pudimos guardar el cambio. Intentá de nuevo." };
 }
 
@@ -26,9 +29,14 @@ function readRevision(form: FormData) {
   });
 }
 
+function hasRepeatedFields(form: FormData, fields: string[]) {
+  return fields.some(field => form.getAll(field).length > 1);
+}
+
 export async function saveContent(_: AdminActionState, form: FormData): Promise<AdminActionState> {
   if (!await isAdminActionOrigin()) return denied;
   const { client } = await requireAdministrator();
+  if (hasRepeatedFields(form, ["id", "revision", "kind", "slot", "title", "description", "image_key", "display_order", "verified_on", "expires_on"])) return conflict;
   const editing = form.has("id");
   const current = readRevision(form);
   if (editing && !current.success) return conflict;
@@ -64,6 +72,7 @@ export async function saveContent(_: AdminActionState, form: FormData): Promise<
 export async function setPublication(_: AdminActionState, form: FormData): Promise<AdminActionState> {
   if (!await isAdminActionOrigin()) return denied;
   const { client } = await requireAdministrator();
+  if (hasRepeatedFields(form, ["id", "revision", "operation"])) return conflict;
   const current = readRevision(form);
   const operation = publicationOperation.safeParse(form.get("operation"));
   if (!current.success || !operation.success) return conflict;

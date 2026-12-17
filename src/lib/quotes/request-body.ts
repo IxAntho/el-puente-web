@@ -17,6 +17,7 @@ export async function readQuoteBody(request: Request): Promise<unknown> {
   }
 
   const length = request.headers.get("content-length");
+  if (length !== null && !/^\d+$/.test(length)) throw new QuoteBodyError(400, "Revisá los datos de tu solicitud.");
   if (length && Number(length) > maxBytes) throw new QuoteBodyError(413, "La solicitud es demasiado larga.");
   if (!request.body) throw new QuoteBodyError(400, "Revisá los datos de tu solicitud.");
 

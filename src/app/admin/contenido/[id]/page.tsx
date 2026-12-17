@@ -36,6 +36,7 @@ export default async function EditContentPage({ params, searchParams }: {
         <section className="admin-card admin-narrow" aria-labelledby="admin-publication">
           <h2 id="admin-publication">Publicación</h2>
           <p>Estas acciones usan el último borrador guardado.</p>
+          <Link href="/admin/mfa?renovar=1" className="text-link">Verificá tu autenticador</Link>
           <div className="admin-publication">
             {(["publish", "archive"] as const)
               .filter(operation => operation !== "archive" || content.entry.state !== "archived")

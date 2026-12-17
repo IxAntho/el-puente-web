@@ -146,6 +146,13 @@ test("Legacy quote URLs redirect without serializing the text", async () => {
   assert.doesNotMatch(await response.text(), /legacy-private-fixture/);
 });
 
+test("Ambiguous legacy context is omitted from the canonical redirect", async () => {
+  const url = new URL("/request-product?query=legacy-private-fixture&service=casillero&service=negocios", origin);
+  const response = await fetch(url, { redirect: "manual" });
+  assert.equal(response.status, 307);
+  assert.equal(new URL(response.headers.get("location"), origin).href, new URL("/request-product", origin).href);
+});
+
 test("Trusted ingress metadata and per-client quota", { skip: !useProxy }, async () => {
   const absent = await fetch(endpoint, {
     method: "POST",
