@@ -49,7 +49,9 @@ async function provision() {
 
   try {
     process.stdout.write(`Supabase project: ${origin.origin}\n`);
-    if (await terminal.question("Type CONFIRM after checking the project and your identity: ") !== "CONFIRM") return;
+    if (await terminal.question("Type CONFIRM after checking the project and your identity: ") !== "CONFIRM") {
+      throw new Error("Enrollment cancelled.");
+    }
     const email = (await terminal.question("Provisioned administrator email: ")).trim();
     const password = await hiddenQuestion("Password: ");
     const login = await client.auth.signInWithPassword({ email, password });

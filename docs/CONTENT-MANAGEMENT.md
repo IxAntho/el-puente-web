@@ -2,48 +2,63 @@
 
 The Spanish admin panel at `/admin` manages discovery cards, curated recommendations and seasonal guidance. Supabase Auth provides password login and TOTP. PostgreSQL stores drafts, published snapshots and a basic audit trail. The site continues to treat product recommendations as availability inquiries.
 
-## Connect a Supabase development project
+## Configure the dedicated development project
 
-1. Create a dedicated development project in the Supabase dashboard. Keep the development project, owner access and website environment variables separate from production.
-2. Under **Authentication → Sign In / Providers**, disable public sign-ups and anonymous sign-ins. Leave email/password sign-in available for accounts the owner creates. Enable TOTP enrollment and verification in the MFA settings. Set **Authentication → URL Configuration** to the authorized development website. Use the Supabase Auth rate limits and review the configured JWT expiry.
-3. Install the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started). From the repository root, authenticate the CLI and connect it to the **development** project. Check the project reference and reviewed migration list before applying the migrations.
+Phase 04.2 has passed end-to-end verification with a disposable PostgreSQL 17, Supabase Auth and PostgREST stack. The hosted development project, its owner identity and the final owner smoke test are pending.
 
-   ```sh
-   supabase login
-   supabase link --project-ref <development-project-reference>
-   supabase db push --dry-run
-   supabase db push
-   ```
+1. In the Supabase dashboard, create a separate **el-puente-dev** project in a Free organization. Select East US (North Virginia) when available. Keep its database, accounts and secrets separate from any production project.
+2. Under **Authentication → Sign In / Providers**, disable public sign-ups and anonymous sign-ins. Keep email/password sign-in available for accounts the owner creates. Enable TOTP enrollment and verification in the MFA settings. Under **Authentication → URL Configuration**, set the Site URL to `http://localhost:3000` and omit wildcard redirects. Confirm Auth rate limits and a JWT expiry of one hour or less. Set a minimum password length of 16 characters. Provision a unique, randomly generated administrator password from a password manager.
+3. In **Authentication → Users**, create the administrator account after verifying the identity through a separate trusted channel. Use a controlled address and confirm its ownership before marking it as verified. Keep the owner account and authenticator setup in a private terminal. The setup script will ask for the project reference and the public `sb_publishable_…` key from **Connect**. Keep the database password and all account secrets on the owner's machine.
 
-   The first migration creates the roles boundary, content tables, policies and operations. The second seeds the 12 approved entries with their existing identifiers, order and photographs. The initial evergreen entries carry neither invented verification dates nor expiration dates.
-4. In **Authentication → Users**, create the account after verifying the identity through a separate trusted channel. Keep the account outside the CMS allowlist until its authenticator has been verified. On a private terminal with the project's publishable configuration, run `node --env-file=.env.local scripts/enroll-admin.mjs`. Enter the account credentials, configure the authenticator if needed and verify its six-digit code. The script returns the user and factor UUIDs. The owner confirms both identifiers in the authorized setup session and records them in the development SQL editor.
+### Windows PowerShell
 
-   ```sql
-   insert into cms_private.administrators (user_id, approved_factor_id)
-   values ('<authorized-user-uuid>', '<verified-factor-uuid>')
-   on conflict (user_id) do update set approved_factor_id = excluded.approved_factor_id;
-   ```
+From a private checkout of `feature/backend-foundation`, with Node.js 22 or later installed, run these commands in Windows PowerShell 5.1 or newer. The release includes a native Windows ARM64 binary. The download is verified against the release checksum.
 
-   To revoke a user, remove the membership row and revoke their Supabase sessions and gateway access. For recovery, keep the user unlisted while verifying identity, replacing the credentials and factor, and confirming the new identifiers.
-5. Set the development configuration from the project's **Connect** dialog. Use the publishable key and a separate random 64-character hexadecimal CMS server secret. Keep the server secret in `.env.local` or the hosting secret manager and store only the SHA-256 hex digest in the SQL editor.
+```powershell
+git switch feature/backend-foundation
+git pull --ff-only origin feature/backend-foundation
+npm.cmd ci
 
-   ```dotenv
-   SUPABASE_URL=https://<development-project-reference>.supabase.co
-   SUPABASE_PUBLISHABLE_KEY=<publishable-key>
-   EL_PUENTE_ADMIN_ORIGIN=http://localhost:3000
-   EL_PUENTE_ADMIN_ENABLED=1
-   EL_PUENTE_CMS_SERVER_KEY=<random-64-character-hex-secret>
-   ```
+$arch = if ((Get-CimInstance Win32_Processor | Select-Object -First 1).Architecture -eq 12) { 'arm64' } else { 'amd64' }
+$release = 'https://github.com/supabase/cli/releases/download/v3.6.0'
+$asset = "supabase_3.6.0_windows_$arch.zip"
+$cliDir = Join-Path $env:TEMP ('el-puente-supabase-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $cliDir | Out-Null
+$archive = Join-Path $cliDir $asset
+$checksums = Join-Path $cliDir 'checksums.txt'
+Invoke-WebRequest -UseBasicParsing -Uri "$release/$asset" -OutFile $archive
+Invoke-WebRequest -UseBasicParsing -Uri "$release/checksums.txt" -OutFile $checksums
+$hash = Get-Content $checksums | Where-Object { $_ -match ("^[a-f0-9]{64}\s+\*?" + [regex]::Escape($asset) + '$') }
+if (!$hash -or (Get-FileHash $archive -Algorithm SHA256).Hash -ne ($hash -split '\s+')[0]) { throw 'Supabase CLI checksum mismatch.' }
+Expand-Archive -LiteralPath $archive -DestinationPath $cliDir
+$cli = (Get-ChildItem -LiteralPath $cliDir -Filter supabase.exe -File -Recurse | Select-Object -First 1).FullName
 
-   ```sql
-   update cms_private.security_settings
-   set server_key_digest = '<sha256-hex-digest>', admin_enabled = true;
-   ```
+& $cli login
+if ($LASTEXITCODE -ne 0) { throw 'Supabase login failed.' }
+powershell.exe -NoProfile -File .\scripts\setup-supabase.ps1 -CliPath $cli
+if ($LASTEXITCODE -ne 0) { throw 'CMS development setup did not complete.' }
+npm.cmd run dev -- --hostname 127.0.0.1
+```
 
-   Use the same configuration for build and start. The frontend reads published content when the database is configured. The two admin switches are independent. Hosted admin access also requires the HTTPS gateway configuration and verification described in [Security](./SECURITY.md#owner-configuration-and-production-blockers).
-6. Run `npm run dev` and open `http://localhost:3000/admin`. Sign in with the approved credentials and authenticator. Use **Verificá tu autenticador** before publishing or archiving if the last check was more than five minutes ago. Choose **Cerrar sesión** at the end of work.
+Review the migration dry run before typing `APPLY`. The approved versions are:
 
-For local Supabase, run `supabase start` from the repository root. The checked-in configuration disables public registration and enables TOTP. Use the local Studio or an authorized Auth Admin API client to create the test identity, then follow the private enrollment and allowlist process above. Use the local API origin and local anon key in the app configuration.
+| Version | Role |
+| --- | --- |
+| `20261211000100` | Creates the content schema, RLS, audit and editorial functions. |
+| `20261211000200` | Seeds the 12 approved entries and their published snapshots. |
+| `20261217000100` | Adds owner-approved TOTP binding, session checks, independent activation and shared rate counters. |
+
+A fresh project should report 12 editorial records and 12 snapshots. A previously edited project can report different counts. The setup checks the public API and database permissions, creates or reuses the server key in `.env.local` and invokes `scripts/enroll-admin.mjs`. Approve the two UUIDs only after checking the account and the authenticator binding. PostgreSQL rechecks that the factor belongs to the account and is verified. It stores only the SHA-256 digest, then the script enables the loopback application. To set up migrations and public content before creating the Auth account, pass `-PrepareOnly` and rerun without the switch when the account is ready. Each database command targets the explicitly selected development reference.
+
+Open [http://localhost:3000/admin](http://localhost:3000/admin). Sign in and confirm TOTP. Before publishing or archiving, use **Verificá tu autenticador** if the last check was more than five minutes ago. Sign out through **Cerrar sesión** and restart Next.js after changing local environment settings.
+
+### Owner verification
+
+- Check the three applied migrations and initial content in the development dashboard. Confirm public registration and anonymous sign-in are off, TOTP is enabled and the local checkout uses the development API endpoint. Keep production administrator access disabled.
+- Sign in and sign out. With a disposable draft, select an approved image, change its order, set verification and expiration dates, and open the private preview. Publish and check the public view and its quote context, then archive. Verify the activity log and confirm the archived content is absent from the public site. Leave live analytics off.
+- Keep `.env.local` private. The script refuses a different existing CMS target, an unexpected digest, a conflicting factor and a previously initialized database with the emergency switch off. Owner recovery and credential rotation are separate actions. [Security and recovery](./SECURITY.md#monitoring-and-response)
+
+For a disposable local Supabase stack, run `supabase start` from the repository root. The checked-in configuration disables public registration and anonymous sign-ins and enables TOTP. Use the authorized local Studio to create the test account, and use the local API origin and publishable or anon key. Run enrollment with `node --env-file=.env.local scripts/enroll-admin.mjs`. The checked-in activation SQL requires the UUIDs of the verified account and factor, and the SHA-256 digest of the local server credential. Keep the app and database gates independent.
 
 ## Editorial workflow
 
@@ -69,6 +84,18 @@ The repository supplies the migrations and setup instructions. A hosted Supabase
 
 Run the policy check against a disposable database with all migrations applied, as the database owner. Supply a provisioned test administrator's UUID and an authorized database connection through local environment variables. The test rolls back its changes.
 
-```sh
-psql "$CMS_TEST_DATABASE_URL" -v cms_admin_id="$CMS_TEST_ADMIN_ID" -f tests/cms-policies.sql
+```powershell
+psql.exe -X "$env:CMS_TEST_DATABASE_URL" -W -v "cms_admin_id=$env:CMS_TEST_ADMIN_ID" -f .\tests\cms-policies.sql
 ```
+
+Use the disposable database's connection URI without an embedded password and enter the password privately at the prompt. Use a session-capable connection and keep the CMS's app and database switches enabled for the disposable test.
+
+## Phase 04.2 verification
+
+| Check | Result |
+| --- | --- |
+| Fresh database | Rollback-only dry run followed by all three migrations in order. Verified 12 entries, 12 snapshots and the initially closed admin gate. |
+| Owner enrollment and setup | Real TOTP enrollment and activation SQL passed on disposable services. Verified repeat activation and rejection of an unverified factor, a different digest and an emergency-disabled database. PowerShell setup passed fixture checks for repeat execution, project selection, migration consent and database preflight. |
+| Editorial workflow | Chromium verified dashboard and logout, private preview, image selection, order, verification and expiry dates, draft edits, publishing, archiving, public updates, quotation context, WhatsApp handoff and the audit trail. The SQL suite rejected a stale revision. During a database API outage the admin denied entry while public contact and quotations remained available. |
+| Security | Verified disabled registration and anonymous sign-in, password-only denial, private caching, cross-origin write rejection, session expiry and revocation, blocked direct writes, and a shared PostgreSQL quota across application instances. |
+| Hosted requirements | Verify Auth configuration, the migration ledger and permissions on the owner's development project. Complete the owner sign-in and CMS smoke test. Native Windows execution, production gateways and infrastructure remain unverified. |
