@@ -12,13 +12,13 @@ This is the source of truth for sequencing and release gates. El Puente helps pe
 | 04 — Content management | Repository complete | The approved catalog is seeded, and editors can preview drafts, publish or archive snapshots, and review audit records in a disposable stack. |
 | 04.1 — Advanced security hardening | Repository complete | Enforced TOTP binding, live-session checks, a separate server credential, shared safeguards, and hosted gateway verification logic pass defensive regression tests. Live infrastructure checks belong to Phase 07. |
 | 04.2 — Supabase configuration and CMS verification | Complete in development | The disposable stack passed migration, seed and permission checks. The owner confirmed development setup and verified admin login, MFA, content creation, editing, previewing, publishing and archiving on the development project. |
-| 05 — Importation cycles | Pending | Define the source of cycle dates, admin changes and public availability behavior, then verify lifecycle and freshness. |
+| 05 — Importation cycles | Open | The branch includes the migration, admin workflow and homepage schedule. Apply the migration to the configured development project and obtain owner verification of the full workflow. |
 | 06 — Inventory | Pending | Track verified immediate-delivery availability with proven update and expiry rules. Keep recommendations distinct from confirmed availability. |
 | 07 — Production security and infrastructure | Pending | Pass and record evidence for every gate below on the intended infrastructure. |
 | 08 — Final security and functionality audit | Pending | Review production-equivalent journeys, policy consistency, accessibility and privacy. Resolve release blockers and record sign-off. |
 | 09 — Analytics activation and public deployment | Pending | Obtain approval, enable analytics on the approved host, verify collection and alerts, and deploy with a tested rollback path. |
 
-Phase 04.2 development verification is recorded. Remaining checks of the development configuration are tracked separately. Phase 05 is pending. [CMS verification](./CONTENT-MANAGEMENT.md#phase-042-verification) · [Development configuration checks](./CONTENT-MANAGEMENT.md#remaining-development-configuration-checks)
+Phase 04.2 development verification is recorded. Remaining checks of the development configuration are tracked separately. Phase 05 remains open pending the owner's development integration check. [Cycle upgrade and verification](./IMPORTATION-CYCLES.md#upgrade-the-existing-development-project) · [CMS verification](./CONTENT-MANAGEMENT.md#phase-042-verification) · [Development configuration checks](./CONTENT-MANAGEMENT.md#remaining-development-configuration-checks)
 
 ## Release acceptance
 

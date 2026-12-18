@@ -548,7 +548,7 @@ May show:
 - public note;
 - action.
 
-All timing must reflect real operations.
+All timing must reflect real operations. On the homepage, **Envíos a Guatemala** at `/#envios` shows the current or most recent published cycle and the next upcoming one. The final order day is inclusive in Guatemala. Shipping and arrival are estimates. With no published dates or a database outage, customers can still ask about timing when requesting a quotation. [Cycle workflow](./IMPORTATION-CYCLES.md#editorial-workflow)
 
 ---
 

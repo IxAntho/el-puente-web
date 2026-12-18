@@ -3,7 +3,7 @@ import { contentKinds, imageOptions, seasonSlots } from "./assets";
 
 export const contentId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
 const revision = z.number().int().positive();
-const plainText = (max: number) => z.string().transform(value => value.replace(/\r\n?/g, "\n").trim()).pipe(
+export const plainText = (max: number) => z.string().transform(value => value.replace(/\r\n?/g, "\n").trim()).pipe(
   z.string().min(1).max(max).refine(value => !/[<>\u0000-\u0008\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/u.test(value)),
 );
 

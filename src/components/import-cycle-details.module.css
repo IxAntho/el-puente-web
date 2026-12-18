@@ -1,0 +1,47 @@
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-md);
+  margin-block: var(--space-sm);
+}
+
+.cycle {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .45rem;
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.cycle :is(h2, h4, p, dl, dd) { margin: 0; }
+
+.label {
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+
+.badge {
+  background: var(--brand);
+  color: var(--brand-contrast);
+  border-radius: var(--radius-sm);
+  padding: .2rem .65rem;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+
+.badge[data-cycle-status="open"] { background: var(--color-coral); color: var(--text); }
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: .45rem var(--space-sm);
+  width: 100%;
+}
+
+.dates dt { font-size: var(--font-size-small); font-weight: var(--weight-semibold); }
+.note { white-space: pre-line; }

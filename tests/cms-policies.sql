@@ -1,4 +1,4 @@
--- Run as the database owner on a disposable development project after all three migrations.
+-- Run as the database owner on a disposable development project after the CMS migrations.
 -- Supply an existing authorized user's UUID with psql -v cms_admin_id='<uuid>'.
 \set ON_ERROR_STOP on
 begin;

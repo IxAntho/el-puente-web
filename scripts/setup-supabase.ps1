@@ -14,7 +14,7 @@ $managedKeys = @('SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'EL_PUENTE_ADMIN_OR
     'EL_PUENTE_ADMIN_ENABLED', 'EL_PUENTE_CMS_SERVER_KEY')
 $managedLine = '^\s*(?:export\s+)?(' + ($managedKeys -join '|') + ')\s*=(.*)$'
 $reviewedMigrations = @('20261211000100_content_management.sql', '20261211000200_approved_website_content.sql',
-    '20261217000100_admin_security.sql')
+    '20261217000100_admin_security.sql', '20261218000100_importation_cycles.sql')
 
 function Invoke-Supabase {
     & $cli.Source --workdir $repo --agent no @args
@@ -47,7 +47,7 @@ if ((Invoke-Supabase --version | Out-String).Trim() -notmatch '^v?3\.6\.0$') {
 $migrations = @(Get-ChildItem -LiteralPath (Join-Path $repo 'supabase/migrations') -Filter '*.sql' -File |
     Select-Object -ExpandProperty Name | Sort-Object)
 if (($migrations -join ',') -cne ($reviewedMigrations -join ',')) {
-    throw 'The migration set differs from the three reviewed Phase 04.2 migrations.'
+    throw 'The migration set differs from the four reviewed migrations.'
 }
 foreach ($name in $managedKeys) {
     if ([Environment]::GetEnvironmentVariable($name, 'Process')) {
@@ -112,7 +112,7 @@ if (!$serverKey) {
 if ($serverKey -cnotmatch '^[0-9a-f]{64}$') { throw 'The existing CMS server credential has an invalid format.' }
 
 Invoke-Supabase db push $target --skip-vault --dry-run
-if ((Read-Host 'Review the three approved migration versions in the guide. Type APPLY to continue') -cne 'APPLY') {
+if ((Read-Host 'Review the approved migration versions in the guide. Type APPLY to continue') -cne 'APPLY') {
     throw 'Migration confirmation required.'
 }
 Invoke-Supabase db push $target --skip-vault --yes
@@ -130,7 +130,7 @@ $result = (Invoke-Supabase db query $target --read-only --output json `
     --file (Join-Path $PSScriptRoot 'verify-supabase.sql') | Out-String) | ConvertFrom-Json
 $requiredChecks = @('reviewed_migrations_applied', 'cms_rls_enabled', 'public_snapshots_readable',
     'drafts_private', 'audit_private', 'direct_writes_blocked', 'anonymous_save_blocked',
-    'anonymous_publication_blocked')
+    'anonymous_publication_blocked', 'import_cycles_permissions')
 foreach ($check in $requiredChecks) {
     if ($result.$check -isnot [bool] -or !$result.$check) { throw "Database preflight failed: $check." }
 }

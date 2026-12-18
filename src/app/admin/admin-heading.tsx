@@ -7,7 +7,7 @@ export function AdminHeading({ title, signedIn = false, navigation = false, curr
   title: string;
   signedIn?: boolean;
   navigation?: boolean;
-  current?: "home" | "content";
+  current?: "home" | "content" | "cycles";
 }) {
   return (
     <>
@@ -25,7 +25,7 @@ export function AdminHeading({ title, signedIn = false, navigation = false, curr
       {navigation && <nav className="admin-nav" aria-label="Administración">
         <Link href="/admin" aria-current={current === "home" ? "page" : undefined}>Inicio</Link>
         <Link href="/admin/contenido" aria-current={current === "content" ? "page" : undefined}>Contenido</Link>
-        <span>Ciclos de importación <small>Próximamente</small></span>
+        <Link href="/admin/ciclos" aria-current={current === "cycles" ? "page" : undefined}>Ciclos de importación</Link>
         <span>Entrega inmediata <small>Próximamente</small></span>
       </nav>}
     </>

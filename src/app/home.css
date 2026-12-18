@@ -401,6 +401,7 @@
 .about-social p { margin-top: .35rem; }
 .shipping-panel { display: flex; align-items: flex-start; gap: .85rem; margin-top: 1.4rem; padding: clamp(1.05rem, 3vw, 1.65rem); border-radius: var(--radius-lg); background: var(--color-cream); }
 .shipping-panel > svg { flex: none; margin-top: .1rem; color: var(--color-slate-blue); }
+.shipping-panel > div { flex: 1; min-width: 0; }
 .shipping-panel p { margin-top: .35rem; }
 
 .closing { position: relative; isolation: isolate; overflow: hidden; color: var(--text-on-accent); text-align: center; background: var(--accent); --focus: var(--text-on-accent); }

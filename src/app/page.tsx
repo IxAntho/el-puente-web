@@ -9,10 +9,12 @@ import { QuickRequestForm } from "../components/quick-request-form";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SeasonalGuide } from "../components/seasonal-guide";
 import { Services } from "../components/services";
+import { ShippingCycles } from "../components/shipping-cycles";
 import { SocialLinks } from "../components/social-links";
 import { process, retailers } from "../data/home";
 import { analyticsAction } from "../lib/analytics/contract";
 import { getPublicCatalog } from "../lib/cms/public";
+import { getPublicCycles } from "../lib/cycles/public";
 import { usesManagedContent } from "../lib/supabase/config";
 import { siteUrl } from "../lib/site-url";
 import "./home.css";
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   if (usesManagedContent()) await connection();
-  const { categories, recommendations, seasons } = await getPublicCatalog();
+  const [{ categories, recommendations, seasons }, cycles] = await Promise.all([getPublicCatalog(), getPublicCycles()]);
 
   return (
     <main className="home" id="contenido" tabIndex={-1}>
@@ -220,11 +222,8 @@ export default async function HomePage() {
           <section id="envios" className="shipping-panel" aria-labelledby="shipping-title" tabIndex={-1}>
             <Package size={26} aria-hidden="true" />
             <div>
-              <h3 id="shipping-title">Próximo envío a Guatemala</h3>
-              <p>La próxima fecha todavía no está publicada. Podés preguntar por el calendario al cotizar.</p>
-              <Link href={quotePath} className="text-link">
-                <span className="bridge-label">Consultá al cotizar</span><ArrowRight size={16} className="link-arrow" aria-hidden="true" />
-              </Link>
+              <h3 id="shipping-title">Envíos a Guatemala</h3>
+              <ShippingCycles cycles={cycles} quotePath={quotePath} />
             </div>
           </section>
         </div>
