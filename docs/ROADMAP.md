@@ -11,14 +11,14 @@ This is the source of truth for sequencing and release gates. El Puente helps pe
 | 03 — Analytics | Repository complete | Allowlisted, privacy-conscious events and settings are implemented and validated with fixtures. Live activation belongs to Phase 09. |
 | 04 — Content management | Repository complete | The approved catalog is seeded, and editors can preview drafts, publish or archive snapshots, and review audit records in a disposable stack. |
 | 04.1 — Advanced security hardening | Repository complete | Enforced TOTP binding, live-session checks, a separate server credential, shared safeguards, and hosted gateway verification logic pass defensive regression tests. Live infrastructure checks belong to Phase 07. |
-| 04.2 — Supabase configuration and CMS verification | In progress | Verify the three migrations, seed and permissions, then provision the owner-approved account and complete the CMS smoke test with the authorized development project. Disposable-stack verification passed. Hosted setup and owner sign-in are pending. |
+| 04.2 — Supabase configuration and CMS verification | Complete in development | The disposable stack passed migration, seed and permission checks. The owner confirmed development setup and verified admin login, MFA, content creation, editing, previewing, publishing and archiving on the development project. |
 | 05 — Importation cycles | Pending | Define the source of cycle dates, admin changes and public availability behavior, then verify lifecycle and freshness. |
 | 06 — Inventory | Pending | Track verified immediate-delivery availability with proven update and expiry rules. Keep recommendations distinct from confirmed availability. |
 | 07 — Production security and infrastructure | Pending | Pass and record evidence for every gate below on the intended infrastructure. |
 | 08 — Final security and functionality audit | Pending | Review production-equivalent journeys, policy consistency, accessibility and privacy. Resolve release blockers and record sign-off. |
 | 09 — Analytics activation and public deployment | Pending | Obtain approval, enable analytics on the approved host, verify collection and alerts, and deploy with a tested rollback path. |
 
-Current work is Phase 04.2. Record the development tenant validation before starting Phase 05. [CMS setup and verification](./CONTENT-MANAGEMENT.md)
+Phase 04.2 development verification is recorded. Remaining checks of the development configuration are tracked separately. Phase 05 is pending. [CMS verification](./CONTENT-MANAGEMENT.md#phase-042-verification) · [Development configuration checks](./CONTENT-MANAGEMENT.md#remaining-development-configuration-checks)
 
 ## Release acceptance
 
@@ -28,14 +28,14 @@ Current work is Phase 04.2. Record the development tenant validation before star
 
 ## Phase 07 mandatory pre-launch security gates
 
-| Gate | Exit criteria |
-| --- | --- |
-| 07.1 — Historical repository exposure and containment | Owner assesses the exposure and approves a containment plan. Verify the public release artifacts and determine how to handle reachable history, retained refs and known external copies. |
-| 07.2 — Cloudflare Zero Trust configuration | Verify named identities, gateway MFA and matching signed assertions across the exact admin origin. Verify that direct origins and preview aliases deny access. |
-| 07.3 — Web Application Firewall configuration | Apply and test ingress controls for admin, Auth and quotations, including body limits and origin bypass protection. |
-| 07.4 — Production monitoring and security alerts | Verify redacted logs, protected audit access, alert delivery and named responders. |
-| 07.5 — Automated backups and recovery testing | Confirm backup coverage and restore a protected backup into an isolated environment. Verify content and authorization before any traffic switch. |
-| 07.6 — Production rate limiting | Verify shared and ingress limits, trusted client identification, aggregate budgets and degraded behavior on multiple instances. |
-| 07.7 — HTTPS, HSTS and infrastructure verification | Verify HTTPS, HSTS, exact hosts, cache separation, proxy behavior and separation of development and production credentials. |
+| Gate | Status | Exit criteria |
+| --- | --- | --- |
+| 07.1 — Historical repository exposure and containment | Pending | Owner assesses the exposure and approves a containment plan. Verify the public release artifacts and determine how to handle reachable history, retained refs and known external copies. |
+| 07.2 — Cloudflare Zero Trust configuration | Pending | Verify named identities, gateway MFA and matching signed assertions across the exact admin origin. Verify that direct origins and preview aliases deny access. |
+| 07.3 — Web Application Firewall configuration | Pending | Apply and test ingress controls for admin, Auth and quotations, including body limits and origin bypass protection. |
+| 07.4 — Production monitoring and security alerts | Pending | Verify redacted logs, protected audit access, alert delivery and named responders. |
+| 07.5 — Automated backups and recovery testing | Pending | Confirm backup coverage and restore a protected backup into an isolated environment. Verify content and authorization before any traffic switch. |
+| 07.6 — Production rate limiting | Pending | Verify shared and ingress limits, trusted client identification, aggregate budgets and degraded behavior on multiple instances. |
+| 07.7 — HTTPS, HSTS and infrastructure verification | Pending | Verify HTTPS, HSTS, exact hosts, cache separation, proxy behavior and separation of development and production credentials. |
 
-The historical exposure still needs an owner decision. Phase 04.2 local work can proceed while containment is assessed. Merge, deployment, production analytics, visibility changes and history changes each require the applicable approval. [Security](./SECURITY.md) · [Historical findings](./FRONTEND-READINESS.md#historical-exposure-and-containment)
+The historical exposure still needs an owner decision. Merge, deployment, production analytics, visibility changes and history changes each require the applicable approval. [Security](./SECURITY.md) · [Historical findings](./FRONTEND-READINESS.md#historical-exposure-and-containment)

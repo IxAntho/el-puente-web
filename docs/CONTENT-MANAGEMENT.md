@@ -4,7 +4,7 @@ The Spanish admin panel at `/admin` manages discovery cards, curated recommendat
 
 ## Configure the dedicated development project
 
-Phase 04.2 has passed end-to-end verification with a disposable PostgreSQL 17, Supabase Auth and PostgREST stack. The hosted development project, its owner identity and the final owner smoke test are pending.
+The owner has configured the development Supabase project and verified the CMS workflow. Use these setup instructions when provisioning a fresh development environment. [Verification results](#phase-042-verification)
 
 1. In the Supabase dashboard, create a separate **el-puente-dev** project in a Free organization. Select East US (North Virginia) when available. Keep its database, accounts and secrets separate from any production project.
 2. Under **Authentication → Sign In / Providers**, disable public sign-ups and anonymous sign-ins. Keep email/password sign-in available for accounts the owner creates. Enable TOTP enrollment and verification in the MFA settings. Under **Authentication → URL Configuration**, set the Site URL to `http://localhost:3000` and omit wildcard redirects. Confirm Auth rate limits and a JWT expiry of one hour or less. Set a minimum password length of 16 characters. Provision a unique, randomly generated administrator password from a password manager.
@@ -52,7 +52,7 @@ A fresh project should report 12 editorial records and 12 snapshots. A previousl
 
 Open [http://localhost:3000/admin](http://localhost:3000/admin). Sign in and confirm TOTP. Before publishing or archiving, use **Verificá tu autenticador** if the last check was more than five minutes ago. Sign out through **Cerrar sesión** and restart Next.js after changing local environment settings.
 
-### Owner verification
+### Smoke test for a fresh development setup
 
 - Check the three applied migrations and initial content in the development dashboard. Confirm public registration and anonymous sign-in are off, TOTP is enabled and the local checkout uses the development API endpoint. Keep production administrator access disabled.
 - Sign in and sign out. With a disposable draft, select an approved image, change its order, set verification and expiration dates, and open the private preview. Publish and check the public view and its quote context, then archive. Verify the activity log and confirm the archived content is absent from the public site. Leave live analytics off.
@@ -78,7 +78,7 @@ Prices, stock counts, cycles, commercial policies, official contact links, and b
 - Login and MFA share PostgreSQL rate counters across application instances. Use provider and ingress limits in the intended hosted environment. [Operational controls](./SECURITY.md#owner-configuration-and-production-blockers)
 - Configured public reads run on each request and share only a request-local snapshot. Publication and archiving invalidate the affected website routes. RLS and the app both exclude expired snapshots. With a configured database outage, the site keeps its public shell and quote/contact routes while replacing managed records with neutral guidance. The bundled original entries are used only when Supabase is unconfigured, so a configured outage never restores withdrawn or expired content.
 
-The repository supplies the migrations and setup instructions. A hosted Supabase project, owner account and production activation require separate authorization. No owner credentials or hosted resources are stored in the repository.
+The repository supplies the migrations and setup instructions. Keep owner credentials and project secrets in approved private storage. Production activation requires separate approval and verification. [Production gates](./ROADMAP.md#phase-07-mandatory-pre-launch-security-gates)
 
 ## Database regression check
 
@@ -92,10 +92,21 @@ Use the disposable database's connection URI without an embedded password and en
 
 ## Phase 04.2 verification
 
+The owner confirmed that the development Supabase project is configured and that administrator login, MFA, content creation, editing, previewing, publishing and archiving all passed in that environment.
+
+The earlier disposable-stack and setup fixture checks covered the following workflows and controls.
+
 | Check | Result |
 | --- | --- |
 | Fresh database | Rollback-only dry run followed by all three migrations in order. Verified 12 entries, 12 snapshots and the initially closed admin gate. |
 | Owner enrollment and setup | Real TOTP enrollment and activation SQL passed on disposable services. Verified repeat activation and rejection of an unverified factor, a different digest and an emergency-disabled database. PowerShell setup passed fixture checks for repeat execution, project selection, migration consent and database preflight. |
 | Editorial workflow | Chromium verified dashboard and logout, private preview, image selection, order, verification and expiry dates, draft edits, publishing, archiving, public updates, quotation context, WhatsApp handoff and the audit trail. The SQL suite rejected a stale revision. During a database API outage the admin denied entry while public contact and quotations remained available. |
 | Security | Verified disabled registration and anonymous sign-in, password-only denial, private caching, cross-origin write rejection, session expiry and revocation, blocked direct writes, and a shared PostgreSQL quota across application instances. |
-| Hosted requirements | Verify Auth configuration, the migration ledger and permissions on the owner's development project. Complete the owner sign-in and CMS smoke test. Native Windows execution, production gateways and infrastructure remain unverified. |
+
+### Remaining development configuration checks
+
+- Confirm the hosted migration ledger, initial seed and effective database grants and RLS on the development project. The disposable stack covered these separately.
+- Confirm the hosted Auth policy values, including disabled public registration and anonymous sign-in, allowed redirect URLs, JWT expiry, password rules, and rate limits. Check session revocation and emergency shutdown settings in the development environment.
+- Native Windows execution of the PowerShell setup remains unverified.
+
+All production security gates are pending. [Roadmap](./ROADMAP.md#phase-07-mandatory-pre-launch-security-gates)
